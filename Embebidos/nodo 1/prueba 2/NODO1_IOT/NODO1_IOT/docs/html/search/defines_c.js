@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['reg_5fax_5fl_0',['REG_AX_L',['../imu__qmi8658_8c.html#ab0f71fd52227633825c402ae2f6a37be',1,'imu_qmi8658.c']]],
+  ['reg_5fctrl1_1',['REG_CTRL1',['../imu__qmi8658_8c.html#a356b761ff9f5c6697a16b642ac9ae1e3',1,'imu_qmi8658.c']]],
+  ['reg_5fctrl2_2',['REG_CTRL2',['../imu__qmi8658_8c.html#a198b424c28d087d07ab8bdefc36aa4e9',1,'imu_qmi8658.c']]],
+  ['reg_5fctrl3_3',['REG_CTRL3',['../imu__qmi8658_8c.html#a6dddc6a09247ecd278f54a4f23bfacc5',1,'imu_qmi8658.c']]],
+  ['reg_5fctrl7_4',['REG_CTRL7',['../imu__qmi8658_8c.html#a553be18ab557adcf22654f7d86b3ea84',1,'imu_qmi8658.c']]],
+  ['reg_5ffifo_5fdata_5',['REG_FIFO_DATA',['../max30100_8c.html#a05bf6ede83fa400eac4dd65788d996fd',1,'max30100.c']]],
+  ['reg_5ffifo_5frd_5fptr_6',['REG_FIFO_RD_PTR',['../max30100_8c.html#a3b9d75d4ac3cb579e8b46dea27f4303f',1,'max30100.c']]],
+  ['reg_5ffifo_5fwr_5fptr_7',['REG_FIFO_WR_PTR',['../max30100_8c.html#aba8c69cb46224fb35783f5b60e75b115',1,'max30100.c']]],
+  ['reg_5fint_5fenable_8',['REG_INT_ENABLE',['../max30100_8c.html#a4c5c1b52ef4d960cba4eca99d406947a',1,'max30100.c']]],
+  ['reg_5fint_5fstatus_9',['REG_INT_STATUS',['../max30100_8c.html#a34aab8767fafeb628db9243bfa8f955a',1,'max30100.c']]],
+  ['reg_5fled_5fconfig_10',['REG_LED_CONFIG',['../max30100_8c.html#afec23d793f9d7b0e20a737bb44479caa',1,'max30100.c']]],
+  ['reg_5fmode_5fconfig_11',['REG_MODE_CONFIG',['../max30100_8c.html#accdea52b28f1bd3f4cd63d05ab12887f',1,'max30100.c']]],
+  ['reg_5fovf_5fcounter_12',['REG_OVF_COUNTER',['../max30100_8c.html#af9c8026aa9a22fad4c22ee6b10613707',1,'max30100.c']]],
+  ['reg_5fpart_5fid_13',['REG_PART_ID',['../max30100_8c.html#a46083d1b6d3e1d5f89b0f1598dc6d163',1,'max30100.c']]],
+  ['reg_5frev_5fid_14',['REG_REV_ID',['../max30100_8c.html#a16f4b970762f7e8aa1f5c7a780a48c23',1,'max30100.c']]],
+  ['reg_5fspo2_5fconfig_15',['REG_SPO2_CONFIG',['../max30100_8c.html#a38546015e987a72b8c9eb13228237dd0',1,'max30100.c']]],
+  ['reg_5fwho_5fam_5fi_16',['REG_WHO_AM_I',['../imu__qmi8658_8c.html#a73f4728dfb5c82afcea7bee729af205c',1,'imu_qmi8658.c']]],
+  ['retry_5fdelay_5fms_17',['RETRY_DELAY_MS',['../espnow__sender_8c.html#ab5aa8e705170d968a0b82a8e498b0afa',1,'espnow_sender.c']]],
+  ['rgb565_18',['RGB565',['../display__lcd_8c.html#ab2ed36b98652f54ec3e1fdc8a31c8b13',1,'display_lcd.c']]]
+];

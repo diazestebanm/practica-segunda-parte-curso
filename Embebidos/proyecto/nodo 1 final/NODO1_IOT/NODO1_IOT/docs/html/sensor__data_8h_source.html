@@ -1,0 +1,243 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Archivo de código fuente main/sensor_data.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('sensor__data_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">sensor_data.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sensor__data_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;stddef.h&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html">   57</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a2267bb4ee70c8710746e2f18a286e4b7">   58</a></span>    uint8_t  <a class="code hl_variable" href="structpaquete__nodo1__t.html#a2267bb4ee70c8710746e2f18a286e4b7">node_id</a>;              </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a0caf724dd812fb696781c60fae5a2a6a">   59</a></span>    uint32_t <a class="code hl_variable" href="structpaquete__nodo1__t.html#a0caf724dd812fb696781c60fae5a2a6a">seq</a>;                  </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a829b4d5fbc2efff6abf47d9485ba88f8">   61</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a829b4d5fbc2efff6abf47d9485ba88f8">acc_x</a>;                   </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a686e39c466c4415f3b4fd36129b3f7a3">   62</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a686e39c466c4415f3b4fd36129b3f7a3">acc_y</a>;                   </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a8aa00f7c18381616942ba6acb5716c4d">   63</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a8aa00f7c18381616942ba6acb5716c4d">acc_z</a>;                   </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a150a320c8adfac10b5ebfbf0b40bcd6a">   65</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a150a320c8adfac10b5ebfbf0b40bcd6a">gyro_x</a>;                  </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a0c3dee831b57dcc8930209dabb54f91f">   66</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a0c3dee831b57dcc8930209dabb54f91f">gyro_y</a>;                  </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#adec8fba32c0e6f4f7044c81624df79d4">   67</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#adec8fba32c0e6f4f7044c81624df79d4">gyro_z</a>;                  </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a4c1474a365b6278f424dfef87c076cf2">   69</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a4c1474a365b6278f424dfef87c076cf2">spo2</a>;                    </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a94ba4200e8817e7b8d948936aaa47ef7">   70</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a94ba4200e8817e7b8d948936aaa47ef7">reservado_float</a>;         </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a9c1d77a39d3f71d08b8f1ef356876660">   71</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a9c1d77a39d3f71d08b8f1ef356876660">bpm</a>;                     </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a327a36e8788f62ce456b977773fc32c3">   73</a></span>    uint8_t <a class="code hl_variable" href="structpaquete__nodo1__t.html#a327a36e8788f62ce456b977773fc32c3">movimiento_reservado</a>;  </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a2c81499babcc3b734e8adfc2710fb771">   74</a></span>    uint8_t <a class="code hl_variable" href="structpaquete__nodo1__t.html#a2c81499babcc3b734e8adfc2710fb771">gps_fix</a>;               </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#aef51229717952541b1fb3bb18449bfd8">   75</a></span>    uint8_t <a class="code hl_variable" href="structpaquete__nodo1__t.html#aef51229717952541b1fb3bb18449bfd8">gps_sats</a>;              </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a5e16bf3685e73b65d353bd3b3ae1c6b1">   77</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a5e16bf3685e73b65d353bd3b3ae1c6b1">latitud</a>;                </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a67d4a092df10cc00dafa17253f8dd640">   78</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a67d4a092df10cc00dafa17253f8dd640">longitud</a>;               </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a6368e4f258ebce3515bc89f772674d90">   80</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a6368e4f258ebce3515bc89f772674d90">altitud_m</a>;               </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structpaquete__nodo1__t.html#a2217bfdfdff4b4a0ec51f22445af750f">   81</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structpaquete__nodo1__t.html#a2217bfdfdff4b4a0ec51f22445af750f">velocidad_kmph</a>;          </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>} <a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>;</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">_Static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>) == 72,</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>               <span class="stringliteral">&quot;paquete_nodo1_t debe medir 72 bytes para coincidir con Nodo 2 sin packed&quot;</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, seq) == 4,</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>               <span class="stringliteral">&quot;Offset inesperado: seq debe iniciar en byte 4&quot;</span>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, acc_x) == 8,</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>               <span class="stringliteral">&quot;Offset inesperado: acc_x debe iniciar en byte 8&quot;</span>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, gyro_x) == 20,</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>               <span class="stringliteral">&quot;Offset inesperado: gyro_x debe iniciar en byte 20&quot;</span>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, spo2) == 32,</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>               <span class="stringliteral">&quot;Offset inesperado: spo2 debe iniciar en byte 32&quot;</span>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, reservado_float) == 36,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>               <span class="stringliteral">&quot;Offset inesperado: reservado_float debe iniciar en byte 36&quot;</span>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, bpm) == 40,</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>               <span class="stringliteral">&quot;Offset inesperado: bpm debe iniciar en byte 40&quot;</span>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, movimiento_reservado) == 44,</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>               <span class="stringliteral">&quot;Offset inesperado: movimiento_reservado debe iniciar en byte 44&quot;</span>);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, gps_fix) == 45,</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>               <span class="stringliteral">&quot;Offset inesperado: gps_fix debe iniciar en byte 45&quot;</span>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, gps_sats) == 46,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>               <span class="stringliteral">&quot;Offset inesperado: gps_sats debe iniciar en byte 46&quot;</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, latitud) == 48,</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>               <span class="stringliteral">&quot;Offset inesperado: latitud debe iniciar en byte 48&quot;</span>);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keyword">_Static_assert</span>(offsetof(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>, altitud_m) == 64,</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>               <span class="stringliteral">&quot;Offset inesperado: altitud_m debe iniciar en byte 64&quot;</span>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="};">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="structsensor__data__t.html">  117</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a248f154dac0f2c9bff4ba9d7f4dba970">  118</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a248f154dac0f2c9bff4ba9d7f4dba970">accel_x</a>;                 </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a2c667e86c78184338501c9e8a7084ffa">  119</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a2c667e86c78184338501c9e8a7084ffa">accel_y</a>;                 </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a1611c6d4224825afe216052a6d92bc90">  120</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a1611c6d4224825afe216052a6d92bc90">accel_z</a>;                 </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a7c9c3c482f40abe3c661b1ff8f17aea7">  122</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a7c9c3c482f40abe3c661b1ff8f17aea7">gyro_x</a>;                  </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#acf35d0f785e8ea17be52eb6db09d926b">  123</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#acf35d0f785e8ea17be52eb6db09d926b">gyro_y</a>;                  </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#ad6de374d79338ca5c47d08fefbba0efa">  124</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#ad6de374d79338ca5c47d08fefbba0efa">gyro_z</a>;                  </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a35704fcbd46e5882fc9beea0062ccc4c">  126</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a35704fcbd46e5882fc9beea0062ccc4c">spo2</a>;                    </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="structsensor__data__t.html#a7934d50ef47912eb7d78402ac9b6bcce">  127</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structsensor__data__t.html#a7934d50ef47912eb7d78402ac9b6bcce">bpm</a>;                     </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>} <a class="code hl_struct" href="structsensor__data__t.html">sensor_data_t</a>;</div>
+</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html"><div class="ttname"><a href="structpaquete__nodo1__t.html">paquete_nodo1_t</a></div><div class="ttdoc">Paquete binario enviado por ESP-NOW hacia el Nodo 3.</div><div class="ttdef"><b>Definition</b> <a href="#l00057">sensor_data.h:57</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a0c3dee831b57dcc8930209dabb54f91f"><div class="ttname"><a href="structpaquete__nodo1__t.html#a0c3dee831b57dcc8930209dabb54f91f">paquete_nodo1_t::gyro_y</a></div><div class="ttdeci">float gyro_y</div><div class="ttdoc">Velocidad angular promedio eje Y [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00066">sensor_data.h:66</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a0caf724dd812fb696781c60fae5a2a6a"><div class="ttname"><a href="structpaquete__nodo1__t.html#a0caf724dd812fb696781c60fae5a2a6a">paquete_nodo1_t::seq</a></div><div class="ttdeci">uint32_t seq</div><div class="ttdoc">Secuencia incremental para diagnóstico.</div><div class="ttdef"><b>Definition</b> <a href="#l00059">sensor_data.h:59</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a150a320c8adfac10b5ebfbf0b40bcd6a"><div class="ttname"><a href="structpaquete__nodo1__t.html#a150a320c8adfac10b5ebfbf0b40bcd6a">paquete_nodo1_t::gyro_x</a></div><div class="ttdeci">float gyro_x</div><div class="ttdoc">Velocidad angular promedio eje X [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00065">sensor_data.h:65</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a2217bfdfdff4b4a0ec51f22445af750f"><div class="ttname"><a href="structpaquete__nodo1__t.html#a2217bfdfdff4b4a0ec51f22445af750f">paquete_nodo1_t::velocidad_kmph</a></div><div class="ttdeci">float velocidad_kmph</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.0f.</div><div class="ttdef"><b>Definition</b> <a href="#l00081">sensor_data.h:81</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a2267bb4ee70c8710746e2f18a286e4b7"><div class="ttname"><a href="structpaquete__nodo1__t.html#a2267bb4ee70c8710746e2f18a286e4b7">paquete_nodo1_t::node_id</a></div><div class="ttdeci">uint8_t node_id</div><div class="ttdoc">Identificador del nodo.</div><div class="ttdef"><b>Definition</b> <a href="#l00058">sensor_data.h:58</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a2c81499babcc3b734e8adfc2710fb771"><div class="ttname"><a href="structpaquete__nodo1__t.html#a2c81499babcc3b734e8adfc2710fb771">paquete_nodo1_t::gps_fix</a></div><div class="ttdeci">uint8_t gps_fix</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">sensor_data.h:74</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a327a36e8788f62ce456b977773fc32c3"><div class="ttname"><a href="structpaquete__nodo1__t.html#a327a36e8788f62ce456b977773fc32c3">paquete_nodo1_t::movimiento_reservado</a></div><div class="ttdeci">uint8_t movimiento_reservado</div><div class="ttdoc">Siempre 0 en Nodo 1; evita falsas alertas en Nodo 3.</div><div class="ttdef"><b>Definition</b> <a href="#l00073">sensor_data.h:73</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a4c1474a365b6278f424dfef87c076cf2"><div class="ttname"><a href="structpaquete__nodo1__t.html#a4c1474a365b6278f424dfef87c076cf2">paquete_nodo1_t::spo2</a></div><div class="ttdeci">float spo2</div><div class="ttdoc">SpO2 [%], offset compatible 32.</div><div class="ttdef"><b>Definition</b> <a href="#l00069">sensor_data.h:69</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a5e16bf3685e73b65d353bd3b3ae1c6b1"><div class="ttname"><a href="structpaquete__nodo1__t.html#a5e16bf3685e73b65d353bd3b3ae1c6b1">paquete_nodo1_t::latitud</a></div><div class="ttdeci">double latitud</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.0.</div><div class="ttdef"><b>Definition</b> <a href="#l00077">sensor_data.h:77</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a6368e4f258ebce3515bc89f772674d90"><div class="ttname"><a href="structpaquete__nodo1__t.html#a6368e4f258ebce3515bc89f772674d90">paquete_nodo1_t::altitud_m</a></div><div class="ttdeci">float altitud_m</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.0f.</div><div class="ttdef"><b>Definition</b> <a href="#l00080">sensor_data.h:80</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a67d4a092df10cc00dafa17253f8dd640"><div class="ttname"><a href="structpaquete__nodo1__t.html#a67d4a092df10cc00dafa17253f8dd640">paquete_nodo1_t::longitud</a></div><div class="ttdeci">double longitud</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.0.</div><div class="ttdef"><b>Definition</b> <a href="#l00078">sensor_data.h:78</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a686e39c466c4415f3b4fd36129b3f7a3"><div class="ttname"><a href="structpaquete__nodo1__t.html#a686e39c466c4415f3b4fd36129b3f7a3">paquete_nodo1_t::acc_y</a></div><div class="ttdeci">float acc_y</div><div class="ttdoc">Aceleración promedio eje Y [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00062">sensor_data.h:62</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a829b4d5fbc2efff6abf47d9485ba88f8"><div class="ttname"><a href="structpaquete__nodo1__t.html#a829b4d5fbc2efff6abf47d9485ba88f8">paquete_nodo1_t::acc_x</a></div><div class="ttdeci">float acc_x</div><div class="ttdoc">Aceleración promedio eje X [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00061">sensor_data.h:61</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a8aa00f7c18381616942ba6acb5716c4d"><div class="ttname"><a href="structpaquete__nodo1__t.html#a8aa00f7c18381616942ba6acb5716c4d">paquete_nodo1_t::acc_z</a></div><div class="ttdeci">float acc_z</div><div class="ttdoc">Aceleración promedio eje Z [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00063">sensor_data.h:63</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a94ba4200e8817e7b8d948936aaa47ef7"><div class="ttname"><a href="structpaquete__nodo1__t.html#a94ba4200e8817e7b8d948936aaa47ef7">paquete_nodo1_t::reservado_float</a></div><div class="ttdeci">float reservado_float</div><div class="ttdoc">Reservado: siempre 0.0f para mantener compatibilidad.</div><div class="ttdef"><b>Definition</b> <a href="#l00070">sensor_data.h:70</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a9c1d77a39d3f71d08b8f1ef356876660"><div class="ttname"><a href="structpaquete__nodo1__t.html#a9c1d77a39d3f71d08b8f1ef356876660">paquete_nodo1_t::bpm</a></div><div class="ttdeci">float bpm</div><div class="ttdoc">Pulso [BPM], offset compatible 40.</div><div class="ttdef"><b>Definition</b> <a href="#l00071">sensor_data.h:71</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_adec8fba32c0e6f4f7044c81624df79d4"><div class="ttname"><a href="structpaquete__nodo1__t.html#adec8fba32c0e6f4f7044c81624df79d4">paquete_nodo1_t::gyro_z</a></div><div class="ttdeci">float gyro_z</div><div class="ttdoc">Velocidad angular promedio eje Z [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00067">sensor_data.h:67</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_aef51229717952541b1fb3bb18449bfd8"><div class="ttname"><a href="structpaquete__nodo1__t.html#aef51229717952541b1fb3bb18449bfd8">paquete_nodo1_t::gps_sats</a></div><div class="ttdeci">uint8_t gps_sats</div><div class="ttdoc">Nodo 1 no tiene GPS: siempre 0.</div><div class="ttdef"><b>Definition</b> <a href="#l00075">sensor_data.h:75</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="structsensor__data__t.html">sensor_data_t</a></div><div class="ttdoc">Datos reales usados internamente por el Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="#l00117">sensor_data.h:117</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a1611c6d4224825afe216052a6d92bc90"><div class="ttname"><a href="structsensor__data__t.html#a1611c6d4224825afe216052a6d92bc90">sensor_data_t::accel_z</a></div><div class="ttdeci">float accel_z</div><div class="ttdoc">Aceleración Z promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00120">sensor_data.h:120</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a248f154dac0f2c9bff4ba9d7f4dba970"><div class="ttname"><a href="structsensor__data__t.html#a248f154dac0f2c9bff4ba9d7f4dba970">sensor_data_t::accel_x</a></div><div class="ttdeci">float accel_x</div><div class="ttdoc">Aceleración X promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00118">sensor_data.h:118</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a2c667e86c78184338501c9e8a7084ffa"><div class="ttname"><a href="structsensor__data__t.html#a2c667e86c78184338501c9e8a7084ffa">sensor_data_t::accel_y</a></div><div class="ttdeci">float accel_y</div><div class="ttdoc">Aceleración Y promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="#l00119">sensor_data.h:119</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a35704fcbd46e5882fc9beea0062ccc4c"><div class="ttname"><a href="structsensor__data__t.html#a35704fcbd46e5882fc9beea0062ccc4c">sensor_data_t::spo2</a></div><div class="ttdeci">float spo2</div><div class="ttdoc">Saturación de oxígeno estimada [%].</div><div class="ttdef"><b>Definition</b> <a href="#l00126">sensor_data.h:126</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a7934d50ef47912eb7d78402ac9b6bcce"><div class="ttname"><a href="structsensor__data__t.html#a7934d50ef47912eb7d78402ac9b6bcce">sensor_data_t::bpm</a></div><div class="ttdeci">float bpm</div><div class="ttdoc">Frecuencia cardíaca estimada [BPM].</div><div class="ttdef"><b>Definition</b> <a href="#l00127">sensor_data.h:127</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a7c9c3c482f40abe3c661b1ff8f17aea7"><div class="ttname"><a href="structsensor__data__t.html#a7c9c3c482f40abe3c661b1ff8f17aea7">sensor_data_t::gyro_x</a></div><div class="ttdeci">float gyro_x</div><div class="ttdoc">Giroscopio X promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00122">sensor_data.h:122</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_acf35d0f785e8ea17be52eb6db09d926b"><div class="ttname"><a href="structsensor__data__t.html#acf35d0f785e8ea17be52eb6db09d926b">sensor_data_t::gyro_y</a></div><div class="ttdeci">float gyro_y</div><div class="ttdoc">Giroscopio Y promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00123">sensor_data.h:123</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_ad6de374d79338ca5c47d08fefbba0efa"><div class="ttname"><a href="structsensor__data__t.html#ad6de374d79338ca5c47d08fefbba0efa">sensor_data_t::gyro_z</a></div><div class="ttdeci">float gyro_z</div><div class="ttdoc">Giroscopio Z promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="#l00124">sensor_data.h:124</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="sensor__data_8h.html">sensor_data.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

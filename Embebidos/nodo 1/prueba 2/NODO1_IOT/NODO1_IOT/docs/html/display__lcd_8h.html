@@ -1,0 +1,439 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia del archivo main/display_lcd.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('display__lcd_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo display_lcd.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interfaz pública del módulo de pantalla/backlight del Nodo 1.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>&quot;</code><br />
+</div>
+<p><a href="display__lcd_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:af7f985bb062d4b8d15962be88af4ca38" id="r_af7f985bb062d4b8d15962be88af4ca38"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#af7f985bb062d4b8d15962be88af4ca38">display_init</a> (void)</td></tr>
+<tr class="memdesc:af7f985bb062d4b8d15962be88af4ca38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la pantalla GC9A01 y el PWM del backlight.  <br /></td></tr>
+<tr class="memitem:a30fce215149f622c37cdbc25a4100e7f" id="r_a30fce215149f622c37cdbc25a4100e7f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a30fce215149f622c37cdbc25a4100e7f">display_show_data</a> (const <a class="el" href="structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memdesc:a30fce215149f622c37cdbc25a4100e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Presenta/loguea los datos actuales del Nodo 1.  <br /></td></tr>
+<tr class="memitem:af060cd25461b88c138f6a6e8f903f0e9" id="r_af060cd25461b88c138f6a6e8f903f0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a> (const char *line1, const char *line2)</td></tr>
+<tr class="memdesc:af060cd25461b88c138f6a6e8f903f0e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra un mensaje corto de estado sin borrar el tablero principal.  <br /></td></tr>
+<tr class="memitem:a4543997af122d5bc756383c1d8c5c6f0" id="r_a4543997af122d5bc756383c1d8c5c6f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4543997af122d5bc756383c1d8c5c6f0">display_set_backlight</a> (bool on)</td></tr>
+<tr class="memdesc:a4543997af122d5bc756383c1d8c5c6f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enciende o atenúa el backlight con niveles seguros predefinidos.  <br /></td></tr>
+<tr class="memitem:a33fd6d636e485b51219c0f73e080e56c" id="r_a33fd6d636e485b51219c0f73e080e56c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a33fd6d636e485b51219c0f73e080e56c">display_set_backlight_level</a> (uint8_t percent)</td></tr>
+<tr class="memdesc:a33fd6d636e485b51219c0f73e080e56c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define manualmente el brillo del backlight en porcentaje.  <br /></td></tr>
+<tr class="memitem:a8c249e8d1081148397e21b71dde30073" id="r_a8c249e8d1081148397e21b71dde30073"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8c249e8d1081148397e21b71dde30073">display_power_on</a> (void)</td></tr>
+<tr class="memdesc:a8c249e8d1081148397e21b71dde30073"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa visualmente la pantalla para presentar datos recientes.  <br /></td></tr>
+<tr class="memitem:afdab92f23ec6c9061ebca3fae0cc137c" id="r_afdab92f23ec6c9061ebca3fae0cc137c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a> (void)</td></tr>
+<tr class="memdesc:afdab92f23ec6c9061ebca3fae0cc137c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apaga visualmente la pantalla entre actualizaciones de datos.  <br /></td></tr>
+<tr class="memitem:a787d3644d39a781820e1e508f7a35784" id="r_a787d3644d39a781820e1e508f7a35784"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a787d3644d39a781820e1e508f7a35784">display_is_visible</a> (void)</td></tr>
+<tr class="memdesc:a787d3644d39a781820e1e508f7a35784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la pantalla está actualmente visible.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Interfaz pública del módulo de pantalla/backlight del Nodo 1. </p>
+<p>Este archivo declara únicamente las funciones que otros módulos pueden usar. La implementación específica del controlador GC9A01, SPI y LEDC queda en <a class="el" href="display__lcd_8c.html" title="Driver SPI robusto para la LCD circular GC9A01A de la Waveshare ESP32-S3-Touch-LCD-1....">display_lcd.c</a>. Mantener esta separación facilita documentación, pruebas y futuras mejoras de interfaz gráfica. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="display__lcd_8h_source.html">display_lcd.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="af7f985bb062d4b8d15962be88af4ca38" name="af7f985bb062d4b8d15962be88af4ca38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f985bb062d4b8d15962be88af4ca38">&#9670;&#160;</a></span>display_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t display_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la pantalla GC9A01 y el PWM del backlight. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la pantalla y el canal LEDC quedan configurados. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00737">737</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>, <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a>, <a class="el" href="display__lcd_8c_source.html#l00058">LCD_HOST</a>, <a class="el" href="display__lcd_8c_source.html#l00094">LCD_MADCTL_VALUE</a>, <a class="el" href="display__lcd_8c_source.html#l00061">LCD_SPI_HZ</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00051">PIN_LCD_BL</a>, <a class="el" href="display__lcd_8c_source.html#l00053">PIN_LCD_CS</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a>, <a class="el" href="display__lcd_8c_source.html#l00055">PIN_LCD_MOSI</a>, <a class="el" href="display__lcd_8c_source.html#l00056">PIN_LCD_RST</a>, <a class="el" href="display__lcd_8c_source.html#l00054">PIN_LCD_SCLK</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>, <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>, <a class="el" href="display__lcd_8c_source.html#l00117">s_spi</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>.</p>
+
+</div>
+</div>
+<a id="a787d3644d39a781820e1e508f7a35784" name="a787d3644d39a781820e1e508f7a35784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a787d3644d39a781820e1e508f7a35784">&#9670;&#160;</a></span>display_is_visible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool display_is_visible </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica si la pantalla está actualmente visible. </p>
+<p>Consulta el estado visual de la LCD.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el panel está en DISPLAY ON; false si está apagado visualmente mediante DISPLAY OFF/backlight 0 %.</dd></dl>
+<p>Indica si la pantalla está actualmente visible.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si la pantalla está visible; false si está apagada por ahorro. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00336">336</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+</div>
+</div>
+<a id="afdab92f23ec6c9061ebca3fae0cc137c" name="afdab92f23ec6c9061ebca3fae0cc137c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdab92f23ec6c9061ebca3fae0cc137c">&#9670;&#160;</a></span>display_power_off()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_power_off </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apaga visualmente la pantalla entre actualizaciones de datos. </p>
+<p>Apaga la visualización entre ciclos de medición.</p>
+<p>Qué hace: baja el backlight a 0 % y envía DISPLAY OFF al controlador GC9A01A. No destruye el bus SPI ni borra la memoria gráfica, así que el próximo encendido es rápido y no requiere reinicializar todo el panel.</p>
+<p>Por qué se implementó así: apagar completamente y reinicializar la LCD en cada ciclo produce más latencia y riesgo de parpadeo. DISPLAY OFF + backlight 0 % es un punto intermedio más estable para un ciclo de 10 s.</p>
+<p>Cómo contribuye a eficiencia energética: evita consumo continuo del backlight mientras el nodo está leyendo sensores y esperando la siguiente actualización visible.</p>
+<p>Apaga visualmente la pantalla entre actualizaciones de datos.</p>
+<p>Qué hace: coloca el backlight en 0 % y envía DISPOFF (0x28). La memoria gráfica del panel no se borra y el SPI queda configurado.</p>
+<p>Por qué se implementó así: en esta placa la LCD tiene retroiluminación; apagar solo el backlight ya reduce el consumo más visible. Enviar DISPOFF agrega una capa extra de ahorro sin asumir que se puede cortar alimentación física al panel.</p>
+<p>Cómo contribuye a eficiencia energética: evita mantener iluminada una LCD mientras el usuario no tiene datos nuevos que leer; el nodo mide y transmite cada 10 s, pero la pantalla solo se usa en la ventana útil de lectura. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00317">317</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00077">CMD_DISPOFF</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="a8c249e8d1081148397e21b71dde30073" name="a8c249e8d1081148397e21b71dde30073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c249e8d1081148397e21b71dde30073">&#9670;&#160;</a></span>display_power_on()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_power_on </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa visualmente la pantalla para presentar datos recientes. </p>
+<p>Reactiva visualmente la LCD sin reinicializar el controlador.</p>
+<p>Qué hace: envía el comando DISPLAY ON al controlador GC9A01A si la pantalla estaba apagada y deja listo el backlight para que el usuario lea la información.</p>
+<p>Por qué se implementó así: el requerimiento exige presentar los datos en pantalla cada 10 s, pero no exige mantener el backlight encendido todo el tiempo. Por eso se despierta la pantalla únicamente cuando hay datos nuevos.</p>
+<p>Cómo contribuye a eficiencia energética: reduce el tiempo con backlight encendido, que es una de las cargas más costosas de una LCD pequeña.</p>
+<p>Activa visualmente la pantalla para presentar datos recientes.</p>
+<p>Qué hace: si la pantalla estaba en DISPLAY OFF, envía DISPON (0x29) al GC9A01A y espera un tiempo corto para que el panel vuelva a estar visible. Luego sube el backlight con PWM.</p>
+<p>Por qué se implementó así: para el ciclo de 10 s del Nodo 1 no conviene reinicializar toda la pantalla ni usar deep sleep del panel en cada vuelta; DISPLAY ON/OFF es más rápido y evita parpadeos fuertes. Esta decisión se basa en el enfoque de temporización por FreeRTOS visto en clase y en los comandos estándar tipo MIPI DCS usados por controladores como GC9A01A.</p>
+<p>Cómo contribuye a eficiencia energética: permite que la pantalla permanezca apagada visualmente durante la adquisición de sensores y vuelva a encender solo cuando existen datos nuevos que leer. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00287">287</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00078">CMD_DISPON</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="a4543997af122d5bc756383c1d8c5c6f0" name="a4543997af122d5bc756383c1d8c5c6f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4543997af122d5bc756383c1d8c5c6f0">&#9670;&#160;</a></span>display_set_backlight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_set_backlight </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enciende o atenúa el backlight con niveles seguros predefinidos. </p>
+<p>Cambia entre brillo activo y brillo tenue sin apagar la LCD.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">on</td><td>true para brillo activo, false para brillo tenue.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Enciende o atenúa el backlight con niveles seguros predefinidos.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">on</td><td>true para lectura/envío; false para espera entre ciclos. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00265">265</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="a33fd6d636e485b51219c0f73e080e56c" name="a33fd6d636e485b51219c0f73e080e56c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33fd6d636e485b51219c0f73e080e56c">&#9670;&#160;</a></span>display_set_backlight_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_set_backlight_level </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>percent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Define manualmente el brillo del backlight en porcentaje. </p>
+<p>Ajusta el brillo de la pantalla mediante PWM LEDC.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent</td><td>Porcentaje 0-100. Valores mayores se saturan a 100.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Define manualmente el brillo del backlight en porcentaje.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent</td><td>Porcentaje de brillo entre 0 y 100.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Qué hace: convierte un porcentaje humano a duty cycle LEDC. Por qué se implementó así: el material de clase presenta PWM como técnica para controlar la energía entregada a una carga; aquí la carga es el backlight de la LCD. Cómo contribuye a eficiencia: bajar el duty cycle reduce consumo del backlight sin apagarlo completamente, evitando el parpadeo brusco. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00246">246</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00070">BL_DUTY_MAX</a>, <a class="el" href="display__lcd_8c_source.html#l00067">BL_LEDC_CHANNEL</a>, <a class="el" href="display__lcd_8c_source.html#l00065">BL_LEDC_MODE</a> y <a class="el" href="display__lcd_8c_source.html#l00120">s_bl_ready</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a>, <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a> y <a class="el" href="display__lcd_8c_source.html#l00265">display_set_backlight()</a>.</p>
+
+</div>
+</div>
+<a id="a30fce215149f622c37cdbc25a4100e7f" name="a30fce215149f622c37cdbc25a4100e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30fce215149f622c37cdbc25a4100e7f">&#9670;&#160;</a></span>display_show_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_show_data </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsensor__data__t.html">sensor_data_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Presenta/loguea los datos actuales del Nodo 1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Puntero a la estructura interna con IMU, SpO2 y BPM.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Nota</dt><dd>Esta versión dibuja texto real en la LCD y conserva el log serial como evidencia de prueba. No depende de LVGL ni de TFT_eSPI. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00821">821</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="sensor__data_8h_source.html#l00118">sensor_data_t::accel_x</a>, <a class="el" href="sensor__data_8h_source.html#l00119">sensor_data_t::accel_y</a>, <a class="el" href="sensor__data_8h_source.html#l00120">sensor_data_t::accel_z</a>, <a class="el" href="sensor__data_8h_source.html#l00127">sensor_data_t::bpm</a>, <a class="el" href="display__lcd_8c_source.html#l00112">C_CYAN</a>, <a class="el" href="display__lcd_8c_source.html#l00109">C_GRAY</a>, <a class="el" href="display__lcd_8c_source.html#l00113">C_GREEN</a>, <a class="el" href="display__lcd_8c_source.html#l00108">C_WHITE</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="sensor__data_8h_source.html#l00122">sensor_data_t::gyro_x</a>, <a class="el" href="sensor__data_8h_source.html#l00123">sensor_data_t::gyro_y</a>, <a class="el" href="sensor__data_8h_source.html#l00124">sensor_data_t::gyro_z</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00727">lcd_draw_value_text()</a>, <a class="el" href="display__lcd_8c_source.html#l00689">s_dashboard_drawn</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>, <a class="el" href="display__lcd_8c_source.html#l00690">s_frame_counter</a>, <a class="el" href="sensor__data_8h_source.html#l00126">sensor_data_t::spo2</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="af060cd25461b88c138f6a6e8f903f0e9" name="af060cd25461b88c138f6a6e8f903f0e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af060cd25461b88c138f6a6e8f903f0e9">&#9670;&#160;</a></span>display_show_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_show_status </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>line1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>line2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra un mensaje corto de estado sin borrar el tablero principal. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line1</td><td>Primera línea de estado, puede ser NULL. </td></tr>
+    <tr><td class="paramname">line2</td><td>Segunda línea de estado, puede ser NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00804">804</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00112">C_CYAN</a>, <a class="el" href="display__lcd_8c_source.html#l00110">C_DARK</a>, <a class="el" href="display__lcd_8c_source.html#l00108">C_WHITE</a>, <a class="el" href="display__lcd_8c_source.html#l00692">lcd_clear_area()</a>, <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a> y <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>, <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="display__lcd_8h.html">display_lcd.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

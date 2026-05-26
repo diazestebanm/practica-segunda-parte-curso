@@ -1,0 +1,2566 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia del archivo main/display_lcd.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('display__lcd_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo display_lcd.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Driver SPI robusto para la LCD circular GC9A01A de la Waveshare ESP32-S3-Touch-LCD-1.28, con orientación corregida y layout circular seguro.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="display__lcd_8h_source.html">display_lcd.h</a>&quot;</code><br />
+<code>#include &quot;driver/gpio.h&quot;</code><br />
+<code>#include &quot;driver/ledc.h&quot;</code><br />
+<code>#include &quot;driver/spi_master.h&quot;</code><br />
+<code>#include &quot;esp_check.h&quot;</code><br />
+<code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;esp_log.h&quot;</code><br />
+<code>#include &quot;freertos/FreeRTOS.h&quot;</code><br />
+<code>#include &quot;freertos/task.h&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+</div>
+<p><a href="display__lcd_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:lcd_5Finit_5Fcmd_5Ft" id="r_lcd_5Finit_5Fcmd_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structlcd__init__cmd__t.html">lcd_init_cmd_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a003b63760ab42341e431d30aab57e679" id="r_a003b63760ab42341e431d30aab57e679"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a003b63760ab42341e431d30aab57e679">PIN_LCD_BL</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:a644a5c8c1ea9ff2db86c9ced02ba6702" id="r_a644a5c8c1ea9ff2db86c9ced02ba6702"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a644a5c8c1ea9ff2db86c9ced02ba6702">PIN_LCD_DC</a>&#160;&#160;&#160;8</td></tr>
+<tr class="memitem:a7f98e529d484e0cf50b62496b0bdc982" id="r_a7f98e529d484e0cf50b62496b0bdc982"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7f98e529d484e0cf50b62496b0bdc982">PIN_LCD_CS</a>&#160;&#160;&#160;9</td></tr>
+<tr class="memitem:a308e4bc8cde521d62e0c5d32e7e5b619" id="r_a308e4bc8cde521d62e0c5d32e7e5b619"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a308e4bc8cde521d62e0c5d32e7e5b619">PIN_LCD_SCLK</a>&#160;&#160;&#160;10</td></tr>
+<tr class="memitem:a8afc4d7e4afd52057a8ee95a22b187cd" id="r_a8afc4d7e4afd52057a8ee95a22b187cd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8afc4d7e4afd52057a8ee95a22b187cd">PIN_LCD_MOSI</a>&#160;&#160;&#160;11</td></tr>
+<tr class="memitem:ad1bdf690e0543a9f853b5eb283545d22" id="r_ad1bdf690e0543a9f853b5eb283545d22"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad1bdf690e0543a9f853b5eb283545d22">PIN_LCD_RST</a>&#160;&#160;&#160;14</td></tr>
+<tr class="memitem:ab92e6ca5a63084dc89b10b01c1f43a36" id="r_ab92e6ca5a63084dc89b10b01c1f43a36"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab92e6ca5a63084dc89b10b01c1f43a36">LCD_HOST</a>&#160;&#160;&#160;SPI2_HOST</td></tr>
+<tr class="memitem:a19693eac3018d3e7800fde141921b812" id="r_a19693eac3018d3e7800fde141921b812"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a19693eac3018d3e7800fde141921b812">LCD_WIDTH</a>&#160;&#160;&#160;240</td></tr>
+<tr class="memitem:a53a8b2a971de4b88047192655a48b651" id="r_a53a8b2a971de4b88047192655a48b651"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a53a8b2a971de4b88047192655a48b651">LCD_HEIGHT</a>&#160;&#160;&#160;240</td></tr>
+<tr class="memitem:a49c7f9040c58ee14daba3838e87ca93a" id="r_a49c7f9040c58ee14daba3838e87ca93a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a49c7f9040c58ee14daba3838e87ca93a">LCD_SPI_HZ</a>&#160;&#160;&#160;(10 * 1000 * 1000)   /* Primero estabilidad, luego se puede subir. */</td></tr>
+<tr class="memitem:ae1f19830645530f3a15874d8bc0c283d" id="r_ae1f19830645530f3a15874d8bc0c283d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae1f19830645530f3a15874d8bc0c283d">SPI_CHUNK_BYTES</a>&#160;&#160;&#160;4092                 /* Seguro para DMA/stack sin PSRAM. */</td></tr>
+<tr class="memitem:a1fc8ed6a4b37fdcbc3a1d86dbbad00f1" id="r_a1fc8ed6a4b37fdcbc3a1d86dbbad00f1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1fc8ed6a4b37fdcbc3a1d86dbbad00f1">BL_LEDC_MODE</a>&#160;&#160;&#160;LEDC_LOW_SPEED_MODE</td></tr>
+<tr class="memitem:a10ec775425b612df1896655ed83f4e49" id="r_a10ec775425b612df1896655ed83f4e49"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a10ec775425b612df1896655ed83f4e49">BL_LEDC_TIMER</a>&#160;&#160;&#160;LEDC_TIMER_0</td></tr>
+<tr class="memitem:af9c35d183d4338b75001d289f9e65d0b" id="r_af9c35d183d4338b75001d289f9e65d0b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af9c35d183d4338b75001d289f9e65d0b">BL_LEDC_CHANNEL</a>&#160;&#160;&#160;LEDC_CHANNEL_0</td></tr>
+<tr class="memitem:a67e8a58cc470a5643605aded3141ae05" id="r_a67e8a58cc470a5643605aded3141ae05"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a67e8a58cc470a5643605aded3141ae05">BL_LEDC_FREQ_HZ</a>&#160;&#160;&#160;5000</td></tr>
+<tr class="memitem:af5cc9780205929f3e497fee98866555f" id="r_af5cc9780205929f3e497fee98866555f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af5cc9780205929f3e497fee98866555f">BL_LEDC_RES</a>&#160;&#160;&#160;LEDC_TIMER_10_BIT</td></tr>
+<tr class="memitem:af0cb877860f3bd2671122b686313b7f2" id="r_af0cb877860f3bd2671122b686313b7f2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af0cb877860f3bd2671122b686313b7f2">BL_DUTY_MAX</a>&#160;&#160;&#160;((1U &lt;&lt; 10) - 1U)</td></tr>
+<tr class="memitem:a7694dbd26d7c80144d0cbb3f7cdf2519" id="r_a7694dbd26d7c80144d0cbb3f7cdf2519"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7694dbd26d7c80144d0cbb3f7cdf2519">CMD_SLPOUT</a>&#160;&#160;&#160;0x11</td></tr>
+<tr class="memitem:a24c87e19f8f155352da3a63e020902ea" id="r_a24c87e19f8f155352da3a63e020902ea"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a24c87e19f8f155352da3a63e020902ea">CMD_NORON</a>&#160;&#160;&#160;0x13</td></tr>
+<tr class="memitem:ab69bbf26580a663b429fa630e59c3b17" id="r_ab69bbf26580a663b429fa630e59c3b17"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab69bbf26580a663b429fa630e59c3b17">CMD_INVOFF</a>&#160;&#160;&#160;0x20</td></tr>
+<tr class="memitem:a542d44e81148532d7c809c9a61feb8aa" id="r_a542d44e81148532d7c809c9a61feb8aa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a542d44e81148532d7c809c9a61feb8aa">CMD_INVON</a>&#160;&#160;&#160;0x21</td></tr>
+<tr class="memitem:aa0df460dcde49ac4871a6b470d287125" id="r_aa0df460dcde49ac4871a6b470d287125"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa0df460dcde49ac4871a6b470d287125">CMD_DISPOFF</a>&#160;&#160;&#160;0x28</td></tr>
+<tr class="memitem:a2c8bd6921c9970165f583e5539ddfa3a" id="r_a2c8bd6921c9970165f583e5539ddfa3a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2c8bd6921c9970165f583e5539ddfa3a">CMD_DISPON</a>&#160;&#160;&#160;0x29</td></tr>
+<tr class="memitem:ae4ce3a9fdb55c87dd5990b6a066e259e" id="r_ae4ce3a9fdb55c87dd5990b6a066e259e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae4ce3a9fdb55c87dd5990b6a066e259e">CMD_CASET</a>&#160;&#160;&#160;0x2A</td></tr>
+<tr class="memitem:a73265882d44404cedad246cf9036a8b3" id="r_a73265882d44404cedad246cf9036a8b3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a73265882d44404cedad246cf9036a8b3">CMD_RASET</a>&#160;&#160;&#160;0x2B</td></tr>
+<tr class="memitem:a987c997463b48bd31bd59f737b2d5631" id="r_a987c997463b48bd31bd59f737b2d5631"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a987c997463b48bd31bd59f737b2d5631">CMD_RAMWR</a>&#160;&#160;&#160;0x2C</td></tr>
+<tr class="memitem:a13ad38329e49bc95b232be93535cae89" id="r_a13ad38329e49bc95b232be93535cae89"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a13ad38329e49bc95b232be93535cae89">CMD_MADCTL</a>&#160;&#160;&#160;0x36</td></tr>
+<tr class="memitem:a1daea3d506e13bd9f550274704ccda04" id="r_a1daea3d506e13bd9f550274704ccda04"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1daea3d506e13bd9f550274704ccda04">CMD_COLMOD</a>&#160;&#160;&#160;0x3A</td></tr>
+<tr class="memitem:ab30e6bd24448245df1d60a3e1c4ddbdf" id="r_ab30e6bd24448245df1d60a3e1c4ddbdf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab30e6bd24448245df1d60a3e1c4ddbdf">MADCTL_MY</a>&#160;&#160;&#160;0x80</td></tr>
+<tr class="memitem:a6d18ed48efb3186877a07d0e81155453" id="r_a6d18ed48efb3186877a07d0e81155453"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6d18ed48efb3186877a07d0e81155453">MADCTL_MX</a>&#160;&#160;&#160;0x40</td></tr>
+<tr class="memitem:adc23a239d2b6976d53254ef4fc5d1713" id="r_adc23a239d2b6976d53254ef4fc5d1713"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#adc23a239d2b6976d53254ef4fc5d1713">MADCTL_MV</a>&#160;&#160;&#160;0x20</td></tr>
+<tr class="memitem:a659f0d6f0c258a3d91f882a59dfa76f5" id="r_a659f0d6f0c258a3d91f882a59dfa76f5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a659f0d6f0c258a3d91f882a59dfa76f5">MADCTL_BGR</a>&#160;&#160;&#160;0x08</td></tr>
+<tr class="memitem:a3d0f1f846e3324a687a457aa526cc571" id="r_a3d0f1f846e3324a687a457aa526cc571"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3d0f1f846e3324a687a457aa526cc571">LCD_MADCTL_VALUE</a>&#160;&#160;&#160;(<a class="el" href="#a6d18ed48efb3186877a07d0e81155453">MADCTL_MX</a>)</td></tr>
+<tr class="memitem:a64cc50a445d347faed24fdd067a9bcb3" id="r_a64cc50a445d347faed24fdd067a9bcb3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a64cc50a445d347faed24fdd067a9bcb3">SAFE_X_MIN</a>&#160;&#160;&#160;28</td></tr>
+<tr class="memitem:a78576a778afdacc60136cab0b1eeb119" id="r_a78576a778afdacc60136cab0b1eeb119"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a78576a778afdacc60136cab0b1eeb119">SAFE_X_MAX</a>&#160;&#160;&#160;212</td></tr>
+<tr class="memitem:a5fcb30dd78201092b8ea66b0d9a728a9" id="r_a5fcb30dd78201092b8ea66b0d9a728a9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5fcb30dd78201092b8ea66b0d9a728a9">SAFE_Y_MIN</a>&#160;&#160;&#160;18</td></tr>
+<tr class="memitem:a702f8971fa5d7f75f21aeeb7b178e0dd" id="r_a702f8971fa5d7f75f21aeeb7b178e0dd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a702f8971fa5d7f75f21aeeb7b178e0dd">SAFE_Y_MAX</a>&#160;&#160;&#160;226</td></tr>
+<tr class="memitem:ab2ed36b98652f54ec3e1fdc8a31c8b13" id="r_ab2ed36b98652f54ec3e1fdc8a31c8b13"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(r,  g,  b)</td></tr>
+<tr class="memitem:a22a9543e081938a146a8bce60a84200a" id="r_a22a9543e081938a146a8bce60a84200a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a22a9543e081938a146a8bce60a84200a">C_BLACK</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(0,   0,   0)</td></tr>
+<tr class="memitem:a67fead37547ff67ca0a269d712e87822" id="r_a67fead37547ff67ca0a269d712e87822"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a67fead37547ff67ca0a269d712e87822">C_WHITE</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 255, 255)</td></tr>
+<tr class="memitem:ada2119191b83fa2fa6d95cfee20afc0b" id="r_ada2119191b83fa2fa6d95cfee20afc0b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ada2119191b83fa2fa6d95cfee20afc0b">C_GRAY</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(120, 120, 120)</td></tr>
+<tr class="memitem:ae0bb342edd062fe31db847632e96ee6a" id="r_ae0bb342edd062fe31db847632e96ee6a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae0bb342edd062fe31db847632e96ee6a">C_DARK</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(10,  14,  22)</td></tr>
+<tr class="memitem:a2e4dd0b4af70107f36c2aa60b1195f01" id="r_a2e4dd0b4af70107f36c2aa60b1195f01"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2e4dd0b4af70107f36c2aa60b1195f01">C_BLUE</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(20,  80,  230)</td></tr>
+<tr class="memitem:a8318e037c99fbf82089b68ba5d603cd0" id="r_a8318e037c99fbf82089b68ba5d603cd0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8318e037c99fbf82089b68ba5d603cd0">C_CYAN</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(0,   210, 220)</td></tr>
+<tr class="memitem:a448d973f9ee30250ec93e600f5d89ed1" id="r_a448d973f9ee30250ec93e600f5d89ed1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a448d973f9ee30250ec93e600f5d89ed1">C_GREEN</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(30,  220, 80)</td></tr>
+<tr class="memitem:a7749aa942f59b07d1e951066e0aeca73" id="r_a7749aa942f59b07d1e951066e0aeca73"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7749aa942f59b07d1e951066e0aeca73">C_YELLOW</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 210, 40)</td></tr>
+<tr class="memitem:a7adb9aaa1eed15caecd92e3837581b53" id="r_a7adb9aaa1eed15caecd92e3837581b53"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7adb9aaa1eed15caecd92e3837581b53">C_RED</a>&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 40,  40)</td></tr>
+<tr class="memitem:a8d0f70780599548d53fe05bc88b2796a" id="r_a8d0f70780599548d53fe05bc88b2796a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8d0f70780599548d53fe05bc88b2796a">INIT_CMD</a>(_cmd, ...)</td></tr>
+<tr class="memitem:af7da4765101f627c6031d04e3d28c407" id="r_af7da4765101f627c6031d04e3d28c407"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af7da4765101f627c6031d04e3d28c407">INIT_CMD_DELAY</a>(_cmd,  _delay_ms, ...)</td></tr>
+<tr class="memitem:a758562ffd53d3b8fc4b24c95dc4ba2b3" id="r_a758562ffd53d3b8fc4b24c95dc4ba2b3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a758562ffd53d3b8fc4b24c95dc4ba2b3">INIT_CMD0</a>(_cmd,  _delay_ms)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:adfd5f83f369e154f337d0f61f6f8308d" id="r_adfd5f83f369e154f337d0f61f6f8308d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#adfd5f83f369e154f337d0f61f6f8308d">lcd_select</a> (void)</td></tr>
+<tr class="memitem:a4c7974ff0d9a43d7a2628d4476f5cbb2" id="r_a4c7974ff0d9a43d7a2628d4476f5cbb2"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4c7974ff0d9a43d7a2628d4476f5cbb2">lcd_deselect</a> (void)</td></tr>
+<tr class="memitem:afa356445fd8482dda91fbf594b4c2f97" id="r_afa356445fd8482dda91fbf594b4c2f97"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#afa356445fd8482dda91fbf594b4c2f97">spi_tx_raw</a> (const void *data, size_t len)</td></tr>
+<tr class="memitem:a8dd574af485b13eebc11f08da5268ccb" id="r_a8dd574af485b13eebc11f08da5268ccb"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a8dd574af485b13eebc11f08da5268ccb">lcd_write_cmd</a> (uint8_t cmd)</td></tr>
+<tr class="memitem:a2e0832a6b96443d3e31c5a61edb0f07d" id="r_a2e0832a6b96443d3e31c5a61edb0f07d"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a2e0832a6b96443d3e31c5a61edb0f07d">lcd_write_cmd_data</a> (uint8_t cmd, const void *data, size_t len)</td></tr>
+<tr class="memitem:a06c1292d05bea65a046d22fc3a17f6bd" id="r_a06c1292d05bea65a046d22fc3a17f6bd"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a06c1292d05bea65a046d22fc3a17f6bd">lcd_write_color_data_after_ramwr</a> (const void *data, size_t len)</td></tr>
+<tr class="memitem:a7db4a03ce825c68196c8f72c4deef6fa" id="r_a7db4a03ce825c68196c8f72c4deef6fa"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a7db4a03ce825c68196c8f72c4deef6fa">backlight_pwm_init</a> (void)</td></tr>
+<tr class="memitem:a33fd6d636e485b51219c0f73e080e56c" id="r_a33fd6d636e485b51219c0f73e080e56c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a33fd6d636e485b51219c0f73e080e56c">display_set_backlight_level</a> (uint8_t percent)</td></tr>
+<tr class="memdesc:a33fd6d636e485b51219c0f73e080e56c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ajusta el brillo de la pantalla mediante PWM LEDC.  <br /></td></tr>
+<tr class="memitem:a4543997af122d5bc756383c1d8c5c6f0" id="r_a4543997af122d5bc756383c1d8c5c6f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4543997af122d5bc756383c1d8c5c6f0">display_set_backlight</a> (bool on)</td></tr>
+<tr class="memdesc:a4543997af122d5bc756383c1d8c5c6f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cambia entre brillo activo y brillo tenue sin apagar la LCD.  <br /></td></tr>
+<tr class="memitem:a8c249e8d1081148397e21b71dde30073" id="r_a8c249e8d1081148397e21b71dde30073"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8c249e8d1081148397e21b71dde30073">display_power_on</a> (void)</td></tr>
+<tr class="memdesc:a8c249e8d1081148397e21b71dde30073"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reactiva visualmente la LCD sin reinicializar el controlador.  <br /></td></tr>
+<tr class="memitem:afdab92f23ec6c9061ebca3fae0cc137c" id="r_afdab92f23ec6c9061ebca3fae0cc137c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a> (void)</td></tr>
+<tr class="memdesc:afdab92f23ec6c9061ebca3fae0cc137c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apaga la visualización entre ciclos de medición.  <br /></td></tr>
+<tr class="memitem:a787d3644d39a781820e1e508f7a35784" id="r_a787d3644d39a781820e1e508f7a35784"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a787d3644d39a781820e1e508f7a35784">display_is_visible</a> (void)</td></tr>
+<tr class="memdesc:a787d3644d39a781820e1e508f7a35784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta el estado visual de la LCD.  <br /></td></tr>
+<tr class="memitem:afa114a3ff036ee4c349994c81feabb78" id="r_afa114a3ff036ee4c349994c81feabb78"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#afa114a3ff036ee4c349994c81feabb78">lcd_gc9a01a_init_sequence</a> (void)</td></tr>
+<tr class="memitem:ad288bc941482783e6057af250deb7d13" id="r_ad288bc941482783e6057af250deb7d13"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ad288bc941482783e6057af250deb7d13">rgb565_to_be</a> (uint16_t color)</td></tr>
+<tr class="memitem:aa24dba37e2e03440187e4a6f798438bb" id="r_aa24dba37e2e03440187e4a6f798438bb"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#aa24dba37e2e03440187e4a6f798438bb">lcd_set_window</a> (uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)</td></tr>
+<tr class="memitem:a371f91e048d02c4f88b69446efffe869" id="r_a371f91e048d02c4f88b69446efffe869"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a371f91e048d02c4f88b69446efffe869">lcd_write_color_repeat</a> (uint16_t color, size_t pixels)</td></tr>
+<tr class="memitem:ae6d40f3c44cceabc95f06e251daa6b00" id="r_ae6d40f3c44cceabc95f06e251daa6b00"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#ae6d40f3c44cceabc95f06e251daa6b00">lcd_fill_rect</a> (int x, int y, int w, int h, uint16_t color)</td></tr>
+<tr class="memitem:a28d6d65930555cfbe0e5ae03f7ca3d86" id="r_a28d6d65930555cfbe0e5ae03f7ca3d86"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a28d6d65930555cfbe0e5ae03f7ca3d86">lcd_fill_screen</a> (uint16_t color)</td></tr>
+<tr class="memitem:a7fedce97fa6a293c4b23840cb9e6533d" id="r_a7fedce97fa6a293c4b23840cb9e6533d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7fedce97fa6a293c4b23840cb9e6533d">glyph5x7</a> (char c, uint8_t out[5])</td></tr>
+<tr class="memitem:a8766718d229af50fc38fddd8cfb22297" id="r_a8766718d229af50fc38fddd8cfb22297"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a8766718d229af50fc38fddd8cfb22297">lcd_push_bitmap</a> (int x, int y, int w, int h, const uint16_t *pixels_be)</td></tr>
+<tr class="memitem:ae0aafdc809681e0fd78d63c31ae069c5" id="r_ae0aafdc809681e0fd78d63c31ae069c5"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae0aafdc809681e0fd78d63c31ae069c5">lcd_draw_char</a> (int x, int y, char c, uint8_t scale, uint16_t fg, uint16_t bg)</td></tr>
+<tr class="memitem:aeea1138872fed8865d6769dca6654adf" id="r_aeea1138872fed8865d6769dca6654adf"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aeea1138872fed8865d6769dca6654adf">lcd_draw_text</a> (int x, int y, const char *text, uint8_t scale, uint16_t fg, uint16_t bg)</td></tr>
+<tr class="memitem:aa5ab2c29f0b72035fd0d1eb1ecbdefdc" id="r_aa5ab2c29f0b72035fd0d1eb1ecbdefdc"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aa5ab2c29f0b72035fd0d1eb1ecbdefdc">text_width_px</a> (const char *text, uint8_t scale)</td></tr>
+<tr class="memitem:a4d265f2d92ae50ab5f8c739174f33119" id="r_a4d265f2d92ae50ab5f8c739174f33119"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4d265f2d92ae50ab5f8c739174f33119">lcd_draw_text_center</a> (int y, const char *text, uint8_t scale, uint16_t fg, uint16_t bg)</td></tr>
+<tr class="memitem:a8e3fe1674eee31b2e55ae2d067905337" id="r_a8e3fe1674eee31b2e55ae2d067905337"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8e3fe1674eee31b2e55ae2d067905337">lcd_draw_text_center_safe</a> (int y, const char *text, uint8_t scale, uint16_t fg, uint16_t bg)</td></tr>
+<tr class="memitem:a6242a30422029384117f00799ab2bd83" id="r_a6242a30422029384117f00799ab2bd83"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a6242a30422029384117f00799ab2bd83">lcd_clear_area</a> (int x, int y, int w, int h)</td></tr>
+<tr class="memitem:afaa91b29203d4e0263d4abfd108d1d95" id="r_afaa91b29203d4e0263d4abfd108d1d95"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#afaa91b29203d4e0263d4abfd108d1d95">lcd_draw_dashboard_frame</a> (void)</td></tr>
+<tr class="memitem:aee36a905b80a3457e88f8ad88d3980cd" id="r_aee36a905b80a3457e88f8ad88d3980cd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aee36a905b80a3457e88f8ad88d3980cd">lcd_draw_value_text</a> (int x, int y, int w, int h, const char *text, uint8_t scale, uint16_t color)</td></tr>
+<tr class="memitem:af7f985bb062d4b8d15962be88af4ca38" id="r_af7f985bb062d4b8d15962be88af4ca38"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#af7f985bb062d4b8d15962be88af4ca38">display_init</a> (void)</td></tr>
+<tr class="memdesc:af7f985bb062d4b8d15962be88af4ca38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la pantalla GC9A01 y el PWM del backlight.  <br /></td></tr>
+<tr class="memitem:af060cd25461b88c138f6a6e8f903f0e9" id="r_af060cd25461b88c138f6a6e8f903f0e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a> (const char *line1, const char *line2)</td></tr>
+<tr class="memdesc:af060cd25461b88c138f6a6e8f903f0e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra un mensaje corto de estado sin borrar el tablero principal.  <br /></td></tr>
+<tr class="memitem:a96230840671898d81d6d2d0566d933ae" id="r_a96230840671898d81d6d2d0566d933ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a96230840671898d81d6d2d0566d933ae">display_show_data</a> (const <a class="el" href="structsensor__data__t.html">sensor_data_t</a> *d)</td></tr>
+<tr class="memdesc:a96230840671898d81d6d2d0566d933ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Presenta/loguea los datos actuales del Nodo 1.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;DISPLAY&quot;</td></tr>
+<tr class="memitem:a3c01e80318e2ebd8fd321f2369825d6a" id="r_a3c01e80318e2ebd8fd321f2369825d6a"><td class="memItemLeft">static spi_device_handle_t&#160;</td><td class="memItemRight"><a class="el" href="#a3c01e80318e2ebd8fd321f2369825d6a">s_spi</a> = NULL</td></tr>
+<tr class="memitem:a6263d32bd6eb1e46146789b3783811e5" id="r_a6263d32bd6eb1e46146789b3783811e5"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6263d32bd6eb1e46146789b3783811e5">s_display_ready</a> = false</td></tr>
+<tr class="memitem:aba04031ece8bc7a980dc14c0d1f03b93" id="r_aba04031ece8bc7a980dc14c0d1f03b93"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aba04031ece8bc7a980dc14c0d1f03b93">s_display_visible</a> = false</td></tr>
+<tr class="memdesc:aba04031ece8bc7a980dc14c0d1f03b93"><td class="mdescLeft">&#160;</td><td class="mdescRight">true cuando el panel está en DISPLAY ON.  <br /></td></tr>
+<tr class="memitem:a0a5f7cb4599dbedb10f016226c0677bf" id="r_a0a5f7cb4599dbedb10f016226c0677bf"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0a5f7cb4599dbedb10f016226c0677bf">s_bl_ready</a> = false</td></tr>
+<tr class="memitem:a5168b9cc67b8cc7bdeba95d0e8aefee3" id="r_a5168b9cc67b8cc7bdeba95d0e8aefee3"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a5168b9cc67b8cc7bdeba95d0e8aefee3">s_dashboard_drawn</a> = false</td></tr>
+<tr class="memitem:a3bc3e888b2c9b68721e354d13216c151" id="r_a3bc3e888b2c9b68721e354d13216c151"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a3bc3e888b2c9b68721e354d13216c151">s_frame_counter</a> = 0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Driver SPI robusto para la LCD circular GC9A01A de la Waveshare ESP32-S3-Touch-LCD-1.28, con orientación corregida y layout circular seguro. </p>
+<p>CAMBIO V2 — diagnóstico aplicado:</p><ul>
+<li>Se deja de usar el CS automático del periférico SPI y se controla CS a mano. Esto mantiene CS bajo durante cada comando con sus parámetros y durante RAMWR.</li>
+<li>Se corrige COLMOD de 0x05 a 0x55 para RGB565 en GC9A01A.</li>
+<li>Se usa una secuencia de inicialización basada en el driver oficial esp_lcd_gc9a01 de Espressif y se agregan SLPOUT, NORON, INVON y DISPON explícitos.</li>
+<li>Se baja el reloj SPI a 10 MHz para depuración estable. La placa soporta más, pero primero hay que confirmar que la pantalla muestre imagen.</li>
+<li>Se agrega prueba visual obligatoria al arranque: blanco, rojo, verde, azul y luego texto. Si esto no aparece, el problema ya no está en la función que muestra los datos sino en SPI/pines/revisión/flash.</li>
+</ul>
+<p>Pines internos confirmados para Waveshare ESP32-S3-Touch-LCD-1.28 Rev3: LCD_BL GPIO2 LCD_DC GPIO8 LCD_CS GPIO9 LCD_CLK GPIO10 LCD_MOSI GPIO11 LCD_MISO GPIO12 (no se necesita para escribir) LCD_RST GPIO14 </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="af0cb877860f3bd2671122b686313b7f2" name="af0cb877860f3bd2671122b686313b7f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0cb877860f3bd2671122b686313b7f2">&#9670;&#160;</a></span>BL_DUTY_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_DUTY_MAX&#160;&#160;&#160;((1U &lt;&lt; 10) - 1U)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00070">70</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="af9c35d183d4338b75001d289f9e65d0b" name="af9c35d183d4338b75001d289f9e65d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9c35d183d4338b75001d289f9e65d0b">&#9670;&#160;</a></span>BL_LEDC_CHANNEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_LEDC_CHANNEL&#160;&#160;&#160;LEDC_CHANNEL_0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00067">67</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="a67e8a58cc470a5643605aded3141ae05" name="a67e8a58cc470a5643605aded3141ae05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67e8a58cc470a5643605aded3141ae05">&#9670;&#160;</a></span>BL_LEDC_FREQ_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_LEDC_FREQ_HZ&#160;&#160;&#160;5000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00068">68</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>.</p>
+
+</div>
+</div>
+<a id="a1fc8ed6a4b37fdcbc3a1d86dbbad00f1" name="a1fc8ed6a4b37fdcbc3a1d86dbbad00f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fc8ed6a4b37fdcbc3a1d86dbbad00f1">&#9670;&#160;</a></span>BL_LEDC_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_LEDC_MODE&#160;&#160;&#160;LEDC_LOW_SPEED_MODE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00065">65</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="af5cc9780205929f3e497fee98866555f" name="af5cc9780205929f3e497fee98866555f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5cc9780205929f3e497fee98866555f">&#9670;&#160;</a></span>BL_LEDC_RES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_LEDC_RES&#160;&#160;&#160;LEDC_TIMER_10_BIT</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00069">69</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>.</p>
+
+</div>
+</div>
+<a id="a10ec775425b612df1896655ed83f4e49" name="a10ec775425b612df1896655ed83f4e49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ec775425b612df1896655ed83f4e49">&#9670;&#160;</a></span>BL_LEDC_TIMER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BL_LEDC_TIMER&#160;&#160;&#160;LEDC_TIMER_0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00066">66</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>.</p>
+
+</div>
+</div>
+<a id="a22a9543e081938a146a8bce60a84200a" name="a22a9543e081938a146a8bce60a84200a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22a9543e081938a146a8bce60a84200a">&#9670;&#160;</a></span>C_BLACK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_BLACK&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(0,   0,   0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00107">107</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a2e4dd0b4af70107f36c2aa60b1195f01" name="a2e4dd0b4af70107f36c2aa60b1195f01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e4dd0b4af70107f36c2aa60b1195f01">&#9670;&#160;</a></span>C_BLUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_BLUE&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(20,  80,  230)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00111">111</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a8318e037c99fbf82089b68ba5d603cd0" name="a8318e037c99fbf82089b68ba5d603cd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8318e037c99fbf82089b68ba5d603cd0">&#9670;&#160;</a></span>C_CYAN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_CYAN&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(0,   210, 220)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00112">112</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a> y <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="ae0bb342edd062fe31db847632e96ee6a" name="ae0bb342edd062fe31db847632e96ee6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0bb342edd062fe31db847632e96ee6a">&#9670;&#160;</a></span>C_DARK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_DARK&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(10,  14,  22)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00110">110</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="display__lcd_8c_source.html#l00692">lcd_clear_area()</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a> y <a class="el" href="display__lcd_8c_source.html#l00727">lcd_draw_value_text()</a>.</p>
+
+</div>
+</div>
+<a id="ada2119191b83fa2fa6d95cfee20afc0b" name="ada2119191b83fa2fa6d95cfee20afc0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada2119191b83fa2fa6d95cfee20afc0b">&#9670;&#160;</a></span>C_GRAY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_GRAY&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(120, 120, 120)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00109">109</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a> y <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a448d973f9ee30250ec93e600f5d89ed1" name="a448d973f9ee30250ec93e600f5d89ed1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a448d973f9ee30250ec93e600f5d89ed1">&#9670;&#160;</a></span>C_GREEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_GREEN&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(30,  220, 80)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00113">113</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>.</p>
+
+</div>
+</div>
+<a id="a7adb9aaa1eed15caecd92e3837581b53" name="a7adb9aaa1eed15caecd92e3837581b53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7adb9aaa1eed15caecd92e3837581b53">&#9670;&#160;</a></span>C_RED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_RED&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 40,  40)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00115">115</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a67fead37547ff67ca0a269d712e87822" name="a67fead37547ff67ca0a269d712e87822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67fead37547ff67ca0a269d712e87822">&#9670;&#160;</a></span>C_WHITE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_WHITE&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 255, 255)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00108">108</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a> y <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a7749aa942f59b07d1e951066e0aeca73" name="a7749aa942f59b07d1e951066e0aeca73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7749aa942f59b07d1e951066e0aeca73">&#9670;&#160;</a></span>C_YELLOW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define C_YELLOW&#160;&#160;&#160;<a class="el" href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">RGB565</a>(255, 210, 40)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00114">114</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="ae4ce3a9fdb55c87dd5990b6a066e259e" name="ae4ce3a9fdb55c87dd5990b6a066e259e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4ce3a9fdb55c87dd5990b6a066e259e">&#9670;&#160;</a></span>CMD_CASET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_CASET&#160;&#160;&#160;0x2A</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00079">79</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>.</p>
+
+</div>
+</div>
+<a id="a1daea3d506e13bd9f550274704ccda04" name="a1daea3d506e13bd9f550274704ccda04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1daea3d506e13bd9f550274704ccda04">&#9670;&#160;</a></span>CMD_COLMOD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_COLMOD&#160;&#160;&#160;0x3A</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00083">83</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="aa0df460dcde49ac4871a6b470d287125" name="aa0df460dcde49ac4871a6b470d287125"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0df460dcde49ac4871a6b470d287125">&#9670;&#160;</a></span>CMD_DISPOFF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_DISPOFF&#160;&#160;&#160;0x28</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00077">77</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a>.</p>
+
+</div>
+</div>
+<a id="a2c8bd6921c9970165f583e5539ddfa3a" name="a2c8bd6921c9970165f583e5539ddfa3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c8bd6921c9970165f583e5539ddfa3a">&#9670;&#160;</a></span>CMD_DISPON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_DISPON&#160;&#160;&#160;0x29</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00078">78</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a> y <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="ab69bbf26580a663b429fa630e59c3b17" name="ab69bbf26580a663b429fa630e59c3b17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab69bbf26580a663b429fa630e59c3b17">&#9670;&#160;</a></span>CMD_INVOFF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_INVOFF&#160;&#160;&#160;0x20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00075">75</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a542d44e81148532d7c809c9a61feb8aa" name="a542d44e81148532d7c809c9a61feb8aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a542d44e81148532d7c809c9a61feb8aa">&#9670;&#160;</a></span>CMD_INVON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_INVON&#160;&#160;&#160;0x21</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00076">76</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a13ad38329e49bc95b232be93535cae89" name="a13ad38329e49bc95b232be93535cae89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13ad38329e49bc95b232be93535cae89">&#9670;&#160;</a></span>CMD_MADCTL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_MADCTL&#160;&#160;&#160;0x36</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00082">82</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a24c87e19f8f155352da3a63e020902ea" name="a24c87e19f8f155352da3a63e020902ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24c87e19f8f155352da3a63e020902ea">&#9670;&#160;</a></span>CMD_NORON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_NORON&#160;&#160;&#160;0x13</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00074">74</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a987c997463b48bd31bd59f737b2d5631" name="a987c997463b48bd31bd59f737b2d5631"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a987c997463b48bd31bd59f737b2d5631">&#9670;&#160;</a></span>CMD_RAMWR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_RAMWR&#160;&#160;&#160;0x2C</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00081">81</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="a73265882d44404cedad246cf9036a8b3" name="a73265882d44404cedad246cf9036a8b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73265882d44404cedad246cf9036a8b3">&#9670;&#160;</a></span>CMD_RASET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_RASET&#160;&#160;&#160;0x2B</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00080">80</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>.</p>
+
+</div>
+</div>
+<a id="a7694dbd26d7c80144d0cbb3f7cdf2519" name="a7694dbd26d7c80144d0cbb3f7cdf2519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7694dbd26d7c80144d0cbb3f7cdf2519">&#9670;&#160;</a></span>CMD_SLPOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD_SLPOUT&#160;&#160;&#160;0x11</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00073">73</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a8d0f70780599548d53fe05bc88b2796a" name="a8d0f70780599548d53fe05bc88b2796a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d0f70780599548d53fe05bc88b2796a">&#9670;&#160;</a></span>INIT_CMD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INIT_CMD</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">{ (_cmd), (<span class="keyword">const</span> uint8_t[]){__VA_ARGS__}, (uint8_t)<span class="keyword">sizeof</span>((<span class="keyword">const</span> uint8_t[]){__VA_ARGS__}), 0 }</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00355">355</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a758562ffd53d3b8fc4b24c95dc4ba2b3" name="a758562ffd53d3b8fc4b24c95dc4ba2b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a758562ffd53d3b8fc4b24c95dc4ba2b3">&#9670;&#160;</a></span>INIT_CMD0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INIT_CMD0</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_delay_ms</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">{ (_cmd), NULL, 0, (_delay_ms) }</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00359">359</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="af7da4765101f627c6031d04e3d28c407" name="af7da4765101f627c6031d04e3d28c407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7da4765101f627c6031d04e3d28c407">&#9670;&#160;</a></span>INIT_CMD_DELAY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INIT_CMD_DELAY</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_delay_ms</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">{ (_cmd), (<span class="keyword">const</span> uint8_t[]){__VA_ARGS__}, (uint8_t)<span class="keyword">sizeof</span>((<span class="keyword">const</span> uint8_t[]){__VA_ARGS__}), (_delay_ms) }</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00357">357</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a53a8b2a971de4b88047192655a48b651" name="a53a8b2a971de4b88047192655a48b651"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53a8b2a971de4b88047192655a48b651">&#9670;&#160;</a></span>LCD_HEIGHT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LCD_HEIGHT&#160;&#160;&#160;240</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00060">60</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a>, <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>, <a class="el" href="display__lcd_8c_source.html#l00539">lcd_fill_screen()</a> y <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>.</p>
+
+</div>
+</div>
+<a id="ab92e6ca5a63084dc89b10b01c1f43a36" name="ab92e6ca5a63084dc89b10b01c1f43a36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab92e6ca5a63084dc89b10b01c1f43a36">&#9670;&#160;</a></span>LCD_HOST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LCD_HOST&#160;&#160;&#160;SPI2_HOST</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00058">58</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="a3d0f1f846e3324a687a457aa526cc571" name="a3d0f1f846e3324a687a457aa526cc571"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d0f1f846e3324a687a457aa526cc571">&#9670;&#160;</a></span>LCD_MADCTL_VALUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LCD_MADCTL_VALUE&#160;&#160;&#160;(<a class="el" href="#a6d18ed48efb3186877a07d0e81155453">MADCTL_MX</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00094">94</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a49c7f9040c58ee14daba3838e87ca93a" name="a49c7f9040c58ee14daba3838e87ca93a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c7f9040c58ee14daba3838e87ca93a">&#9670;&#160;</a></span>LCD_SPI_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LCD_SPI_HZ&#160;&#160;&#160;(10 * 1000 * 1000)   /* Primero estabilidad, luego se puede subir. */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00061">61</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="a19693eac3018d3e7800fde141921b812" name="a19693eac3018d3e7800fde141921b812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19693eac3018d3e7800fde141921b812">&#9670;&#160;</a></span>LCD_WIDTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LCD_WIDTH&#160;&#160;&#160;240</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00059">59</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a>, <a class="el" href="display__lcd_8c_source.html#l00667">lcd_draw_text_center()</a>, <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a>, <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>, <a class="el" href="display__lcd_8c_source.html#l00539">lcd_fill_screen()</a>, <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="a659f0d6f0c258a3d91f882a59dfa76f5" name="a659f0d6f0c258a3d91f882a59dfa76f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a659f0d6f0c258a3d91f882a59dfa76f5">&#9670;&#160;</a></span>MADCTL_BGR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MADCTL_BGR&#160;&#160;&#160;0x08</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00093">93</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="adc23a239d2b6976d53254ef4fc5d1713" name="adc23a239d2b6976d53254ef4fc5d1713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc23a239d2b6976d53254ef4fc5d1713">&#9670;&#160;</a></span>MADCTL_MV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MADCTL_MV&#160;&#160;&#160;0x20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00092">92</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a6d18ed48efb3186877a07d0e81155453" name="a6d18ed48efb3186877a07d0e81155453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d18ed48efb3186877a07d0e81155453">&#9670;&#160;</a></span>MADCTL_MX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MADCTL_MX&#160;&#160;&#160;0x40</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00091">91</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="ab30e6bd24448245df1d60a3e1c4ddbdf" name="ab30e6bd24448245df1d60a3e1c4ddbdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab30e6bd24448245df1d60a3e1c4ddbdf">&#9670;&#160;</a></span>MADCTL_MY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MADCTL_MY&#160;&#160;&#160;0x80</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00090">90</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a003b63760ab42341e431d30aab57e679" name="a003b63760ab42341e431d30aab57e679"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a003b63760ab42341e431d30aab57e679">&#9670;&#160;</a></span>PIN_LCD_BL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_BL&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00051">51</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="a7f98e529d484e0cf50b62496b0bdc982" name="a7f98e529d484e0cf50b62496b0bdc982"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f98e529d484e0cf50b62496b0bdc982">&#9670;&#160;</a></span>PIN_LCD_CS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_CS&#160;&#160;&#160;9</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00053">53</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00135">lcd_deselect()</a> y <a class="el" href="display__lcd_8c_source.html#l00130">lcd_select()</a>.</p>
+
+</div>
+</div>
+<a id="a644a5c8c1ea9ff2db86c9ced02ba6702" name="a644a5c8c1ea9ff2db86c9ced02ba6702"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a644a5c8c1ea9ff2db86c9ced02ba6702">&#9670;&#160;</a></span>PIN_LCD_DC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_DC&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00052">52</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="a8afc4d7e4afd52057a8ee95a22b187cd" name="a8afc4d7e4afd52057a8ee95a22b187cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8afc4d7e4afd52057a8ee95a22b187cd">&#9670;&#160;</a></span>PIN_LCD_MOSI</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_MOSI&#160;&#160;&#160;11</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00055">55</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="ad1bdf690e0543a9f853b5eb283545d22" name="ad1bdf690e0543a9f853b5eb283545d22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1bdf690e0543a9f853b5eb283545d22">&#9670;&#160;</a></span>PIN_LCD_RST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_RST&#160;&#160;&#160;14</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00056">56</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="a308e4bc8cde521d62e0c5d32e7e5b619" name="a308e4bc8cde521d62e0c5d32e7e5b619"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a308e4bc8cde521d62e0c5d32e7e5b619">&#9670;&#160;</a></span>PIN_LCD_SCLK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PIN_LCD_SCLK&#160;&#160;&#160;10</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00054">54</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="ab2ed36b98652f54ec3e1fdc8a31c8b13" name="ab2ed36b98652f54ec3e1fdc8a31c8b13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2ed36b98652f54ec3e1fdc8a31c8b13">&#9670;&#160;</a></span>RGB565</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RGB565</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(uint16_t)((((r) &amp; 0xF8) &lt;&lt; 8) | (((g) &amp; 0xFC) &lt;&lt; 3) | ((b) &gt;&gt; 3))</div>
+</div><!-- fragment -->
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00106">106</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a78576a778afdacc60136cab0b1eeb119" name="a78576a778afdacc60136cab0b1eeb119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78576a778afdacc60136cab0b1eeb119">&#9670;&#160;</a></span>SAFE_X_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SAFE_X_MAX&#160;&#160;&#160;212</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00101">101</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a>.</p>
+
+</div>
+</div>
+<a id="a64cc50a445d347faed24fdd067a9bcb3" name="a64cc50a445d347faed24fdd067a9bcb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64cc50a445d347faed24fdd067a9bcb3">&#9670;&#160;</a></span>SAFE_X_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SAFE_X_MIN&#160;&#160;&#160;28</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00100">100</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a>.</p>
+
+</div>
+</div>
+<a id="a702f8971fa5d7f75f21aeeb7b178e0dd" name="a702f8971fa5d7f75f21aeeb7b178e0dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a702f8971fa5d7f75f21aeeb7b178e0dd">&#9670;&#160;</a></span>SAFE_Y_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SAFE_Y_MAX&#160;&#160;&#160;226</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00103">103</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="a5fcb30dd78201092b8ea66b0d9a728a9" name="a5fcb30dd78201092b8ea66b0d9a728a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fcb30dd78201092b8ea66b0d9a728a9">&#9670;&#160;</a></span>SAFE_Y_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SAFE_Y_MIN&#160;&#160;&#160;18</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00102">102</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+</div>
+</div>
+<a id="ae1f19830645530f3a15874d8bc0c283d" name="ae1f19830645530f3a15874d8bc0c283d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1f19830645530f3a15874d8bc0c283d">&#9670;&#160;</a></span>SPI_CHUNK_BYTES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPI_CHUNK_BYTES&#160;&#160;&#160;4092                 /* Seguro para DMA/stack sin PSRAM. */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00062">62</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a7db4a03ce825c68196c8f72c4deef6fa" name="a7db4a03ce825c68196c8f72c4deef6fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7db4a03ce825c68196c8f72c4deef6fa">&#9670;&#160;</a></span>backlight_pwm_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t backlight_pwm_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00207">207</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00067">BL_LEDC_CHANNEL</a>, <a class="el" href="display__lcd_8c_source.html#l00068">BL_LEDC_FREQ_HZ</a>, <a class="el" href="display__lcd_8c_source.html#l00065">BL_LEDC_MODE</a>, <a class="el" href="display__lcd_8c_source.html#l00069">BL_LEDC_RES</a>, <a class="el" href="display__lcd_8c_source.html#l00066">BL_LEDC_TIMER</a>, <a class="el" href="display__lcd_8c_source.html#l00051">PIN_LCD_BL</a>, <a class="el" href="display__lcd_8c_source.html#l00120">s_bl_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="af7f985bb062d4b8d15962be88af4ca38" name="af7f985bb062d4b8d15962be88af4ca38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f985bb062d4b8d15962be88af4ca38">&#9670;&#160;</a></span>display_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t display_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la pantalla GC9A01 y el PWM del backlight. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la pantalla y el canal LEDC quedan configurados. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00737">737</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>, <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a>, <a class="el" href="display__lcd_8c_source.html#l00058">LCD_HOST</a>, <a class="el" href="display__lcd_8c_source.html#l00094">LCD_MADCTL_VALUE</a>, <a class="el" href="display__lcd_8c_source.html#l00061">LCD_SPI_HZ</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00051">PIN_LCD_BL</a>, <a class="el" href="display__lcd_8c_source.html#l00053">PIN_LCD_CS</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a>, <a class="el" href="display__lcd_8c_source.html#l00055">PIN_LCD_MOSI</a>, <a class="el" href="display__lcd_8c_source.html#l00056">PIN_LCD_RST</a>, <a class="el" href="display__lcd_8c_source.html#l00054">PIN_LCD_SCLK</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>, <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>, <a class="el" href="display__lcd_8c_source.html#l00117">s_spi</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>.</p>
+
+</div>
+</div>
+<a id="a787d3644d39a781820e1e508f7a35784" name="a787d3644d39a781820e1e508f7a35784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a787d3644d39a781820e1e508f7a35784">&#9670;&#160;</a></span>display_is_visible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool display_is_visible </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta el estado visual de la LCD. </p>
+<p>Indica si la pantalla está actualmente visible.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si la pantalla está visible; false si está apagada por ahorro.</dd></dl>
+<p>Consulta el estado visual de la LCD.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el panel está en DISPLAY ON; false si está apagado visualmente mediante DISPLAY OFF/backlight 0 %. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00336">336</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+</div>
+</div>
+<a id="afdab92f23ec6c9061ebca3fae0cc137c" name="afdab92f23ec6c9061ebca3fae0cc137c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdab92f23ec6c9061ebca3fae0cc137c">&#9670;&#160;</a></span>display_power_off()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_power_off </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apaga la visualización entre ciclos de medición. </p>
+<p>Apaga visualmente la pantalla entre actualizaciones de datos.</p>
+<p>Qué hace: coloca el backlight en 0 % y envía DISPOFF (0x28). La memoria gráfica del panel no se borra y el SPI queda configurado.</p>
+<p>Por qué se implementó así: en esta placa la LCD tiene retroiluminación; apagar solo el backlight ya reduce el consumo más visible. Enviar DISPOFF agrega una capa extra de ahorro sin asumir que se puede cortar alimentación física al panel.</p>
+<p>Cómo contribuye a eficiencia energética: evita mantener iluminada una LCD mientras el usuario no tiene datos nuevos que leer; el nodo mide y transmite cada 10 s, pero la pantalla solo se usa en la ventana útil de lectura.</p>
+<p>Apaga la visualización entre ciclos de medición.</p>
+<p>Qué hace: baja el backlight a 0 % y envía DISPLAY OFF al controlador GC9A01A. No destruye el bus SPI ni borra la memoria gráfica, así que el próximo encendido es rápido y no requiere reinicializar todo el panel.</p>
+<p>Por qué se implementó así: apagar completamente y reinicializar la LCD en cada ciclo produce más latencia y riesgo de parpadeo. DISPLAY OFF + backlight 0 % es un punto intermedio más estable para un ciclo de 10 s.</p>
+<p>Cómo contribuye a eficiencia energética: evita consumo continuo del backlight mientras el nodo está leyendo sensores y esperando la siguiente actualización visible. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00317">317</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00077">CMD_DISPOFF</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="a8c249e8d1081148397e21b71dde30073" name="a8c249e8d1081148397e21b71dde30073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c249e8d1081148397e21b71dde30073">&#9670;&#160;</a></span>display_power_on()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_power_on </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reactiva visualmente la LCD sin reinicializar el controlador. </p>
+<p>Activa visualmente la pantalla para presentar datos recientes.</p>
+<p>Qué hace: si la pantalla estaba en DISPLAY OFF, envía DISPON (0x29) al GC9A01A y espera un tiempo corto para que el panel vuelva a estar visible. Luego sube el backlight con PWM.</p>
+<p>Por qué se implementó así: para el ciclo de 10 s del Nodo 1 no conviene reinicializar toda la pantalla ni usar deep sleep del panel en cada vuelta; DISPLAY ON/OFF es más rápido y evita parpadeos fuertes. Esta decisión se basa en el enfoque de temporización por FreeRTOS visto en clase y en los comandos estándar tipo MIPI DCS usados por controladores como GC9A01A.</p>
+<p>Cómo contribuye a eficiencia energética: permite que la pantalla permanezca apagada visualmente durante la adquisición de sensores y vuelva a encender solo cuando existen datos nuevos que leer.</p>
+<p>Reactiva visualmente la LCD sin reinicializar el controlador.</p>
+<p>Qué hace: envía el comando DISPLAY ON al controlador GC9A01A si la pantalla estaba apagada y deja listo el backlight para que el usuario lea la información.</p>
+<p>Por qué se implementó así: el requerimiento exige presentar los datos en pantalla cada 10 s, pero no exige mantener el backlight encendido todo el tiempo. Por eso se despierta la pantalla únicamente cuando hay datos nuevos.</p>
+<p>Cómo contribuye a eficiencia energética: reduce el tiempo con backlight encendido, que es una de las cargas más costosas de una LCD pequeña. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00287">287</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00078">CMD_DISPON</a>, <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00119">s_display_visible</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="a4543997af122d5bc756383c1d8c5c6f0" name="a4543997af122d5bc756383c1d8c5c6f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4543997af122d5bc756383c1d8c5c6f0">&#9670;&#160;</a></span>display_set_backlight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_set_backlight </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cambia entre brillo activo y brillo tenue sin apagar la LCD. </p>
+<p>Enciende o atenúa el backlight con niveles seguros predefinidos.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">on</td><td>true para lectura/envío; false para espera entre ciclos.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Cambia entre brillo activo y brillo tenue sin apagar la LCD.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">on</td><td>true para brillo activo, false para brillo tenue. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00265">265</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="a33fd6d636e485b51219c0f73e080e56c" name="a33fd6d636e485b51219c0f73e080e56c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33fd6d636e485b51219c0f73e080e56c">&#9670;&#160;</a></span>display_set_backlight_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_set_backlight_level </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>percent</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ajusta el brillo de la pantalla mediante PWM LEDC. </p>
+<p>Define manualmente el brillo del backlight en porcentaje.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent</td><td>Porcentaje de brillo entre 0 y 100.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Qué hace: convierte un porcentaje humano a duty cycle LEDC. Por qué se implementó así: el material de clase presenta PWM como técnica para controlar la energía entregada a una carga; aquí la carga es el backlight de la LCD. Cómo contribuye a eficiencia: bajar el duty cycle reduce consumo del backlight sin apagarlo completamente, evitando el parpadeo brusco.</p>
+<p>Ajusta el brillo de la pantalla mediante PWM LEDC.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">percent</td><td>Porcentaje 0-100. Valores mayores se saturan a 100. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00246">246</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00070">BL_DUTY_MAX</a>, <a class="el" href="display__lcd_8c_source.html#l00067">BL_LEDC_CHANNEL</a>, <a class="el" href="display__lcd_8c_source.html#l00065">BL_LEDC_MODE</a> y <a class="el" href="display__lcd_8c_source.html#l00120">s_bl_ready</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a>, <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a> y <a class="el" href="display__lcd_8c_source.html#l00265">display_set_backlight()</a>.</p>
+
+</div>
+</div>
+<a id="a96230840671898d81d6d2d0566d933ae" name="a96230840671898d81d6d2d0566d933ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96230840671898d81d6d2d0566d933ae">&#9670;&#160;</a></span>display_show_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_show_data </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsensor__data__t.html">sensor_data_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Presenta/loguea los datos actuales del Nodo 1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Puntero a la estructura interna con IMU, SpO2 y BPM.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Nota</dt><dd>Esta versión dibuja texto real en la LCD y conserva el log serial como evidencia de prueba. No depende de LVGL ni de TFT_eSPI. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00821">821</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="sensor__data_8h_source.html#l00118">sensor_data_t::accel_x</a>, <a class="el" href="sensor__data_8h_source.html#l00119">sensor_data_t::accel_y</a>, <a class="el" href="sensor__data_8h_source.html#l00120">sensor_data_t::accel_z</a>, <a class="el" href="sensor__data_8h_source.html#l00127">sensor_data_t::bpm</a>, <a class="el" href="display__lcd_8c_source.html#l00112">C_CYAN</a>, <a class="el" href="display__lcd_8c_source.html#l00109">C_GRAY</a>, <a class="el" href="display__lcd_8c_source.html#l00113">C_GREEN</a>, <a class="el" href="display__lcd_8c_source.html#l00108">C_WHITE</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="sensor__data_8h_source.html#l00122">sensor_data_t::gyro_x</a>, <a class="el" href="sensor__data_8h_source.html#l00123">sensor_data_t::gyro_y</a>, <a class="el" href="sensor__data_8h_source.html#l00124">sensor_data_t::gyro_z</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00727">lcd_draw_value_text()</a>, <a class="el" href="display__lcd_8c_source.html#l00689">s_dashboard_drawn</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>, <a class="el" href="display__lcd_8c_source.html#l00690">s_frame_counter</a>, <a class="el" href="sensor__data_8h_source.html#l00126">sensor_data_t::spo2</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="af060cd25461b88c138f6a6e8f903f0e9" name="af060cd25461b88c138f6a6e8f903f0e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af060cd25461b88c138f6a6e8f903f0e9">&#9670;&#160;</a></span>display_show_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display_show_status </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>line1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>line2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra un mensaje corto de estado sin borrar el tablero principal. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line1</td><td>Primera línea de estado, puede ser NULL. </td></tr>
+    <tr><td class="paramname">line2</td><td>Segunda línea de estado, puede ser NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00804">804</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00112">C_CYAN</a>, <a class="el" href="display__lcd_8c_source.html#l00110">C_DARK</a>, <a class="el" href="display__lcd_8c_source.html#l00108">C_WHITE</a>, <a class="el" href="display__lcd_8c_source.html#l00692">lcd_clear_area()</a>, <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a> y <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>, <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a> y <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a>.</p>
+
+</div>
+</div>
+<a id="a7fedce97fa6a293c4b23840cb9e6533d" name="a7fedce97fa6a293c4b23840cb9e6533d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fedce97fa6a293c4b23840cb9e6533d">&#9670;&#160;</a></span>glyph5x7()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void glyph5x7 </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>out</em></span>[5]&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00545">545</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a>.</p>
+
+</div>
+</div>
+<a id="a6242a30422029384117f00799ab2bd83" name="a6242a30422029384117f00799ab2bd83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6242a30422029384117f00799ab2bd83">&#9670;&#160;</a></span>lcd_clear_area()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_clear_area </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00692">692</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00110">C_DARK</a> y <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a> y <a class="el" href="display__lcd_8c_source.html#l00727">lcd_draw_value_text()</a>.</p>
+
+</div>
+</div>
+<a id="a4c7974ff0d9a43d7a2628d4476f5cbb2" name="a4c7974ff0d9a43d7a2628d4476f5cbb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c7974ff0d9a43d7a2628d4476f5cbb2">&#9670;&#160;</a></span>lcd_deselect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_deselect </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00135">135</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00053">PIN_LCD_CS</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="ae0aafdc809681e0fd78d63c31ae069c5" name="ae0aafdc809681e0fd78d63c31ae069c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0aafdc809681e0fd78d63c31ae069c5">&#9670;&#160;</a></span>lcd_draw_char()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_char </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>fg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>bg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00610">610</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00545">glyph5x7()</a>, <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a>, <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a> y <a class="el" href="display__lcd_8c_source.html#l00451">rgb565_to_be()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00646">lcd_draw_text()</a>.</p>
+
+</div>
+</div>
+<a id="afaa91b29203d4e0263d4abfd108d1d95" name="afaa91b29203d4e0263d4abfd108d1d95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afaa91b29203d4e0263d4abfd108d1d95">&#9670;&#160;</a></span>lcd_draw_dashboard_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_dashboard_frame </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00697">697</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00112">C_CYAN</a>, <a class="el" href="display__lcd_8c_source.html#l00110">C_DARK</a>, <a class="el" href="display__lcd_8c_source.html#l00109">C_GRAY</a>, <a class="el" href="display__lcd_8c_source.html#l00108">C_WHITE</a>, <a class="el" href="display__lcd_8c_source.html#l00114">C_YELLOW</a>, <a class="el" href="display__lcd_8c_source.html#l00646">lcd_draw_text()</a>, <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a>, <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>, <a class="el" href="display__lcd_8c_source.html#l00539">lcd_fill_screen()</a>, <a class="el" href="display__lcd_8c_source.html#l00689">s_dashboard_drawn</a> y <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>.</p>
+
+</div>
+</div>
+<a id="aeea1138872fed8865d6769dca6654adf" name="aeea1138872fed8865d6769dca6654adf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeea1138872fed8865d6769dca6654adf">&#9670;&#160;</a></span>lcd_draw_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_text </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>fg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>bg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00646">646</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00667">lcd_draw_text_center()</a>, <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a> y <a class="el" href="display__lcd_8c_source.html#l00727">lcd_draw_value_text()</a>.</p>
+
+</div>
+</div>
+<a id="a4d265f2d92ae50ab5f8c739174f33119" name="a4d265f2d92ae50ab5f8c739174f33119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d265f2d92ae50ab5f8c739174f33119">&#9670;&#160;</a></span>lcd_draw_text_center()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_text_center </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>fg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>bg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00667">667</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00646">lcd_draw_text()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a> y <a class="el" href="display__lcd_8c_source.html#l00659">text_width_px()</a>.</p>
+
+</div>
+</div>
+<a id="a8e3fe1674eee31b2e55ae2d067905337" name="a8e3fe1674eee31b2e55ae2d067905337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e3fe1674eee31b2e55ae2d067905337">&#9670;&#160;</a></span>lcd_draw_text_center_safe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_text_center_safe </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>fg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>bg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00673">673</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00646">lcd_draw_text()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00101">SAFE_X_MAX</a>, <a class="el" href="display__lcd_8c_source.html#l00100">SAFE_X_MIN</a> y <a class="el" href="display__lcd_8c_source.html#l00659">text_width_px()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a> y <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="aee36a905b80a3457e88f8ad88d3980cd" name="aee36a905b80a3457e88f8ad88d3980cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee36a905b80a3457e88f8ad88d3980cd">&#9670;&#160;</a></span>lcd_draw_value_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_draw_value_text </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00727">727</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00110">C_DARK</a>, <a class="el" href="display__lcd_8c_source.html#l00692">lcd_clear_area()</a> y <a class="el" href="display__lcd_8c_source.html#l00646">lcd_draw_text()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>.</p>
+
+</div>
+</div>
+<a id="ae6d40f3c44cceabc95f06e251daa6b00" name="ae6d40f3c44cceabc95f06e251daa6b00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6d40f3c44cceabc95f06e251daa6b00">&#9670;&#160;</a></span>lcd_fill_rect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_fill_rect </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00502">502</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a>, <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00692">lcd_clear_area()</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a> y <a class="el" href="display__lcd_8c_source.html#l00539">lcd_fill_screen()</a>.</p>
+
+</div>
+</div>
+<a id="a28d6d65930555cfbe0e5ae03f7ca3d86" name="a28d6d65930555cfbe0e5ae03f7ca3d86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28d6d65930555cfbe0e5ae03f7ca3d86">&#9670;&#160;</a></span>lcd_fill_screen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_fill_screen </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>color</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00539">539</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>, <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a> y <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="afa114a3ff036ee4c349994c81feabb78" name="afa114a3ff036ee4c349994c81feabb78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa114a3ff036ee4c349994c81feabb78">&#9670;&#160;</a></span>lcd_gc9a01a_init_sequence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_gc9a01a_init_sequence </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00362">362</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00083">CMD_COLMOD</a>, <a class="el" href="display__lcd_8c_source.html#l00078">CMD_DISPON</a>, <a class="el" href="display__lcd_8c_source.html#l00076">CMD_INVON</a>, <a class="el" href="display__lcd_8c_source.html#l00082">CMD_MADCTL</a>, <a class="el" href="display__lcd_8c_source.html#l00074">CMD_NORON</a>, <a class="el" href="display__lcd_8c_source.html#l00073">CMD_SLPOUT</a>, <a class="el" href="display__lcd_8c_source.html#l00355">INIT_CMD</a>, <a class="el" href="display__lcd_8c_source.html#l00359">INIT_CMD0</a>, <a class="el" href="display__lcd_8c_source.html#l00094">LCD_MADCTL_VALUE</a>, <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>.</p>
+
+</div>
+</div>
+<a id="a8766718d229af50fc38fddd8cfb22297" name="a8766718d229af50fc38fddd8cfb22297"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8766718d229af50fc38fddd8cfb22297">&#9670;&#160;</a></span>lcd_push_bitmap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_push_bitmap </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>w</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint16_t *</td>          <td class="paramname"><span class="paramname"><em>pixels_be</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00595">595</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00060">LCD_HEIGHT</a>, <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a>, <a class="el" href="display__lcd_8c_source.html#l00118">s_display_ready</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a>.</p>
+
+</div>
+</div>
+<a id="adfd5f83f369e154f337d0f61f6f8308d" name="adfd5f83f369e154f337d0f61f6f8308d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfd5f83f369e154f337d0f61f6f8308d">&#9670;&#160;</a></span>lcd_select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lcd_select </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00130">130</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00053">PIN_LCD_CS</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="aa24dba37e2e03440187e4a6f798438bb" name="aa24dba37e2e03440187e4a6f798438bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24dba37e2e03440187e4a6f798438bb">&#9670;&#160;</a></span>lcd_set_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_set_window </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>x0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>y0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>y1</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00456">456</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00079">CMD_CASET</a>, <a class="el" href="display__lcd_8c_source.html#l00080">CMD_RASET</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a> y <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>.</p>
+
+</div>
+</div>
+<a id="a8dd574af485b13eebc11f08da5268ccb" name="a8dd574af485b13eebc11f08da5268ccb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dd574af485b13eebc11f08da5268ccb">&#9670;&#160;</a></span>lcd_write_cmd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_write_cmd </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00160">160</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00135">lcd_deselect()</a>, <a class="el" href="display__lcd_8c_source.html#l00130">lcd_select()</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a> y <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a>, <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a> y <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>.</p>
+
+</div>
+</div>
+<a id="a2e0832a6b96443d3e31c5a61edb0f07d" name="a2e0832a6b96443d3e31c5a61edb0f07d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e0832a6b96443d3e31c5a61edb0f07d">&#9670;&#160;</a></span>lcd_write_cmd_data()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_write_cmd_data </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00169">169</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00135">lcd_deselect()</a>, <a class="el" href="display__lcd_8c_source.html#l00130">lcd_select()</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a> y <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a> y <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>.</p>
+
+</div>
+</div>
+<a id="a06c1292d05bea65a046d22fc3a17f6bd" name="a06c1292d05bea65a046d22fc3a17f6bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06c1292d05bea65a046d22fc3a17f6bd">&#9670;&#160;</a></span>lcd_write_color_data_after_ramwr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_write_color_data_after_ramwr </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00184">184</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00081">CMD_RAMWR</a>, <a class="el" href="display__lcd_8c_source.html#l00135">lcd_deselect()</a>, <a class="el" href="display__lcd_8c_source.html#l00130">lcd_select()</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a> y <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>.</p>
+
+</div>
+</div>
+<a id="a371f91e048d02c4f88b69446efffe869" name="a371f91e048d02c4f88b69446efffe869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a371f91e048d02c4f88b69446efffe869">&#9670;&#160;</a></span>lcd_write_color_repeat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t lcd_write_color_repeat </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>color</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>pixels</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00475">475</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00081">CMD_RAMWR</a>, <a class="el" href="display__lcd_8c_source.html#l00135">lcd_deselect()</a>, <a class="el" href="display__lcd_8c_source.html#l00130">lcd_select()</a>, <a class="el" href="display__lcd_8c_source.html#l00059">LCD_WIDTH</a>, <a class="el" href="display__lcd_8c_source.html#l00052">PIN_LCD_DC</a>, <a class="el" href="display__lcd_8c_source.html#l00451">rgb565_to_be()</a> y <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>.</p>
+
+</div>
+</div>
+<a id="ad288bc941482783e6057af250deb7d13" name="ad288bc941482783e6057af250deb7d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad288bc941482783e6057af250deb7d13">&#9670;&#160;</a></span>rgb565_to_be()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t rgb565_to_be </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>color</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00451">451</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00610">lcd_draw_char()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="afa356445fd8482dda91fbf594b4c2f97" name="afa356445fd8482dda91fbf594b4c2f97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa356445fd8482dda91fbf594b4c2f97">&#9670;&#160;</a></span>spi_tx_raw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t spi_tx_raw </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00140">140</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="display__lcd_8c_source.html#l00117">s_spi</a>, <a class="el" href="display__lcd_8c_source.html#l00062">SPI_CHUNK_BYTES</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00160">lcd_write_cmd()</a>, <a class="el" href="display__lcd_8c_source.html#l00169">lcd_write_cmd_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00184">lcd_write_color_data_after_ramwr()</a> y <a class="el" href="display__lcd_8c_source.html#l00475">lcd_write_color_repeat()</a>.</p>
+
+</div>
+</div>
+<a id="aa5ab2c29f0b72035fd0d1eb1ecbdefdc" name="aa5ab2c29f0b72035fd0d1eb1ecbdefdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5ab2c29f0b72035fd0d1eb1ecbdefdc">&#9670;&#160;</a></span>text_width_px()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int text_width_px </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00659">659</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00667">lcd_draw_text_center()</a> y <a class="el" href="display__lcd_8c_source.html#l00673">lcd_draw_text_center_safe()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a0a5f7cb4599dbedb10f016226c0677bf" name="a0a5f7cb4599dbedb10f016226c0677bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a5f7cb4599dbedb10f016226c0677bf">&#9670;&#160;</a></span>s_bl_ready</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_bl_ready = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00120">120</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00246">display_set_backlight_level()</a>.</p>
+
+</div>
+</div>
+<a id="a5168b9cc67b8cc7bdeba95d0e8aefee3" name="a5168b9cc67b8cc7bdeba95d0e8aefee3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5168b9cc67b8cc7bdeba95d0e8aefee3">&#9670;&#160;</a></span>s_dashboard_drawn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_dashboard_drawn = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00689">689</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a> y <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a6263d32bd6eb1e46146789b3783811e5" name="a6263d32bd6eb1e46146789b3783811e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6263d32bd6eb1e46146789b3783811e5">&#9670;&#160;</a></span>s_display_ready</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_display_ready = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00118">118</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00336">display_is_visible()</a>, <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a>, <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a>, <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>, <a class="el" href="display__lcd_8c_source.html#l00804">display_show_status()</a>, <a class="el" href="display__lcd_8c_source.html#l00697">lcd_draw_dashboard_frame()</a>, <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a> y <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>.</p>
+
+</div>
+</div>
+<a id="aba04031ece8bc7a980dc14c0d1f03b93" name="aba04031ece8bc7a980dc14c0d1f03b93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba04031ece8bc7a980dc14c0d1f03b93">&#9670;&#160;</a></span>s_display_visible</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_display_visible = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>true cuando el panel está en DISPLAY ON. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00119">119</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00336">display_is_visible()</a>, <a class="el" href="display__lcd_8c_source.html#l00317">display_power_off()</a> y <a class="el" href="display__lcd_8c_source.html#l00287">display_power_on()</a>.</p>
+
+</div>
+</div>
+<a id="a3bc3e888b2c9b68721e354d13216c151" name="a3bc3e888b2c9b68721e354d13216c151"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bc3e888b2c9b68721e354d13216c151">&#9670;&#160;</a></span>s_frame_counter</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_frame_counter = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00690">690</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>.</p>
+
+</div>
+</div>
+<a id="a3c01e80318e2ebd8fd321f2369825d6a" name="a3c01e80318e2ebd8fd321f2369825d6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c01e80318e2ebd8fd321f2369825d6a">&#9670;&#160;</a></span>s_spi</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">spi_device_handle_t s_spi = NULL</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00117">117</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a> y <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>.</p>
+
+</div>
+</div>
+<a id="a5a85b9c772bbeb480b209a3e6ea92b4c" name="a5a85b9c772bbeb480b209a3e6ea92b4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a85b9c772bbeb480b209a3e6ea92b4c">&#9670;&#160;</a></span>TAG</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* TAG = &quot;DISPLAY&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="display__lcd_8c_source.html#l00045">45</a> del archivo <a class="el" href="display__lcd_8c_source.html">display_lcd.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00096">adquirir_datos()</a>, <a class="el" href="main_8c_source.html#l00212">app_main()</a>, <a class="el" href="display__lcd_8c_source.html#l00207">backlight_pwm_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00737">display_init()</a>, <a class="el" href="display__lcd_8c_source.html#l00821">display_show_data()</a>, <a class="el" href="espnow__sender_8c_source.html#l00155">espnow_deinit()</a>, <a class="el" href="espnow__sender_8c_source.html#l00097">espnow_init()</a>, <a class="el" href="espnow__sender_8c_source.html#l00203">espnow_send_data()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>, <a class="el" href="main_8c_source.html#l00074">init_report()</a>, <a class="el" href="display__lcd_8c_source.html#l00502">lcd_fill_rect()</a>, <a class="el" href="display__lcd_8c_source.html#l00362">lcd_gc9a01a_init_sequence()</a>, <a class="el" href="display__lcd_8c_source.html#l00595">lcd_push_bitmap()</a>, <a class="el" href="display__lcd_8c_source.html#l00456">lcd_set_window()</a>, <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>, <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>, <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>, <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a>, <a class="el" href="power__manager_8c_source.html#l00080">power_light_sleep_ms()</a>, <a class="el" href="power__manager_8c_source.html#l00050">power_manager_init()</a>, <a class="el" href="espnow__sender_8c_source.html#l00178">send_once()</a>, <a class="el" href="display__lcd_8c_source.html#l00140">spi_tx_raw()</a>, <a class="el" href="main_8c_source.html#l00147">task_nodo1()</a> y <a class="el" href="main_8c_source.html#l00123">transmitir_datos()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="display__lcd_8c.html">display_lcd.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

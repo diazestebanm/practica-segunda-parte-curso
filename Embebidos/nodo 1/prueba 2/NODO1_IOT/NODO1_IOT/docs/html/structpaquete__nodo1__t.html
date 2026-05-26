@@ -1,0 +1,535 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia de la estructura paquete_nodo1_t</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structpaquete__nodo1__t.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia de la estructura paquete_nodo1_t</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Paquete binario enviado por ESP-NOW hacia el Nodo 3.  
+ <a href="#details">Más...</a></p>
+
+<p><code>#include &lt;<a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de datos</h2></td></tr>
+<tr class="memitem:a2267bb4ee70c8710746e2f18a286e4b7" id="r_a2267bb4ee70c8710746e2f18a286e4b7"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a2267bb4ee70c8710746e2f18a286e4b7">node_id</a></td></tr>
+<tr class="memdesc:a2267bb4ee70c8710746e2f18a286e4b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificador del nodo.  <br /></td></tr>
+<tr class="memitem:a0caf724dd812fb696781c60fae5a2a6a" id="r_a0caf724dd812fb696781c60fae5a2a6a"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0caf724dd812fb696781c60fae5a2a6a">seq</a></td></tr>
+<tr class="memdesc:a0caf724dd812fb696781c60fae5a2a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secuencia incremental para diagnóstico.  <br /></td></tr>
+<tr class="memitem:a829b4d5fbc2efff6abf47d9485ba88f8" id="r_a829b4d5fbc2efff6abf47d9485ba88f8"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a829b4d5fbc2efff6abf47d9485ba88f8">acc_x</a></td></tr>
+<tr class="memdesc:a829b4d5fbc2efff6abf47d9485ba88f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aceleración promedio eje X [g].  <br /></td></tr>
+<tr class="memitem:a686e39c466c4415f3b4fd36129b3f7a3" id="r_a686e39c466c4415f3b4fd36129b3f7a3"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a686e39c466c4415f3b4fd36129b3f7a3">acc_y</a></td></tr>
+<tr class="memdesc:a686e39c466c4415f3b4fd36129b3f7a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aceleración promedio eje Y [g].  <br /></td></tr>
+<tr class="memitem:a8aa00f7c18381616942ba6acb5716c4d" id="r_a8aa00f7c18381616942ba6acb5716c4d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a8aa00f7c18381616942ba6acb5716c4d">acc_z</a></td></tr>
+<tr class="memdesc:a8aa00f7c18381616942ba6acb5716c4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aceleración promedio eje Z [g].  <br /></td></tr>
+<tr class="memitem:a150a320c8adfac10b5ebfbf0b40bcd6a" id="r_a150a320c8adfac10b5ebfbf0b40bcd6a"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a150a320c8adfac10b5ebfbf0b40bcd6a">gyro_x</a></td></tr>
+<tr class="memdesc:a150a320c8adfac10b5ebfbf0b40bcd6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad angular promedio eje X [°/s].  <br /></td></tr>
+<tr class="memitem:a0c3dee831b57dcc8930209dabb54f91f" id="r_a0c3dee831b57dcc8930209dabb54f91f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a0c3dee831b57dcc8930209dabb54f91f">gyro_y</a></td></tr>
+<tr class="memdesc:a0c3dee831b57dcc8930209dabb54f91f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad angular promedio eje Y [°/s].  <br /></td></tr>
+<tr class="memitem:adec8fba32c0e6f4f7044c81624df79d4" id="r_adec8fba32c0e6f4f7044c81624df79d4"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#adec8fba32c0e6f4f7044c81624df79d4">gyro_z</a></td></tr>
+<tr class="memdesc:adec8fba32c0e6f4f7044c81624df79d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidad angular promedio eje Z [°/s].  <br /></td></tr>
+<tr class="memitem:a4c1474a365b6278f424dfef87c076cf2" id="r_a4c1474a365b6278f424dfef87c076cf2"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a4c1474a365b6278f424dfef87c076cf2">spo2</a></td></tr>
+<tr class="memdesc:a4c1474a365b6278f424dfef87c076cf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">SpO2 [%], offset compatible 32.  <br /></td></tr>
+<tr class="memitem:a94ba4200e8817e7b8d948936aaa47ef7" id="r_a94ba4200e8817e7b8d948936aaa47ef7"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a94ba4200e8817e7b8d948936aaa47ef7">reservado_float</a></td></tr>
+<tr class="memdesc:a94ba4200e8817e7b8d948936aaa47ef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reservado: siempre 0.0f para mantener compatibilidad.  <br /></td></tr>
+<tr class="memitem:a9c1d77a39d3f71d08b8f1ef356876660" id="r_a9c1d77a39d3f71d08b8f1ef356876660"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a9c1d77a39d3f71d08b8f1ef356876660">bpm</a></td></tr>
+<tr class="memdesc:a9c1d77a39d3f71d08b8f1ef356876660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pulso [BPM], offset compatible 40.  <br /></td></tr>
+<tr class="memitem:a327a36e8788f62ce456b977773fc32c3" id="r_a327a36e8788f62ce456b977773fc32c3"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a327a36e8788f62ce456b977773fc32c3">movimiento_reservado</a></td></tr>
+<tr class="memdesc:a327a36e8788f62ce456b977773fc32c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Siempre 0 en Nodo 1; evita falsas alertas en Nodo 3.  <br /></td></tr>
+<tr class="memitem:a2c81499babcc3b734e8adfc2710fb771" id="r_a2c81499babcc3b734e8adfc2710fb771"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a2c81499babcc3b734e8adfc2710fb771">gps_fix</a></td></tr>
+<tr class="memdesc:a2c81499babcc3b734e8adfc2710fb771"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.  <br /></td></tr>
+<tr class="memitem:aef51229717952541b1fb3bb18449bfd8" id="r_aef51229717952541b1fb3bb18449bfd8"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#aef51229717952541b1fb3bb18449bfd8">gps_sats</a></td></tr>
+<tr class="memdesc:aef51229717952541b1fb3bb18449bfd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.  <br /></td></tr>
+<tr class="memitem:a5e16bf3685e73b65d353bd3b3ae1c6b1" id="r_a5e16bf3685e73b65d353bd3b3ae1c6b1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a5e16bf3685e73b65d353bd3b3ae1c6b1">latitud</a></td></tr>
+<tr class="memdesc:a5e16bf3685e73b65d353bd3b3ae1c6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.0.  <br /></td></tr>
+<tr class="memitem:a67d4a092df10cc00dafa17253f8dd640" id="r_a67d4a092df10cc00dafa17253f8dd640"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a67d4a092df10cc00dafa17253f8dd640">longitud</a></td></tr>
+<tr class="memdesc:a67d4a092df10cc00dafa17253f8dd640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.0.  <br /></td></tr>
+<tr class="memitem:a6368e4f258ebce3515bc89f772674d90" id="r_a6368e4f258ebce3515bc89f772674d90"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a6368e4f258ebce3515bc89f772674d90">altitud_m</a></td></tr>
+<tr class="memdesc:a6368e4f258ebce3515bc89f772674d90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.0f.  <br /></td></tr>
+<tr class="memitem:a2217bfdfdff4b4a0ec51f22445af750f" id="r_a2217bfdfdff4b4a0ec51f22445af750f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a2217bfdfdff4b4a0ec51f22445af750f">velocidad_kmph</a></td></tr>
+<tr class="memdesc:a2217bfdfdff4b4a0ec51f22445af750f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodo 1 no tiene GPS: siempre 0.0f.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Paquete binario enviado por ESP-NOW hacia el Nodo 3. </p>
+<p>Layout compatible con el paquete base de Nodo 2:</p><ul>
+<li>node_id y seq permiten identificar y ordenar los paquetes.</li>
+<li>acc_* y gyro_* contienen las seis variables de la IMU del Nodo 1.</li>
+<li>spo2 reutiliza el primer campo flotante derivado del paquete del Nodo 2.</li>
+<li>reservado_float conserva el espacio binario de 4 bytes para mantener compatibilidad de tamaño y offsets, pero en Nodo 1 se envía en cero.</li>
+<li>bpm reutiliza el tercer campo flotante derivado del paquete del Nodo 2.</li>
+<li>los campos GPS quedan en cero porque el Nodo 1 no tiene GPS.</li>
+</ul>
+<p>Nota para Nodo 3: Cuando node_id == 1, interpretar:</p><ul>
+<li>spo2 como saturación de oxígeno del MAX30100.</li>
+<li>bpm como pulso del MAX30100.</li>
+<li>reservado_float, movimiento_reservado y campos GPS como no aplican. </li>
+</ul>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00057">57</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de campos</h2>
+<a id="a829b4d5fbc2efff6abf47d9485ba88f8" name="a829b4d5fbc2efff6abf47d9485ba88f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a829b4d5fbc2efff6abf47d9485ba88f8">&#9670;&#160;</a></span>acc_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::acc_x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aceleración promedio eje X [g]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00061">61</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a686e39c466c4415f3b4fd36129b3f7a3" name="a686e39c466c4415f3b4fd36129b3f7a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a686e39c466c4415f3b4fd36129b3f7a3">&#9670;&#160;</a></span>acc_y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::acc_y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aceleración promedio eje Y [g]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00062">62</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a8aa00f7c18381616942ba6acb5716c4d" name="a8aa00f7c18381616942ba6acb5716c4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aa00f7c18381616942ba6acb5716c4d">&#9670;&#160;</a></span>acc_z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::acc_z</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aceleración promedio eje Z [g]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00063">63</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a6368e4f258ebce3515bc89f772674d90" name="a6368e4f258ebce3515bc89f772674d90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6368e4f258ebce3515bc89f772674d90">&#9670;&#160;</a></span>altitud_m</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::altitud_m</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0.0f. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00080">80</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a9c1d77a39d3f71d08b8f1ef356876660" name="a9c1d77a39d3f71d08b8f1ef356876660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c1d77a39d3f71d08b8f1ef356876660">&#9670;&#160;</a></span>bpm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::bpm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pulso [BPM], offset compatible 40. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00071">71</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="espnow__sender_8c_source.html#l00203">espnow_send_data()</a>.</p>
+
+</div>
+</div>
+<a id="a2c81499babcc3b734e8adfc2710fb771" name="a2c81499babcc3b734e8adfc2710fb771"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c81499babcc3b734e8adfc2710fb771">&#9670;&#160;</a></span>gps_fix</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t paquete_nodo1_t::gps_fix</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00074">74</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="aef51229717952541b1fb3bb18449bfd8" name="aef51229717952541b1fb3bb18449bfd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef51229717952541b1fb3bb18449bfd8">&#9670;&#160;</a></span>gps_sats</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t paquete_nodo1_t::gps_sats</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00075">75</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a150a320c8adfac10b5ebfbf0b40bcd6a" name="a150a320c8adfac10b5ebfbf0b40bcd6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a150a320c8adfac10b5ebfbf0b40bcd6a">&#9670;&#160;</a></span>gyro_x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::gyro_x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad angular promedio eje X [°/s]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00065">65</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a0c3dee831b57dcc8930209dabb54f91f" name="a0c3dee831b57dcc8930209dabb54f91f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c3dee831b57dcc8930209dabb54f91f">&#9670;&#160;</a></span>gyro_y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::gyro_y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad angular promedio eje Y [°/s]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00066">66</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="adec8fba32c0e6f4f7044c81624df79d4" name="adec8fba32c0e6f4f7044c81624df79d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adec8fba32c0e6f4f7044c81624df79d4">&#9670;&#160;</a></span>gyro_z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::gyro_z</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocidad angular promedio eje Z [°/s]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00067">67</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a5e16bf3685e73b65d353bd3b3ae1c6b1" name="a5e16bf3685e73b65d353bd3b3ae1c6b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e16bf3685e73b65d353bd3b3ae1c6b1">&#9670;&#160;</a></span>latitud</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double paquete_nodo1_t::latitud</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0.0. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00077">77</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a67d4a092df10cc00dafa17253f8dd640" name="a67d4a092df10cc00dafa17253f8dd640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67d4a092df10cc00dafa17253f8dd640">&#9670;&#160;</a></span>longitud</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double paquete_nodo1_t::longitud</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0.0. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00078">78</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a327a36e8788f62ce456b977773fc32c3" name="a327a36e8788f62ce456b977773fc32c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a327a36e8788f62ce456b977773fc32c3">&#9670;&#160;</a></span>movimiento_reservado</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t paquete_nodo1_t::movimiento_reservado</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Siempre 0 en Nodo 1; evita falsas alertas en Nodo 3. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00073">73</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a2267bb4ee70c8710746e2f18a286e4b7" name="a2267bb4ee70c8710746e2f18a286e4b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2267bb4ee70c8710746e2f18a286e4b7">&#9670;&#160;</a></span>node_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t paquete_nodo1_t::node_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identificador del nodo. </p>
+<p>En Nodo 1 siempre vale 1. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00058">58</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a94ba4200e8817e7b8d948936aaa47ef7" name="a94ba4200e8817e7b8d948936aaa47ef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94ba4200e8817e7b8d948936aaa47ef7">&#9670;&#160;</a></span>reservado_float</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::reservado_float</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reservado: siempre 0.0f para mantener compatibilidad. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00070">70</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a0caf724dd812fb696781c60fae5a2a6a" name="a0caf724dd812fb696781c60fae5a2a6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0caf724dd812fb696781c60fae5a2a6a">&#9670;&#160;</a></span>seq</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t paquete_nodo1_t::seq</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Secuencia incremental para diagnóstico. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00059">59</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<a id="a4c1474a365b6278f424dfef87c076cf2" name="a4c1474a365b6278f424dfef87c076cf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c1474a365b6278f424dfef87c076cf2">&#9670;&#160;</a></span>spo2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::spo2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SpO2 [%], offset compatible 32. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00069">69</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="espnow__sender_8c_source.html#l00203">espnow_send_data()</a>.</p>
+
+</div>
+</div>
+<a id="a2217bfdfdff4b4a0ec51f22445af750f" name="a2217bfdfdff4b4a0ec51f22445af750f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2217bfdfdff4b4a0ec51f22445af750f">&#9670;&#160;</a></span>velocidad_kmph</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float paquete_nodo1_t::velocidad_kmph</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nodo 1 no tiene GPS: siempre 0.0f. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="sensor__data_8h_source.html#l00081">81</a> del archivo <a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>.</p>
+
+</div>
+</div>
+<hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
+<li>main/<a class="el" href="sensor__data_8h_source.html">sensor_data.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structpaquete__nodo1__t.html">paquete_nodo1_t</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

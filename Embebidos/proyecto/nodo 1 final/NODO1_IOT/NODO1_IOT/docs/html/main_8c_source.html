@@ -1,0 +1,368 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Archivo de código fuente main/main.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">main.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="main_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;freertos/FreeRTOS.h&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &quot;freertos/task.h&quot;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;nvs_flash.h&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;esp_err.h&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;<a class="code" href="imu__qmi8658_8h.html">imu_qmi8658.h</a>&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &quot;<a class="code" href="max30100_8h.html">max30100.h</a>&quot;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &quot;<a class="code" href="display__lcd_8h.html">display_lcd.h</a>&quot;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &quot;<a class="code" href="espnow__sender_8h.html">espnow_sender.h</a>&quot;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &quot;<a class="code" href="power__manager_8h.html">power_manager.h</a>&quot;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &quot;<a class="code" href="sensor__data_8h.html">sensor_data.h</a>&quot;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   38</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;MAIN&quot;</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="main_8c.html#ad43bd2e2d9c2d329b15b24ad778b012d">   40</a></span><span class="preprocessor">#define CICLO_MS              10000U  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="main_8c.html#ae0ec87c0a5293718cc4893091f41c321">   41</a></span><span class="preprocessor">#define DISPLAY_VISIBLE_MS     3000U  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="main_8c.html#a7e80e42b8ff1989c2d5862d72bdbfe77">   42</a></span><span class="preprocessor">#define MAIN_TASK_STACK        8192U  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="main_8c.html#a574b59682d0ae8f8a68d5ecad37f2831">   43</a></span><span class="preprocessor">#define MAIN_TASK_PRIO            5U  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="main_8c.html#a04bd041c84ae84252c89708838888533">   45</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="main_8c.html#a04bd041c84ae84252c89708838888533">s_imu_ok</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="main_8c.html#ac9a7d1ba704716d332692fa14f5c796a">   46</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="main_8c.html#ac9a7d1ba704716d332692fa14f5c796a">s_max_ok</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="main_8c.html#a8d2e63bc6142079078e697d399dcb0e9">   57</a></span><span class="keyword">static</span> esp_err_t <a class="code hl_function" href="main_8c.html#a8d2e63bc6142079078e697d399dcb0e9">init_nvs_safe</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    esp_err_t ret = nvs_flash_init();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        ESP_ERROR_CHECK(nvs_flash_erase());</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        ret = nvs_flash_init();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
+</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="main_8c.html#a9e446108020bb89dc4dc4b51789f8501">   74</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="main_8c.html#a9e446108020bb89dc4dc4b51789f8501">init_report</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *name, esp_err_t err)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>{</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">if</span> (err == ESP_OK) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;%s inicializado OK&quot;</span>, name);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;%s NO inicializó: %s. El Nodo 1 sigue operativo en modo degradado.&quot;</span>,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>             name, esp_err_to_name(err));</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="main_8c.html#a6b8f83eda3c39fee360582ad992577db">   96</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="main_8c.html#a6b8f83eda3c39fee360582ad992577db">adquirir_datos</a>(<a class="code hl_struct" href="structsensor__data__t.html">sensor_data_t</a> *datos)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>{</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (datos == NULL) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="main_8c.html#a04bd041c84ae84252c89708838888533">s_imu_ok</a>) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        esp_err_t e = <a class="code hl_function" href="imu__qmi8658_8c.html#a131087b8adcd42143ce948832f74719c">imu_tomar_ventana</a>(datos);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">if</span> (e != ESP_OK) {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Lectura IMU falló: %s&quot;</span>, esp_err_to_name(e));</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="main_8c.html#ac9a7d1ba704716d332692fa14f5c796a">s_max_ok</a>) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        esp_err_t e = <a class="code hl_function" href="max30100_8c.html#a8940165e3ca1a39cc9c16140d09711ca">max30100_read</a>(datos);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">if</span> (e != ESP_OK) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Lectura MAX30100 falló: %s&quot;</span>, esp_err_to_name(e));</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
+<div class="foldopen" id="foldopen00123" data-start="{" data-end="}">
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="main_8c.html#adb0c3e951fa717844a805f6597b686f6">  123</a></span><span class="keyword">static</span> esp_err_t <a class="code hl_function" href="main_8c.html#adb0c3e951fa717844a805f6597b686f6">transmitir_datos</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structsensor__data__t.html">sensor_data_t</a> *datos)</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>{</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    esp_err_t err = <a class="code hl_function" href="espnow__sender_8c.html#a0c0e5cc0b94ca92aba5154d45585d5a9">espnow_init</a>();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordflow">if</span> (err != ESP_OK) {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;No se pudo encender ESP-NOW: %s&quot;</span>, esp_err_to_name(err));</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">return</span> err;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    err = <a class="code hl_function" href="espnow__sender_8c.html#a81eea04cfeb282559b5ae8418eb20c64">espnow_send_data</a>(datos);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">if</span> (err != ESP_OK) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Paquete no confirmado: %s&quot;</span>, esp_err_to_name(err));</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    esp_err_t off = <a class="code hl_function" href="espnow__sender_8c.html#a3ee6ad9def440446c1a5228e85543d70">espnow_deinit</a>();</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordflow">if</span> (off != ESP_OK) {</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;No se pudo apagar completamente radio: %s&quot;</span>, esp_err_to_name(off));</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">return</span> err;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>}</div>
+</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
+<div class="foldopen" id="foldopen00147" data-start="{" data-end="}">
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno"><a class="line" href="main_8c.html#afc7a7b479d54374bf3efdcd39e971fe0">  147</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="main_8c.html#afc7a7b479d54374bf3efdcd39e971fe0">task_nodo1</a>(<span class="keywordtype">void</span> *pv)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>{</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    (void)pv;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_struct" href="structsensor__data__t.html">sensor_data_t</a> datos = {0};</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    uint32_t ciclo = 0;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    TickType_t last_wake = xTaskGetTickCount();</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> TickType_t period_ticks = pdMS_TO_TICKS(<a class="code hl_define" href="main_8c.html#ad43bd2e2d9c2d329b15b24ad778b012d">CICLO_MS</a>);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>,</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>             <span class="stringliteral">&quot;Tarea Nodo1 iniciada. Ciclo=%lu ms, pantalla visible=%lu ms, radio bajo demanda.&quot;</span>,</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>             (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="main_8c.html#ad43bd2e2d9c2d329b15b24ad778b012d">CICLO_MS</a>,</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>             (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="main_8c.html#ae0ec87c0a5293718cc4893091f41c321">DISPLAY_VISIBLE_MS</a>);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordflow">while</span> (1) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        ciclo++;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        TickType_t ciclo_inicio = xTaskGetTickCount();</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <span class="comment">/*</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="comment">         * Ahorro de pantalla: antes de leer sensores se apaga backlight y se</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="comment">         * manda DISPOFF. No se destruye SPI ni se reinicializa la LCD, evitando</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="comment">         * parpadeos fuertes.</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="comment">         */</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <a class="code hl_function" href="display__lcd_8c.html#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a>();</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Ciclo %lu: adquisición con pantalla apagada&quot;</span>, (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)ciclo);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <a class="code hl_function" href="main_8c.html#a6b8f83eda3c39fee360582ad992577db">adquirir_datos</a>(&amp;datos);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        <span class="comment">/* La pantalla se enciende solo cuando ya existen datos nuevos. */</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <a class="code hl_function" href="display__lcd_8c.html#a8c249e8d1081148397e21b71dde30073">display_power_on</a>();</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        <a class="code hl_function" href="display__lcd_8c.html#a96230840671898d81d6d2d0566d933ae">display_show_data</a>(&amp;datos);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        esp_err_t tx = <a class="code hl_function" href="main_8c.html#adb0c3e951fa717844a805f6597b686f6">transmitir_datos</a>(&amp;datos);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <a class="code hl_function" href="display__lcd_8c.html#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a>((tx == ESP_OK) ? <span class="stringliteral">&quot;TX OK&quot;</span> : <span class="stringliteral">&quot;TX FALLO&quot;</span>, <span class="stringliteral">&quot;IMU + MAX30100&quot;</span>);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="comment">/*</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment">         * Se garantiza una ventana legible para el operario. Si el ciclo ya va</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment">         * muy largo, no se fuerza espera adicional para no romper los 10 s.</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span><span class="comment">         */</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        TickType_t visible_inicio = xTaskGetTickCount();</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordflow">while</span> ((xTaskGetTickCount() - visible_inicio) &lt; pdMS_TO_TICKS(<a class="code hl_define" href="main_8c.html#ae0ec87c0a5293718cc4893091f41c321">DISPLAY_VISIBLE_MS</a>)) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            TickType_t elapsed = xTaskGetTickCount() - ciclo_inicio;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            <span class="keywordflow">if</span> (elapsed &gt;= period_ticks) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            vTaskDelay(pdMS_TO_TICKS(50));</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        }</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <a class="code hl_function" href="display__lcd_8c.html#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a>();</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        TickType_t elapsed = xTaskGetTickCount() - ciclo_inicio;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Ciclo activo=%lu ms; esperando hasta completar %lu ms&quot;</span>,</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                 (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)(elapsed * portTICK_PERIOD_MS),</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                 (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)<a class="code hl_define" href="main_8c.html#ad43bd2e2d9c2d329b15b24ad778b012d">CICLO_MS</a>);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="comment">/*</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span><span class="comment">         * vTaskDelayUntil evita polling activo y mantiene el período de 10 s.</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="comment">         * Esto se alinea con FreeRTOS: la tarea queda bloqueada y el scheduler</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="comment">         * puede dejar el sistema en reposo cuando no hay trabajo pendiente.</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="comment">         */</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        vTaskDelayUntil(&amp;last_wake, period_ticks);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    }</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>}</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="foldopen" id="foldopen00212" data-start="{" data-end="}">
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70">  212</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70">app_main</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>{</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;=== NODO1_IOT FINAL — pantalla duty-cycle + ESP-NOW compatible ===&quot;</span>);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    esp_err_t nvs = <a class="code hl_function" href="main_8c.html#a8d2e63bc6142079078e697d399dcb0e9">init_nvs_safe</a>();</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordflow">if</span> (nvs != ESP_OK) {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;NVS falló: %s. ESP-NOW puede no operar.&quot;</span>, esp_err_to_name(nvs));</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    (void)<a class="code hl_function" href="power__manager_8c.html#a625ccb828212894c1fd3d086bc5d8203">power_manager_init</a>();</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <a class="code hl_variable" href="main_8c.html#a04bd041c84ae84252c89708838888533">s_imu_ok</a> = <a class="code hl_function" href="main_8c.html#a9e446108020bb89dc4dc4b51789f8501">init_report</a>(<span class="stringliteral">&quot;QMI8658&quot;</span>, <a class="code hl_function" href="imu__qmi8658_8c.html#a10c83965df145640e84882909887acaf">imu_init</a>());</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <a class="code hl_variable" href="main_8c.html#ac9a7d1ba704716d332692fa14f5c796a">s_max_ok</a> = <a class="code hl_function" href="main_8c.html#a9e446108020bb89dc4dc4b51789f8501">init_report</a>(<span class="stringliteral">&quot;MAX30100&quot;</span>, <a class="code hl_function" href="max30100_8c.html#af9167f82740074d4c23a04524097f9d3">max30100_init</a>());</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    esp_err_t disp = <a class="code hl_function" href="display__lcd_8c.html#af7f985bb062d4b8d15962be88af4ca38">display_init</a>();</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordflow">if</span> (disp != ESP_OK) {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        ESP_LOGE(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;LCD no inicializó: %s. El nodo seguirá midiendo/enviando.&quot;</span>, esp_err_to_name(disp));</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <a class="code hl_function" href="display__lcd_8c.html#a8c249e8d1081148397e21b71dde30073">display_power_on</a>();</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <a class="code hl_function" href="display__lcd_8c.html#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a>(<span class="stringliteral">&quot;NODO1 LISTO&quot;</span>, <span class="stringliteral">&quot;CICLO 10s&quot;</span>);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        vTaskDelay(pdMS_TO_TICKS(1200));</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <a class="code hl_function" href="display__lcd_8c.html#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a>();</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    BaseType_t ok = xTaskCreate(<a class="code hl_function" href="main_8c.html#afc7a7b479d54374bf3efdcd39e971fe0">task_nodo1</a>, <span class="stringliteral">&quot;task_nodo1&quot;</span>, <a class="code hl_define" href="main_8c.html#a7e80e42b8ff1989c2d5862d72bdbfe77">MAIN_TASK_STACK</a>, NULL, <a class="code hl_define" href="main_8c.html#a574b59682d0ae8f8a68d5ecad37f2831">MAIN_TASK_PRIO</a>, NULL);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keywordflow">if</span> (ok != pdPASS) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        ESP_LOGE(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;No se pudo crear task_nodo1&quot;</span>);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">if</span> (disp == ESP_OK) {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            <a class="code hl_function" href="display__lcd_8c.html#a8c249e8d1081148397e21b71dde30073">display_power_on</a>();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            <a class="code hl_function" href="display__lcd_8c.html#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a>(<span class="stringliteral">&quot;TASK ERROR&quot;</span>, <span class="stringliteral">&quot;REVISA RAM&quot;</span>);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>}</div>
+</div>
+<div class="ttc" id="adisplay__lcd_8c_html_a5a85b9c772bbeb480b209a3e6ea92b4c"><div class="ttname"><a href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a></div><div class="ttdeci">static const char * TAG</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00045">display_lcd.c:45</a></div></div>
+<div class="ttc" id="adisplay__lcd_8c_html_a8c249e8d1081148397e21b71dde30073"><div class="ttname"><a href="display__lcd_8c.html#a8c249e8d1081148397e21b71dde30073">display_power_on</a></div><div class="ttdeci">void display_power_on(void)</div><div class="ttdoc">Reactiva visualmente la LCD sin reinicializar el controlador.</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00287">display_lcd.c:287</a></div></div>
+<div class="ttc" id="adisplay__lcd_8c_html_a96230840671898d81d6d2d0566d933ae"><div class="ttname"><a href="display__lcd_8c.html#a96230840671898d81d6d2d0566d933ae">display_show_data</a></div><div class="ttdeci">void display_show_data(const sensor_data_t *d)</div><div class="ttdoc">Presenta/loguea los datos actuales del Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00821">display_lcd.c:821</a></div></div>
+<div class="ttc" id="adisplay__lcd_8c_html_af060cd25461b88c138f6a6e8f903f0e9"><div class="ttname"><a href="display__lcd_8c.html#af060cd25461b88c138f6a6e8f903f0e9">display_show_status</a></div><div class="ttdeci">void display_show_status(const char *line1, const char *line2)</div><div class="ttdoc">Muestra un mensaje corto de estado sin borrar el tablero principal.</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00804">display_lcd.c:804</a></div></div>
+<div class="ttc" id="adisplay__lcd_8c_html_af7f985bb062d4b8d15962be88af4ca38"><div class="ttname"><a href="display__lcd_8c.html#af7f985bb062d4b8d15962be88af4ca38">display_init</a></div><div class="ttdeci">esp_err_t display_init(void)</div><div class="ttdoc">Inicializa la pantalla GC9A01 y el PWM del backlight.</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00737">display_lcd.c:737</a></div></div>
+<div class="ttc" id="adisplay__lcd_8c_html_afdab92f23ec6c9061ebca3fae0cc137c"><div class="ttname"><a href="display__lcd_8c.html#afdab92f23ec6c9061ebca3fae0cc137c">display_power_off</a></div><div class="ttdeci">void display_power_off(void)</div><div class="ttdoc">Apaga la visualización entre ciclos de medición.</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00317">display_lcd.c:317</a></div></div>
+<div class="ttc" id="adisplay__lcd_8h_html"><div class="ttname"><a href="display__lcd_8h.html">display_lcd.h</a></div><div class="ttdoc">Interfaz pública del módulo de pantalla/backlight del Nodo 1.</div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a0c0e5cc0b94ca92aba5154d45585d5a9"><div class="ttname"><a href="espnow__sender_8c.html#a0c0e5cc0b94ca92aba5154d45585d5a9">espnow_init</a></div><div class="ttdeci">esp_err_t espnow_init(void)</div><div class="ttdoc">Enciende WiFi STA, inicializa ESP-NOW y registra el peer Nodo 3.</div><div class="ttdef"><b>Definition</b> <a href="espnow__sender_8c_source.html#l00097">espnow_sender.c:97</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a3ee6ad9def440446c1a5228e85543d70"><div class="ttname"><a href="espnow__sender_8c.html#a3ee6ad9def440446c1a5228e85543d70">espnow_deinit</a></div><div class="ttdeci">esp_err_t espnow_deinit(void)</div><div class="ttdoc">Apaga ESP-NOW y detiene WiFi hasta el siguiente ciclo.</div><div class="ttdef"><b>Definition</b> <a href="espnow__sender_8c_source.html#l00155">espnow_sender.c:155</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a81eea04cfeb282559b5ae8418eb20c64"><div class="ttname"><a href="espnow__sender_8c.html#a81eea04cfeb282559b5ae8418eb20c64">espnow_send_data</a></div><div class="ttdeci">esp_err_t espnow_send_data(const sensor_data_t *data)</div><div class="ttdoc">Empaqueta sensor_data_t en paquete de 72 bytes compatible y lo envía.</div><div class="ttdef"><b>Definition</b> <a href="espnow__sender_8c_source.html#l00203">espnow_sender.c:203</a></div></div>
+<div class="ttc" id="aespnow__sender_8h_html"><div class="ttname"><a href="espnow__sender_8h.html">espnow_sender.h</a></div><div class="ttdoc">API pública para transmisión ESP-NOW del Nodo 1.</div></div>
+<div class="ttc" id="aimu__qmi8658_8c_html_a10c83965df145640e84882909887acaf"><div class="ttname"><a href="imu__qmi8658_8c.html#a10c83965df145640e84882909887acaf">imu_init</a></div><div class="ttdeci">esp_err_t imu_init(void)</div><div class="ttdoc">Configura el controlador I2C interno y valida WHO_AM_I de la IMU.</div><div class="ttdef"><b>Definition</b> <a href="imu__qmi8658_8c_source.html#l00109">imu_qmi8658.c:109</a></div></div>
+<div class="ttc" id="aimu__qmi8658_8c_html_a131087b8adcd42143ce948832f74719c"><div class="ttname"><a href="imu__qmi8658_8c.html#a131087b8adcd42143ce948832f74719c">imu_tomar_ventana</a></div><div class="ttdeci">esp_err_t imu_tomar_ventana(sensor_data_t *data)</div><div class="ttdoc">Toma 50 muestras y calcula el promedio de los seis ejes de la IMU.</div><div class="ttdef"><b>Definition</b> <a href="imu__qmi8658_8c_source.html#l00199">imu_qmi8658.c:199</a></div></div>
+<div class="ttc" id="aimu__qmi8658_8h_html"><div class="ttname"><a href="imu__qmi8658_8h.html">imu_qmi8658.h</a></div><div class="ttdoc">API pública del driver QMI8658 integrado en la placa Waveshare.</div></div>
+<div class="ttc" id="amain_8c_html_a04bd041c84ae84252c89708838888533"><div class="ttname"><a href="main_8c.html#a04bd041c84ae84252c89708838888533">s_imu_ok</a></div><div class="ttdeci">static bool s_imu_ok</div><div class="ttdef"><b>Definition</b> <a href="#l00045">main.c:45</a></div></div>
+<div class="ttc" id="amain_8c_html_a574b59682d0ae8f8a68d5ecad37f2831"><div class="ttname"><a href="main_8c.html#a574b59682d0ae8f8a68d5ecad37f2831">MAIN_TASK_PRIO</a></div><div class="ttdeci">#define MAIN_TASK_PRIO</div><div class="ttdoc">Prioridad media: sensores/pantalla/envío sin bloquear tareas críticas WiFi.</div><div class="ttdef"><b>Definition</b> <a href="#l00043">main.c:43</a></div></div>
+<div class="ttc" id="amain_8c_html_a630544a7f0a2cc40d8a7fefab7e2fe70"><div class="ttname"><a href="main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70">app_main</a></div><div class="ttdeci">void app_main(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00212">main.c:212</a></div></div>
+<div class="ttc" id="amain_8c_html_a6b8f83eda3c39fee360582ad992577db"><div class="ttname"><a href="main_8c.html#a6b8f83eda3c39fee360582ad992577db">adquirir_datos</a></div><div class="ttdeci">static void adquirir_datos(sensor_data_t *datos)</div><div class="ttdoc">Lee todos los sensores disponibles del Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="#l00096">main.c:96</a></div></div>
+<div class="ttc" id="amain_8c_html_a7e80e42b8ff1989c2d5862d72bdbfe77"><div class="ttname"><a href="main_8c.html#a7e80e42b8ff1989c2d5862d72bdbfe77">MAIN_TASK_STACK</a></div><div class="ttdeci">#define MAIN_TASK_STACK</div><div class="ttdoc">Stack suficiente para logs, cálculo MAX30100 y dibujo LCD.</div><div class="ttdef"><b>Definition</b> <a href="#l00042">main.c:42</a></div></div>
+<div class="ttc" id="amain_8c_html_a8d2e63bc6142079078e697d399dcb0e9"><div class="ttname"><a href="main_8c.html#a8d2e63bc6142079078e697d399dcb0e9">init_nvs_safe</a></div><div class="ttdeci">static esp_err_t init_nvs_safe(void)</div><div class="ttdoc">Inicializa NVS de forma segura.</div><div class="ttdef"><b>Definition</b> <a href="#l00057">main.c:57</a></div></div>
+<div class="ttc" id="amain_8c_html_a9e446108020bb89dc4dc4b51789f8501"><div class="ttname"><a href="main_8c.html#a9e446108020bb89dc4dc4b51789f8501">init_report</a></div><div class="ttdeci">static bool init_report(const char *name, esp_err_t err)</div><div class="ttdoc">Registra el resultado de inicialización sin abortar el firmware.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">main.c:74</a></div></div>
+<div class="ttc" id="amain_8c_html_ac9a7d1ba704716d332692fa14f5c796a"><div class="ttname"><a href="main_8c.html#ac9a7d1ba704716d332692fa14f5c796a">s_max_ok</a></div><div class="ttdeci">static bool s_max_ok</div><div class="ttdef"><b>Definition</b> <a href="#l00046">main.c:46</a></div></div>
+<div class="ttc" id="amain_8c_html_ad43bd2e2d9c2d329b15b24ad778b012d"><div class="ttname"><a href="main_8c.html#ad43bd2e2d9c2d329b15b24ad778b012d">CICLO_MS</a></div><div class="ttdeci">#define CICLO_MS</div><div class="ttdoc">Requisito: ciclo de medición/envío cada 10 s.</div><div class="ttdef"><b>Definition</b> <a href="#l00040">main.c:40</a></div></div>
+<div class="ttc" id="amain_8c_html_adb0c3e951fa717844a805f6597b686f6"><div class="ttname"><a href="main_8c.html#adb0c3e951fa717844a805f6597b686f6">transmitir_datos</a></div><div class="ttdeci">static esp_err_t transmitir_datos(const sensor_data_t *datos)</div><div class="ttdoc">Enciende radio, envía por ESP-NOW y apaga radio al finalizar.</div><div class="ttdef"><b>Definition</b> <a href="#l00123">main.c:123</a></div></div>
+<div class="ttc" id="amain_8c_html_ae0ec87c0a5293718cc4893091f41c321"><div class="ttname"><a href="main_8c.html#ae0ec87c0a5293718cc4893091f41c321">DISPLAY_VISIBLE_MS</a></div><div class="ttdeci">#define DISPLAY_VISIBLE_MS</div><div class="ttdoc">Ventana de lectura humana con datos frescos.</div><div class="ttdef"><b>Definition</b> <a href="#l00041">main.c:41</a></div></div>
+<div class="ttc" id="amain_8c_html_afc7a7b479d54374bf3efdcd39e971fe0"><div class="ttname"><a href="main_8c.html#afc7a7b479d54374bf3efdcd39e971fe0">task_nodo1</a></div><div class="ttdeci">static void task_nodo1(void *pv)</div><div class="ttdoc">Tarea principal periódica del Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="#l00147">main.c:147</a></div></div>
+<div class="ttc" id="amax30100_8c_html_a8940165e3ca1a39cc9c16140d09711ca"><div class="ttname"><a href="max30100_8c.html#a8940165e3ca1a39cc9c16140d09711ca">max30100_read</a></div><div class="ttdeci">esp_err_t max30100_read(sensor_data_t *data)</div><div class="ttdoc">Captura una ventana de muestras y actualiza BPM/SpO2.</div><div class="ttdef"><b>Definition</b> <a href="max30100_8c_source.html#l00443">max30100.c:443</a></div></div>
+<div class="ttc" id="amax30100_8c_html_af9167f82740074d4c23a04524097f9d3"><div class="ttname"><a href="max30100_8c.html#af9167f82740074d4c23a04524097f9d3">max30100_init</a></div><div class="ttdeci">esp_err_t max30100_init(void)</div><div class="ttdoc">Inicializa y configura el MAX30100 para lectura continua balanceada.</div><div class="ttdef"><b>Definition</b> <a href="max30100_8c_source.html#l00385">max30100.c:385</a></div></div>
+<div class="ttc" id="amax30100_8h_html"><div class="ttname"><a href="max30100_8h.html">max30100.h</a></div><div class="ttdoc">API pública del sensor MAX30100 usado por el Nodo 1.</div></div>
+<div class="ttc" id="apower__manager_8c_html_a625ccb828212894c1fd3d086bc5d8203"><div class="ttname"><a href="power__manager_8c.html#a625ccb828212894c1fd3d086bc5d8203">power_manager_init</a></div><div class="ttdeci">esp_err_t power_manager_init(void)</div><div class="ttdoc">Configura Dynamic Frequency Scaling (DFS) de ESP-IDF.</div><div class="ttdef"><b>Definition</b> <a href="power__manager_8c_source.html#l00050">power_manager.c:50</a></div></div>
+<div class="ttc" id="apower__manager_8h_html"><div class="ttname"><a href="power__manager_8h.html">power_manager.h</a></div><div class="ttdoc">Política de gestión energética del Nodo 1.</div></div>
+<div class="ttc" id="asensor__data_8h_html"><div class="ttname"><a href="sensor__data_8h.html">sensor_data.h</a></div><div class="ttdoc">Estructuras internas del Nodo 1 y paquete binario ESP-NOW compatible.</div></div>
+<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="structsensor__data__t.html">sensor_data_t</a></div><div class="ttdoc">Datos reales usados internamente por el Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00117">sensor_data.h:117</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="main_8c.html">main.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

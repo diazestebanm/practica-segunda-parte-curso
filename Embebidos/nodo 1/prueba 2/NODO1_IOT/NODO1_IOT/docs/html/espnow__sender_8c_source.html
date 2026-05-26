@@ -1,0 +1,406 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Archivo de código fuente main/espnow_sender.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('espnow__sender_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">espnow_sender.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="espnow__sender_8c.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="espnow__sender_8h.html">espnow_sender.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;esp_now.h&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &quot;esp_wifi.h&quot;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &quot;esp_netif.h&quot;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;esp_event.h&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &quot;freertos/FreeRTOS.h&quot;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &quot;freertos/task.h&quot;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   33</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;ESPNOW&quot;</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">   35</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[6] = {0x48, 0xCA, 0x43, 0x3C, 0x55, 0xEC};</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a5ab0e26c3bdea1d0283738bd2a3773cc">   36</a></span><span class="preprocessor">#define CANAL_ESPNOW          6</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#ae4b592400360b851778808565ba15f15">   37</a></span><span class="preprocessor">#define SEND_RETRIES          3</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a377c10ddb1999e7e32f9e11499e13734">   38</a></span><span class="preprocessor">#define SEND_TIMEOUT_MS       700</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#ab5aa8e705170d968a0b82a8e498b0afa">   39</a></span><span class="preprocessor">#define RETRY_DELAY_MS        120</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#ac9b1c58bce4689d810220ac523d1070c">   40</a></span><span class="preprocessor">#define ESPNOW_TX_POWER_QDBM  52  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">   42</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">s_envio_ok</a>    = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">   43</a></span><span class="keyword">static</span> <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">   44</a></span><span class="keyword">static</span> uint32_t <a class="code hl_variable" href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">s_seq</a> = 0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a46d6fc47dc7d69feee3314b45e2fccaa">   46</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#a46d6fc47dc7d69feee3314b45e2fccaa">s_base_ready</a>   = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a5a67b39cd8bf0968ea4cb9a01dd62a5d">   47</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#a5a67b39cd8bf0968ea4cb9a01dd62a5d">s_wifi_inited</a>  = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">   48</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">   49</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a>    = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="foldopen" id="foldopen00051" data-start="" data-end="">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">   51</a></span><span class="preprocessor">#define ESPNOW_RETURN_ON_ERROR(expr, label) do {                         \</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">    esp_err_t _err = (expr);                                             \</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">    if (_err != ESP_OK) {                                                \</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">        ESP_LOGE(TAG, &quot;%s falló: %s&quot;, (label), esp_err_to_name(_err));  \</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">        return _err;                                                     \</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">    }                                                                    \</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">} while (0)</span></div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#acae5c046ff387b01d05c077b6ab58467">   65</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="espnow__sender_8c.html#acae5c046ff387b01d05c077b6ab58467">on_data_sent</a>(<span class="keyword">const</span> wifi_tx_info_t *tx_info,</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                         esp_now_send_status_t status)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>{</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    (void)tx_info;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_variable" href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">s_envio_ok</a>    = (status == ESP_NOW_SEND_SUCCESS);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_variable" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a138e27ac042384b0dd4198badcdf0a25">   76</a></span><span class="keyword">static</span> esp_err_t <a class="code hl_function" href="espnow__sender_8c.html#a138e27ac042384b0dd4198badcdf0a25">espnow_prepare_base_once</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>{</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="espnow__sender_8c.html#a46d6fc47dc7d69feee3314b45e2fccaa">s_base_ready</a>) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    esp_err_t err = esp_netif_init();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (err != ESP_OK &amp;&amp; err != ESP_ERR_INVALID_STATE) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> err;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    err = esp_event_loop_create_default();</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (err != ESP_OK &amp;&amp; err != ESP_ERR_INVALID_STATE) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> err;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    esp_netif_create_default_wifi_sta();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_variable" href="espnow__sender_8c.html#a46d6fc47dc7d69feee3314b45e2fccaa">s_base_ready</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>}</div>
+</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="foldopen" id="foldopen00097" data-start="{" data-end="}">
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a0c0e5cc0b94ca92aba5154d45585d5a9">   97</a></span>esp_err_t <a class="code hl_function" href="espnow__sender_8c.html#a0c0e5cc0b94ca92aba5154d45585d5a9">espnow_init</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>{</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(<a class="code hl_function" href="espnow__sender_8c.html#a138e27ac042384b0dd4198badcdf0a25">espnow_prepare_base_once</a>(), <span class="stringliteral">&quot;espnow_prepare_base_once&quot;</span>);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#a5a67b39cd8bf0968ea4cb9a01dd62a5d">s_wifi_inited</a>) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_init(&amp;cfg), <span class="stringliteral">&quot;esp_wifi_init&quot;</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_set_storage(WIFI_STORAGE_RAM), <span class="stringliteral">&quot;esp_wifi_set_storage&quot;</span>);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_set_mode(WIFI_MODE_STA), <span class="stringliteral">&quot;esp_wifi_set_mode&quot;</span>);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <a class="code hl_variable" href="espnow__sender_8c.html#a5a67b39cd8bf0968ea4cb9a01dd62a5d">s_wifi_inited</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a>) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_start(), <span class="stringliteral">&quot;esp_wifi_start&quot;</span>);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_set_channel(<a class="code hl_define" href="espnow__sender_8c.html#a5ab0e26c3bdea1d0283738bd2a3773cc">CANAL_ESPNOW</a>, WIFI_SECOND_CHAN_NONE), <span class="stringliteral">&quot;esp_wifi_set_channel&quot;</span>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="comment">/*</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="comment">         * Qué hace: desactiva modem-sleep durante la ventana corta de envío.</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">         * Por qué: como la radio solo se enciende para transmitir, el ahorro se</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment">         * obtiene apagando WiFi al final; mantener PS_NONE evita latencias raras</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="comment">         * en el callback de ESP-NOW.</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">         * Cómo ahorra: la radio permanece apagada el resto del ciclo.</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">         */</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_wifi_set_ps(WIFI_PS_NONE), <span class="stringliteral">&quot;esp_wifi_set_ps NONE&quot;</span>);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        esp_err_t txp = esp_wifi_set_max_tx_power(<a class="code hl_define" href="espnow__sender_8c.html#ac9b1c58bce4689d810220ac523d1070c">ESPNOW_TX_POWER_QDBM</a>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (txp != ESP_OK) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;No se pudo limitar potencia TX: %s&quot;</span>, esp_err_to_name(txp));</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_variable" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a>) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_now_init(), <span class="stringliteral">&quot;esp_now_init&quot;</span>);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <a class="code hl_define" href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a>(esp_now_register_send_cb(<a class="code hl_function" href="espnow__sender_8c.html#acae5c046ff387b01d05c077b6ab58467">on_data_sent</a>), <span class="stringliteral">&quot;esp_now_register_send_cb&quot;</span>);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        esp_now_peer_info_t peer = {0};</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        memcpy(peer.peer_addr, <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>, 6);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        peer.channel = <a class="code hl_define" href="espnow__sender_8c.html#a5ab0e26c3bdea1d0283738bd2a3773cc">CANAL_ESPNOW</a>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        peer.ifidx   = ESP_IF_WIFI_STA;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        peer.encrypt = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        esp_err_t err = esp_now_add_peer(&amp;peer);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        <span class="keywordflow">if</span> (err != ESP_OK &amp;&amp; err != ESP_ERR_ESPNOW_EXIST) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            ESP_LOGE(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;esp_now_add_peer falló: %s&quot;</span>, esp_err_to_name(err));</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            <span class="keywordflow">return</span> err;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>,</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>             <span class="stringliteral">&quot;ESP-NOW listo → Nodo3 %02X:%02X:%02X:%02X:%02X:%02X canal=%d paquete=%d bytes&quot;</span>,</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>             <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[0], <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[1], <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[2],</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>             <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[3], <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[4], <a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>[5],</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>             <a class="code hl_define" href="espnow__sender_8c.html#a5ab0e26c3bdea1d0283738bd2a3773cc">CANAL_ESPNOW</a>, (<span class="keywordtype">int</span>)<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a>));</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>}</div>
+</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="foldopen" id="foldopen00155" data-start="{" data-end="}">
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a3ee6ad9def440446c1a5228e85543d70">  155</a></span>esp_err_t <a class="code hl_function" href="espnow__sender_8c.html#a3ee6ad9def440446c1a5228e85543d70">espnow_deinit</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>{</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    esp_err_t first_err = ESP_OK;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a>) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        esp_err_t err = esp_now_deinit();</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">if</span> (err != ESP_OK &amp;&amp; first_err == ESP_OK) first_err = err;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    }</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a>) {</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        esp_err_t err = esp_wifi_stop();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <span class="keywordflow">if</span> (err != ESP_OK &amp;&amp; first_err == ESP_OK) first_err = err;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <a class="code hl_variable" href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Radio ESP-NOW/WiFi apagada hasta el próximo ciclo&quot;</span>);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">return</span> first_err;</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>}</div>
+</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="foldopen" id="foldopen00178" data-start="{" data-end="}">
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a9bac9c5b3b08f2c5bcf81b1ca66cca56">  178</a></span><span class="keyword">static</span> esp_err_t <a class="code hl_function" href="espnow__sender_8c.html#a9bac9c5b3b08f2c5bcf81b1ca66cca56">send_once</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a> *pkt)</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>{</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <a class="code hl_variable" href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">s_envio_ok</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <a class="code hl_variable" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    esp_err_t ret = esp_now_send(<a class="code hl_variable" href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a>, (<span class="keyword">const</span> uint8_t *)pkt, <span class="keyword">sizeof</span>(*pkt));</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">if</span> (ret != ESP_OK) {</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        ESP_LOGE(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;esp_now_send error: %s&quot;</span>, esp_err_to_name(ret));</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    TickType_t t0 = xTaskGetTickCount();</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">while</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a> &amp;&amp;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>           (xTaskGetTickCount() - t0) &lt; pdMS_TO_TICKS(<a class="code hl_define" href="espnow__sender_8c.html#a377c10ddb1999e7e32f9e11499e13734">SEND_TIMEOUT_MS</a>)) {</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        vTaskDelay(pdMS_TO_TICKS(10));</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a>) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        ESP_LOGW(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Sin callback de envío&quot;</span>);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">return</span> ESP_ERR_TIMEOUT;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">s_envio_ok</a> ? ESP_OK : ESP_FAIL;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>}</div>
+</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="foldopen" id="foldopen00203" data-start="{" data-end="}">
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="espnow__sender_8c.html#a81eea04cfeb282559b5ae8418eb20c64">  203</a></span>esp_err_t <a class="code hl_function" href="espnow__sender_8c.html#a81eea04cfeb282559b5ae8418eb20c64">espnow_send_data</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structsensor__data__t.html">sensor_data_t</a> *data)</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>{</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">if</span> (data == NULL) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">return</span> ESP_ERR_INVALID_ARG;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    }</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a>) {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        <span class="keywordflow">return</span> ESP_ERR_INVALID_STATE;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    }</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <a class="code hl_variable" href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">s_seq</a>++;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <a class="code hl_struct" href="structpaquete__nodo1__t.html">paquete_nodo1_t</a> pkt = {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        .node_id = 1,</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        .seq = <a class="code hl_variable" href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">s_seq</a>,</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        .acc_x = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a248f154dac0f2c9bff4ba9d7f4dba970">accel_x</a>,</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        .acc_y = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a2c667e86c78184338501c9e8a7084ffa">accel_y</a>,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        .acc_z = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a1611c6d4224825afe216052a6d92bc90">accel_z</a>,</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        .gyro_x = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a7c9c3c482f40abe3c661b1ff8f17aea7">gyro_x</a>,</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        .gyro_y = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#acf35d0f785e8ea17be52eb6db09d926b">gyro_y</a>,</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        .gyro_z = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#ad6de374d79338ca5c47d08fefbba0efa">gyro_z</a>,</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        .spo2 = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a35704fcbd46e5882fc9beea0062ccc4c">spo2</a>,</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        .reservado_float = 0.0f,</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        .bpm = data-&gt;<a class="code hl_variable" href="structsensor__data__t.html#a7934d50ef47912eb7d78402ac9b6bcce">bpm</a>,</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        .movimiento_reservado = 0,</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        .gps_fix = 0,</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        .gps_sats = 0,</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        .latitud = 0.0,</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        .longitud = 0.0,</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        .altitud_m = 0.0f,</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        .velocidad_kmph = 0.0f,</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    };</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Enviando seq=%lu node_id=1 SpO2=%.1f%% BPM=%.1f&quot;</span>,</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>             (<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>)<a class="code hl_variable" href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">s_seq</a>, pkt.<a class="code hl_variable" href="structpaquete__nodo1__t.html#a4c1474a365b6278f424dfef87c076cf2">spo2</a>, pkt.<a class="code hl_variable" href="structpaquete__nodo1__t.html#a9c1d77a39d3f71d08b8f1ef356876660">bpm</a>);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    esp_err_t last = ESP_FAIL;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> intento = 1; intento &lt;= <a class="code hl_define" href="espnow__sender_8c.html#ae4b592400360b851778808565ba15f15">SEND_RETRIES</a>; intento++) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        last = <a class="code hl_function" href="espnow__sender_8c.html#a9bac9c5b3b08f2c5bcf81b1ca66cca56">send_once</a>(&amp;pkt);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        ESP_LOGI(<a class="code hl_variable" href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Intento ESP-NOW %d/%d: %s&quot;</span>,</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                 intento, <a class="code hl_define" href="espnow__sender_8c.html#ae4b592400360b851778808565ba15f15">SEND_RETRIES</a>, (last == ESP_OK) ? <span class="stringliteral">&quot;OK&quot;</span> : <span class="stringliteral">&quot;FALLO&quot;</span>);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">if</span> (last == ESP_OK) {</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="keywordflow">return</span> ESP_OK;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        }</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        vTaskDelay(pdMS_TO_TICKS(<a class="code hl_define" href="espnow__sender_8c.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a>));</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordflow">return</span> last;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>}</div>
+</div>
+<div class="ttc" id="adisplay__lcd_8c_html_a5a85b9c772bbeb480b209a3e6ea92b4c"><div class="ttname"><a href="display__lcd_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a></div><div class="ttdeci">static const char * TAG</div><div class="ttdef"><b>Definition</b> <a href="display__lcd_8c_source.html#l00045">display_lcd.c:45</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a0c0e5cc0b94ca92aba5154d45585d5a9"><div class="ttname"><a href="espnow__sender_8c.html#a0c0e5cc0b94ca92aba5154d45585d5a9">espnow_init</a></div><div class="ttdeci">esp_err_t espnow_init(void)</div><div class="ttdoc">Enciende WiFi STA, inicializa ESP-NOW y registra el peer Nodo 3.</div><div class="ttdef"><b>Definition</b> <a href="#l00097">espnow_sender.c:97</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a138e27ac042384b0dd4198badcdf0a25"><div class="ttname"><a href="espnow__sender_8c.html#a138e27ac042384b0dd4198badcdf0a25">espnow_prepare_base_once</a></div><div class="ttdeci">static esp_err_t espnow_prepare_base_once(void)</div><div class="ttdoc">Inicializa recursos base de red una sola vez.</div><div class="ttdef"><b>Definition</b> <a href="#l00076">espnow_sender.c:76</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a377c10ddb1999e7e32f9e11499e13734"><div class="ttname"><a href="espnow__sender_8c.html#a377c10ddb1999e7e32f9e11499e13734">SEND_TIMEOUT_MS</a></div><div class="ttdeci">#define SEND_TIMEOUT_MS</div><div class="ttdef"><b>Definition</b> <a href="#l00038">espnow_sender.c:38</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a3ee6ad9def440446c1a5228e85543d70"><div class="ttname"><a href="espnow__sender_8c.html#a3ee6ad9def440446c1a5228e85543d70">espnow_deinit</a></div><div class="ttdeci">esp_err_t espnow_deinit(void)</div><div class="ttdoc">Apaga ESP-NOW y detiene WiFi hasta el siguiente ciclo.</div><div class="ttdef"><b>Definition</b> <a href="#l00155">espnow_sender.c:155</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a46d6fc47dc7d69feee3314b45e2fccaa"><div class="ttname"><a href="espnow__sender_8c.html#a46d6fc47dc7d69feee3314b45e2fccaa">s_base_ready</a></div><div class="ttdeci">static bool s_base_ready</div><div class="ttdef"><b>Definition</b> <a href="#l00046">espnow_sender.c:46</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a49cb05978f05001be5c39bafde9a5d06"><div class="ttname"><a href="espnow__sender_8c.html#a49cb05978f05001be5c39bafde9a5d06">MAC_NODO3</a></div><div class="ttdeci">static const uint8_t MAC_NODO3[6]</div><div class="ttdef"><b>Definition</b> <a href="#l00035">espnow_sender.c:35</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a5a67b39cd8bf0968ea4cb9a01dd62a5d"><div class="ttname"><a href="espnow__sender_8c.html#a5a67b39cd8bf0968ea4cb9a01dd62a5d">s_wifi_inited</a></div><div class="ttdeci">static bool s_wifi_inited</div><div class="ttdef"><b>Definition</b> <a href="#l00047">espnow_sender.c:47</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a5ab0e26c3bdea1d0283738bd2a3773cc"><div class="ttname"><a href="espnow__sender_8c.html#a5ab0e26c3bdea1d0283738bd2a3773cc">CANAL_ESPNOW</a></div><div class="ttdeci">#define CANAL_ESPNOW</div><div class="ttdef"><b>Definition</b> <a href="#l00036">espnow_sender.c:36</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a67b8e77b6a1b5659b5a65f3537cd9a93"><div class="ttname"><a href="espnow__sender_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">s_wifi_started</a></div><div class="ttdeci">static bool s_wifi_started</div><div class="ttdef"><b>Definition</b> <a href="#l00048">espnow_sender.c:48</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a81eea04cfeb282559b5ae8418eb20c64"><div class="ttname"><a href="espnow__sender_8c.html#a81eea04cfeb282559b5ae8418eb20c64">espnow_send_data</a></div><div class="ttdeci">esp_err_t espnow_send_data(const sensor_data_t *data)</div><div class="ttdoc">Empaqueta sensor_data_t en paquete de 72 bytes compatible y lo envía.</div><div class="ttdef"><b>Definition</b> <a href="#l00203">espnow_sender.c:203</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a9b7c0ae9351d3b131cd0c59e0c1a8bc4"><div class="ttname"><a href="espnow__sender_8c.html#a9b7c0ae9351d3b131cd0c59e0c1a8bc4">s_now_ready</a></div><div class="ttdeci">static bool s_now_ready</div><div class="ttdef"><b>Definition</b> <a href="#l00049">espnow_sender.c:49</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a9bac9c5b3b08f2c5bcf81b1ca66cca56"><div class="ttname"><a href="espnow__sender_8c.html#a9bac9c5b3b08f2c5bcf81b1ca66cca56">send_once</a></div><div class="ttdeci">static esp_err_t send_once(const paquete_nodo1_t *pkt)</div><div class="ttdoc">Envía un paquete y espera callback con timeout.</div><div class="ttdef"><b>Definition</b> <a href="#l00178">espnow_sender.c:178</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_a9db8f2bea1445a8ce07bdf77627f18eb"><div class="ttname"><a href="espnow__sender_8c.html#a9db8f2bea1445a8ce07bdf77627f18eb">s_seq</a></div><div class="ttdeci">static uint32_t s_seq</div><div class="ttdef"><b>Definition</b> <a href="#l00044">espnow_sender.c:44</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_aa96a79b56f52911393305d25be389bba"><div class="ttname"><a href="espnow__sender_8c.html#aa96a79b56f52911393305d25be389bba">s_envio_listo</a></div><div class="ttdeci">static volatile bool s_envio_listo</div><div class="ttdef"><b>Definition</b> <a href="#l00043">espnow_sender.c:43</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_ab03d462f22178c61853f550aceb62579"><div class="ttname"><a href="espnow__sender_8c.html#ab03d462f22178c61853f550aceb62579">s_envio_ok</a></div><div class="ttdeci">static volatile bool s_envio_ok</div><div class="ttdef"><b>Definition</b> <a href="#l00042">espnow_sender.c:42</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_ab5aa8e705170d968a0b82a8e498b0afa"><div class="ttname"><a href="espnow__sender_8c.html#ab5aa8e705170d968a0b82a8e498b0afa">RETRY_DELAY_MS</a></div><div class="ttdeci">#define RETRY_DELAY_MS</div><div class="ttdef"><b>Definition</b> <a href="#l00039">espnow_sender.c:39</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_ac9b1c58bce4689d810220ac523d1070c"><div class="ttname"><a href="espnow__sender_8c.html#ac9b1c58bce4689d810220ac523d1070c">ESPNOW_TX_POWER_QDBM</a></div><div class="ttdeci">#define ESPNOW_TX_POWER_QDBM</div><div class="ttdoc">52 qdBm = 13 dBm.</div><div class="ttdef"><b>Definition</b> <a href="#l00040">espnow_sender.c:40</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_acae5c046ff387b01d05c077b6ab58467"><div class="ttname"><a href="espnow__sender_8c.html#acae5c046ff387b01d05c077b6ab58467">on_data_sent</a></div><div class="ttdeci">static void on_data_sent(const wifi_tx_info_t *tx_info, esp_now_send_status_t status)</div><div class="ttdoc">Callback de envío ESP-NOW.</div><div class="ttdef"><b>Definition</b> <a href="#l00065">espnow_sender.c:65</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_ae4b592400360b851778808565ba15f15"><div class="ttname"><a href="espnow__sender_8c.html#ae4b592400360b851778808565ba15f15">SEND_RETRIES</a></div><div class="ttdeci">#define SEND_RETRIES</div><div class="ttdef"><b>Definition</b> <a href="#l00037">espnow_sender.c:37</a></div></div>
+<div class="ttc" id="aespnow__sender_8c_html_ae8b74063b41f5034df24fde4338d713c"><div class="ttname"><a href="espnow__sender_8c.html#ae8b74063b41f5034df24fde4338d713c">ESPNOW_RETURN_ON_ERROR</a></div><div class="ttdeci">#define ESPNOW_RETURN_ON_ERROR(expr, label)</div><div class="ttdef"><b>Definition</b> <a href="#l00051">espnow_sender.c:51</a></div></div>
+<div class="ttc" id="aespnow__sender_8h_html"><div class="ttname"><a href="espnow__sender_8h.html">espnow_sender.h</a></div><div class="ttdoc">API pública para transmisión ESP-NOW del Nodo 1.</div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html"><div class="ttname"><a href="structpaquete__nodo1__t.html">paquete_nodo1_t</a></div><div class="ttdoc">Paquete binario enviado por ESP-NOW hacia el Nodo 3.</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00057">sensor_data.h:57</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a4c1474a365b6278f424dfef87c076cf2"><div class="ttname"><a href="structpaquete__nodo1__t.html#a4c1474a365b6278f424dfef87c076cf2">paquete_nodo1_t::spo2</a></div><div class="ttdeci">float spo2</div><div class="ttdoc">SpO2 [%], offset compatible 32.</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00069">sensor_data.h:69</a></div></div>
+<div class="ttc" id="astructpaquete__nodo1__t_html_a9c1d77a39d3f71d08b8f1ef356876660"><div class="ttname"><a href="structpaquete__nodo1__t.html#a9c1d77a39d3f71d08b8f1ef356876660">paquete_nodo1_t::bpm</a></div><div class="ttdeci">float bpm</div><div class="ttdoc">Pulso [BPM], offset compatible 40.</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00071">sensor_data.h:71</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html"><div class="ttname"><a href="structsensor__data__t.html">sensor_data_t</a></div><div class="ttdoc">Datos reales usados internamente por el Nodo 1.</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00117">sensor_data.h:117</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a1611c6d4224825afe216052a6d92bc90"><div class="ttname"><a href="structsensor__data__t.html#a1611c6d4224825afe216052a6d92bc90">sensor_data_t::accel_z</a></div><div class="ttdeci">float accel_z</div><div class="ttdoc">Aceleración Z promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00120">sensor_data.h:120</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a248f154dac0f2c9bff4ba9d7f4dba970"><div class="ttname"><a href="structsensor__data__t.html#a248f154dac0f2c9bff4ba9d7f4dba970">sensor_data_t::accel_x</a></div><div class="ttdeci">float accel_x</div><div class="ttdoc">Aceleración X promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00118">sensor_data.h:118</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a2c667e86c78184338501c9e8a7084ffa"><div class="ttname"><a href="structsensor__data__t.html#a2c667e86c78184338501c9e8a7084ffa">sensor_data_t::accel_y</a></div><div class="ttdeci">float accel_y</div><div class="ttdoc">Aceleración Y promedio [g].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00119">sensor_data.h:119</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a35704fcbd46e5882fc9beea0062ccc4c"><div class="ttname"><a href="structsensor__data__t.html#a35704fcbd46e5882fc9beea0062ccc4c">sensor_data_t::spo2</a></div><div class="ttdeci">float spo2</div><div class="ttdoc">Saturación de oxígeno estimada [%].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00126">sensor_data.h:126</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a7934d50ef47912eb7d78402ac9b6bcce"><div class="ttname"><a href="structsensor__data__t.html#a7934d50ef47912eb7d78402ac9b6bcce">sensor_data_t::bpm</a></div><div class="ttdeci">float bpm</div><div class="ttdoc">Frecuencia cardíaca estimada [BPM].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00127">sensor_data.h:127</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_a7c9c3c482f40abe3c661b1ff8f17aea7"><div class="ttname"><a href="structsensor__data__t.html#a7c9c3c482f40abe3c661b1ff8f17aea7">sensor_data_t::gyro_x</a></div><div class="ttdeci">float gyro_x</div><div class="ttdoc">Giroscopio X promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00122">sensor_data.h:122</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_acf35d0f785e8ea17be52eb6db09d926b"><div class="ttname"><a href="structsensor__data__t.html#acf35d0f785e8ea17be52eb6db09d926b">sensor_data_t::gyro_y</a></div><div class="ttdeci">float gyro_y</div><div class="ttdoc">Giroscopio Y promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00123">sensor_data.h:123</a></div></div>
+<div class="ttc" id="astructsensor__data__t_html_ad6de374d79338ca5c47d08fefbba0efa"><div class="ttname"><a href="structsensor__data__t.html#ad6de374d79338ca5c47d08fefbba0efa">sensor_data_t::gyro_z</a></div><div class="ttdeci">float gyro_z</div><div class="ttdoc">Giroscopio Z promedio [°/s].</div><div class="ttdef"><b>Definition</b> <a href="sensor__data_8h_source.html#l00124">sensor_data.h:124</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="espnow__sender_8c.html">espnow_sender.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

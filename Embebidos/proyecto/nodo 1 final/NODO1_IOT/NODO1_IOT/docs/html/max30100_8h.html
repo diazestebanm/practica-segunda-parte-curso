@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia del archivo main/max30100.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('max30100_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo max30100.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>API pública del sensor MAX30100 usado por el Nodo 1.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="sensor__data_8h_source.html">sensor_data.h</a>&quot;</code><br />
+</div>
+<p><a href="max30100_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:af9167f82740074d4c23a04524097f9d3" id="r_af9167f82740074d4c23a04524097f9d3"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#af9167f82740074d4c23a04524097f9d3">max30100_init</a> (void)</td></tr>
+<tr class="memdesc:af9167f82740074d4c23a04524097f9d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa I2C externo, verifica PART_ID y configura modo SpO2.  <br /></td></tr>
+<tr class="memitem:a320e1dc195135b6556df6f2b35a2840c" id="r_a320e1dc195135b6556df6f2b35a2840c"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a320e1dc195135b6556df6f2b35a2840c">max30100_sleep</a> (void)</td></tr>
+<tr class="memdesc:a320e1dc195135b6556df6f2b35a2840c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloca el MAX30100 en shutdown por software.  <br /></td></tr>
+<tr class="memitem:a64693fb7124363e5ac913229bff0222b" id="r_a64693fb7124363e5ac913229bff0222b"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a64693fb7124363e5ac913229bff0222b">max30100_wake</a> (void)</td></tr>
+<tr class="memdesc:a64693fb7124363e5ac913229bff0222b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve el MAX30100 al modo SpO2.  <br /></td></tr>
+<tr class="memitem:a8940165e3ca1a39cc9c16140d09711ca" id="r_a8940165e3ca1a39cc9c16140d09711ca"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a8940165e3ca1a39cc9c16140d09711ca">max30100_read</a> (<a class="el" href="structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memdesc:a8940165e3ca1a39cc9c16140d09711ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee una ventana de muestras y actualiza SpO2/BPM dentro de <a class="el" href="structsensor__data__t.html" title="Datos reales usados internamente por el Nodo 1.">sensor_data_t</a>.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>API pública del sensor MAX30100 usado por el Nodo 1. </p>
+<p>El MAX30100 se conecta por I2C externo en el conector disponible de la placa: SDA GPIO17, SCL GPIO18, alimentación 3V3 y GND. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="max30100_8h_source.html">max30100.h</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="af9167f82740074d4c23a04524097f9d3" name="af9167f82740074d4c23a04524097f9d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9167f82740074d4c23a04524097f9d3">&#9670;&#160;</a></span>max30100_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa I2C externo, verifica PART_ID y configura modo SpO2. </p>
+<p>Inicializa y configura el MAX30100 para lectura continua balanceada.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el MAX30100 responde correctamente y queda configurado; código de error ESP-IDF si falla I2C, identificación o registros.</dd></dl>
+<p>Inicializa I2C externo, verifica PART_ID y configura modo SpO2. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00385">385</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00078">LED_CFG_DEFAULT</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>, <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>, <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>, <a class="el" href="max30100_8c_source.html#l00050">MAX_I2C_SCL_PIN</a>, <a class="el" href="max30100_8c_source.html#l00049">MAX_I2C_SDA_PIN</a>, <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a>, <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00069">MODE_RESET</a>, <a class="el" href="max30100_8c_source.html#l00068">MODE_SPO2_EN</a>, <a class="el" href="max30100_8c_source.html#l00056">REG_INT_ENABLE</a>, <a class="el" href="max30100_8c_source.html#l00063">REG_LED_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00062">REG_SPO2_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>, <a class="el" href="max30100_8c_source.html#l00075">SPO2_CFG_50HZ_800US</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>.</p>
+
+</div>
+</div>
+<a id="a8940165e3ca1a39cc9c16140d09711ca" name="a8940165e3ca1a39cc9c16140d09711ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8940165e3ca1a39cc9c16140d09711ca">&#9670;&#160;</a></span>max30100_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structsensor__data__t.html">sensor_data_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee una ventana de muestras y actualiza SpO2/BPM dentro de <a class="el" href="structsensor__data__t.html" title="Datos reales usados internamente por el Nodo 1.">sensor_data_t</a>. </p>
+<p>Captura una ventana de muestras y actualiza BPM/SpO2.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Estructura de datos interna del Nodo 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la ventana se ejecuta aunque la señal aún no sea válida; ESP_ERR_INVALID_ARG si data es NULL; otro error ESP-IDF si falla I2C.</dd></dl>
+<p>Lee una ventana de muestras y actualiza SpO2/BPM dentro de <a class="el" href="structsensor__data__t.html" title="Datos reales usados internamente por el Nodo 1.">sensor_data_t</a>.</p>
+<p>Estrategia de potencia:</p><ul>
+<li>Despierta el MAX30100 al inicio de la ventana.</li>
+<li>Espera estabilización corta y limpia FIFO para descartar muestras viejas.</li>
+<li>Captura la ventana óptica.</li>
+<li>Entra en shutdown por software al terminar.</li>
+</ul>
+<p>Fuente técnica: el datasheet del MAX30100 indica que el sensor puede entrar en power-down por software con corriente standby despreciable, manteniendo alimentación conectada. Esto ahorra energía entre ciclos de 10 s. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00443">443</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00101">vitals_t::ac_ir_rms</a>, <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>, <a class="el" href="sensor__data_8h_source.html#l00127">sensor_data_t::bpm</a>, <a class="el" href="max30100_8c_source.html#l00096">vitals_t::bpm</a>, <a class="el" href="max30100_8c_source.html#l00094">vitals_t::bpm_valid</a>, <a class="el" href="max30100_8c_source.html#l00099">vitals_t::dc_ir</a>, <a class="el" href="max30100_8c_source.html#l00098">vitals_t::dc_red</a>, <a class="el" href="max30100_8c_source.html#l00093">vitals_t::finger</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>, <a class="el" href="max30100_8c_source.html#l00377">max30100_wake()</a>, <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>, <a class="el" href="max30100_8c_source.html#l00204">max_get_fifo_count()</a>, <a class="el" href="max30100_8c_source.html#l00222">max_read_sample()</a>, <a class="el" href="max30100_8c_source.html#l00083">MIN_VALID_SAMPLES</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a>, <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>, <a class="el" href="max30100_8c_source.html#l00089">s_buf_count</a>, <a class="el" href="sensor__data_8h_source.html#l00126">sensor_data_t::spo2</a>, <a class="el" href="max30100_8c_source.html#l00097">vitals_t::spo2</a>, <a class="el" href="max30100_8c_source.html#l00095">vitals_t::spo2_valid</a>, <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>, <a class="el" href="max30100_8c_source.html#l00082">WINDOW_SAMPLES</a> y <a class="el" href="max30100_8c_source.html#l00081">WINDOW_SEC</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00096">adquirir_datos()</a>.</p>
+
+</div>
+</div>
+<a id="a320e1dc195135b6556df6f2b35a2840c" name="a320e1dc195135b6556df6f2b35a2840c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a320e1dc195135b6556df6f2b35a2840c">&#9670;&#160;</a></span>max30100_sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_sleep </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Coloca el MAX30100 en shutdown por software. </p>
+<p>Activa shutdown por software del MAX30100.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el registro MODE_CONFIG acepta shutdown; error ESP-IDF si falla la comunicación I2C.</dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>Usado en el ciclo final para reducir consumo entre ventanas. La lectura vuelve a despertar el sensor y descarta muestras antiguas antes de procesar.</dd></dl>
+<p>Coloca el MAX30100 en shutdown por software. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00369">369</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00070">MODE_SHUTDOWN</a> y <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a64693fb7124363e5ac913229bff0222b" name="a64693fb7124363e5ac913229bff0222b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64693fb7124363e5ac913229bff0222b">&#9670;&#160;</a></span>max30100_wake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_wake </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Devuelve el MAX30100 al modo SpO2. </p>
+<p>Activa modo SpO2 después de estar en shutdown o reposo.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el sensor queda activo en modo SpO2; error ESP-IDF si falla la comunicación I2C.</dd></dl>
+<p>Devuelve el MAX30100 al modo SpO2. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00377">377</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00068">MODE_SPO2_EN</a> y <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="max30100_8h.html">max30100.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

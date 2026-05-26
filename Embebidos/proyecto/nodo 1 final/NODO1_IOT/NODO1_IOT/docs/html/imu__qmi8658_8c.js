@@ -1,0 +1,26 @@
+var imu__qmi8658_8c =
+[
+    [ "ACCEL_SCALE", "imu__qmi8658_8c.html#a5dcd67c887f0009e1ec2675a7ebe8b73", null ],
+    [ "GYRO_SCALE", "imu__qmi8658_8c.html#abdeac7f9288bf09fd6e1739d22ff8bea", null ],
+    [ "I2C_FREQ_HZ", "imu__qmi8658_8c.html#a0d8bea689bb240eefaa35ca71cc1ed9f", null ],
+    [ "I2C_NUM", "imu__qmi8658_8c.html#ad4a5ae6760ae60ffc730f60541657628", null ],
+    [ "I2C_SCL", "imu__qmi8658_8c.html#a212ca328a6409c98f8c3dfbbe1ba561d", null ],
+    [ "I2C_SDA", "imu__qmi8658_8c.html#a18aefd12ad84d4c33dc97923cb821e47", null ],
+    [ "NUM_MUESTRAS", "imu__qmi8658_8c.html#a758bbf0bd1cb93bbeed92ff2d9d92538", null ],
+    [ "QMI8658_ADDR", "imu__qmi8658_8c.html#addc0b67fe9f234743721c7eaf16c2fab", null ],
+    [ "REG_AX_L", "imu__qmi8658_8c.html#ab0f71fd52227633825c402ae2f6a37be", null ],
+    [ "REG_CTRL1", "imu__qmi8658_8c.html#a356b761ff9f5c6697a16b642ac9ae1e3", null ],
+    [ "REG_CTRL2", "imu__qmi8658_8c.html#a198b424c28d087d07ab8bdefc36aa4e9", null ],
+    [ "REG_CTRL3", "imu__qmi8658_8c.html#a6dddc6a09247ecd278f54a4f23bfacc5", null ],
+    [ "REG_CTRL7", "imu__qmi8658_8c.html#a553be18ab557adcf22654f7d86b3ea84", null ],
+    [ "REG_WHO_AM_I", "imu__qmi8658_8c.html#a73f4728dfb5c82afcea7bee729af205c", null ],
+    [ "TIEMPO_ENTRE_MUESTRAS_MS", "imu__qmi8658_8c.html#ac6569d2497053456a64d8c28a7711c15", null ],
+    [ "imu_init", "imu__qmi8658_8c.html#a10c83965df145640e84882909887acaf", null ],
+    [ "imu_sleep", "imu__qmi8658_8c.html#aa2ddb46bc5e29fb1674ed42b3488901e", null ],
+    [ "imu_tomar_ventana", "imu__qmi8658_8c.html#a131087b8adcd42143ce948832f74719c", null ],
+    [ "imu_wake", "imu__qmi8658_8c.html#a1e7342634768df8ae7ffd9169e3be60b", null ],
+    [ "qmi_leer_muestra", "imu__qmi8658_8c.html#a2abc483f6a279bcc8c40452f88386caf", null ],
+    [ "qmi_read", "imu__qmi8658_8c.html#a2314b80bdea3bebf4747c641e1cd15c1", null ],
+    [ "qmi_write", "imu__qmi8658_8c.html#a00e203aa2891f2686e16eed44dc6707e", null ],
+    [ "TAG", "imu__qmi8658_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c", null ]
+];

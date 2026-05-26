@@ -1,0 +1,760 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia del archivo main/imu_qmi8658.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('imu__qmi8658_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo imu_qmi8658.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Driver documentado para la IMU QMI8658 integrada en la ESP32-S3 Touch LCD 1.28.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="imu__qmi8658_8h_source.html">imu_qmi8658.h</a>&quot;</code><br />
+<code>#include &quot;driver/i2c.h&quot;</code><br />
+<code>#include &quot;driver/gpio.h&quot;</code><br />
+<code>#include &quot;freertos/FreeRTOS.h&quot;</code><br />
+<code>#include &quot;freertos/task.h&quot;</code><br />
+<code>#include &quot;esp_log.h&quot;</code><br />
+</div>
+<p><a href="imu__qmi8658_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:ad4a5ae6760ae60ffc730f60541657628" id="r_ad4a5ae6760ae60ffc730f60541657628"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad4a5ae6760ae60ffc730f60541657628">I2C_NUM</a>&#160;&#160;&#160;I2C_NUM_0</td></tr>
+<tr class="memitem:a18aefd12ad84d4c33dc97923cb821e47" id="r_a18aefd12ad84d4c33dc97923cb821e47"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a18aefd12ad84d4c33dc97923cb821e47">I2C_SDA</a>&#160;&#160;&#160;6</td></tr>
+<tr class="memitem:a212ca328a6409c98f8c3dfbbe1ba561d" id="r_a212ca328a6409c98f8c3dfbbe1ba561d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a212ca328a6409c98f8c3dfbbe1ba561d">I2C_SCL</a>&#160;&#160;&#160;7</td></tr>
+<tr class="memitem:a0d8bea689bb240eefaa35ca71cc1ed9f" id="r_a0d8bea689bb240eefaa35ca71cc1ed9f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0d8bea689bb240eefaa35ca71cc1ed9f">I2C_FREQ_HZ</a>&#160;&#160;&#160;400000</td></tr>
+<tr class="memitem:addc0b67fe9f234743721c7eaf16c2fab" id="r_addc0b67fe9f234743721c7eaf16c2fab"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#addc0b67fe9f234743721c7eaf16c2fab">QMI8658_ADDR</a>&#160;&#160;&#160;0x6B</td></tr>
+<tr class="memitem:a73f4728dfb5c82afcea7bee729af205c" id="r_a73f4728dfb5c82afcea7bee729af205c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a73f4728dfb5c82afcea7bee729af205c">REG_WHO_AM_I</a>&#160;&#160;&#160;0x00   /* responde 0x05 */</td></tr>
+<tr class="memitem:a356b761ff9f5c6697a16b642ac9ae1e3" id="r_a356b761ff9f5c6697a16b642ac9ae1e3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a356b761ff9f5c6697a16b642ac9ae1e3">REG_CTRL1</a>&#160;&#160;&#160;0x02</td></tr>
+<tr class="memitem:a198b424c28d087d07ab8bdefc36aa4e9" id="r_a198b424c28d087d07ab8bdefc36aa4e9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a198b424c28d087d07ab8bdefc36aa4e9">REG_CTRL2</a>&#160;&#160;&#160;0x03   /* Accel ODR/FS  */</td></tr>
+<tr class="memitem:a6dddc6a09247ecd278f54a4f23bfacc5" id="r_a6dddc6a09247ecd278f54a4f23bfacc5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6dddc6a09247ecd278f54a4f23bfacc5">REG_CTRL3</a>&#160;&#160;&#160;0x04   /* Gyro  ODR/FS  */</td></tr>
+<tr class="memitem:a553be18ab557adcf22654f7d86b3ea84" id="r_a553be18ab557adcf22654f7d86b3ea84"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a553be18ab557adcf22654f7d86b3ea84">REG_CTRL7</a>&#160;&#160;&#160;0x08   /* Enable        */</td></tr>
+<tr class="memitem:ab0f71fd52227633825c402ae2f6a37be" id="r_ab0f71fd52227633825c402ae2f6a37be"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab0f71fd52227633825c402ae2f6a37be">REG_AX_L</a>&#160;&#160;&#160;0x35   /* primer byte de datos */</td></tr>
+<tr class="memitem:a5dcd67c887f0009e1ec2675a7ebe8b73" id="r_a5dcd67c887f0009e1ec2675a7ebe8b73"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5dcd67c887f0009e1ec2675a7ebe8b73">ACCEL_SCALE</a>&#160;&#160;&#160;(8.0f   / 32768.0f)   /* g/LSB  */</td></tr>
+<tr class="memitem:abdeac7f9288bf09fd6e1739d22ff8bea" id="r_abdeac7f9288bf09fd6e1739d22ff8bea"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abdeac7f9288bf09fd6e1739d22ff8bea">GYRO_SCALE</a>&#160;&#160;&#160;(512.0f / 32768.0f)   /* °/LSB  */</td></tr>
+<tr class="memitem:a758bbf0bd1cb93bbeed92ff2d9d92538" id="r_a758bbf0bd1cb93bbeed92ff2d9d92538"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a758bbf0bd1cb93bbeed92ff2d9d92538">NUM_MUESTRAS</a>&#160;&#160;&#160;50</td></tr>
+<tr class="memitem:ac6569d2497053456a64d8c28a7711c15" id="r_ac6569d2497053456a64d8c28a7711c15"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac6569d2497053456a64d8c28a7711c15">TIEMPO_ENTRE_MUESTRAS_MS</a>&#160;&#160;&#160;40</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a00e203aa2891f2686e16eed44dc6707e" id="r_a00e203aa2891f2686e16eed44dc6707e"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a00e203aa2891f2686e16eed44dc6707e">qmi_write</a> (uint8_t reg, uint8_t val)</td></tr>
+<tr class="memdesc:a00e203aa2891f2686e16eed44dc6707e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe un registro del QMI8658 mediante I2C.  <br /></td></tr>
+<tr class="memitem:a2314b80bdea3bebf4747c641e1cd15c1" id="r_a2314b80bdea3bebf4747c641e1cd15c1"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a2314b80bdea3bebf4747c641e1cd15c1">qmi_read</a> (uint8_t reg, uint8_t *buf, size_t len)</td></tr>
+<tr class="memdesc:a2314b80bdea3bebf4747c641e1cd15c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o varios bytes desde un registro del QMI8658.  <br /></td></tr>
+<tr class="memitem:a1e7342634768df8ae7ffd9169e3be60b" id="r_a1e7342634768df8ae7ffd9169e3be60b"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a1e7342634768df8ae7ffd9169e3be60b">imu_wake</a> (void)</td></tr>
+<tr class="memdesc:a1e7342634768df8ae7ffd9169e3be60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Habilita acelerómetro y giroscopio antes de muestrear.  <br /></td></tr>
+<tr class="memitem:aa2ddb46bc5e29fb1674ed42b3488901e" id="r_aa2ddb46bc5e29fb1674ed42b3488901e"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#aa2ddb46bc5e29fb1674ed42b3488901e">imu_sleep</a> (void)</td></tr>
+<tr class="memdesc:aa2ddb46bc5e29fb1674ed42b3488901e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deshabilita acelerómetro y giroscopio al terminar la ventana.  <br /></td></tr>
+<tr class="memitem:a10c83965df145640e84882909887acaf" id="r_a10c83965df145640e84882909887acaf"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a10c83965df145640e84882909887acaf">imu_init</a> (void)</td></tr>
+<tr class="memdesc:a10c83965df145640e84882909887acaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura el controlador I2C interno y valida WHO_AM_I de la IMU.  <br /></td></tr>
+<tr class="memitem:a2abc483f6a279bcc8c40452f88386caf" id="r_a2abc483f6a279bcc8c40452f88386caf"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a2abc483f6a279bcc8c40452f88386caf">qmi_leer_muestra</a> (float *ax, float *ay, float *az, float *gx, float *gy, float *gz)</td></tr>
+<tr class="memitem:a131087b8adcd42143ce948832f74719c" id="r_a131087b8adcd42143ce948832f74719c"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a131087b8adcd42143ce948832f74719c">imu_tomar_ventana</a> (<a class="el" href="structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memdesc:a131087b8adcd42143ce948832f74719c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toma 50 muestras y calcula el promedio de los seis ejes de la IMU.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;QMI8658&quot;</td></tr>
+<tr class="memdesc:a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="imu__qmi8658_8c.html" title="Driver documentado para la IMU QMI8658 integrada en la ESP32-S3 Touch LCD 1.28.">imu_qmi8658.c</a> Driver QMI8658 (I2C) para ESP32-S3 Touch LCD 1.28 Ventana de muestreo: 50 muestras, 40 ms/muestra.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Driver documentado para la IMU QMI8658 integrada en la ESP32-S3 Touch LCD 1.28. </p>
+<p>Inicializa el bus I2C interno, configura acelerómetro/giroscopio y toma una ventana de 50 muestras para calcular únicamente los promedios de los seis ejes solicitados en el requerimiento del Nodo 1.</p>
+<p>Criterio de documentación aplicado:</p><ul>
+<li>Se comentan decisiones de diseño, pines, buses, estructuras y flujo.</li>
+<li>Se evita modificar la lógica funcional ya probada.</li>
+<li>Los comentarios están escritos para sustentar el proyecto ante el profesor.</li>
+</ul>
+<p>La ventana usa 50 muestras separadas 40 ms, equivalente a una ventana aproximada de 2 segundos, igualando el criterio usado por el Nodo 2. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a5dcd67c887f0009e1ec2675a7ebe8b73" name="a5dcd67c887f0009e1ec2675a7ebe8b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dcd67c887f0009e1ec2675a7ebe8b73">&#9670;&#160;</a></span>ACCEL_SCALE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ACCEL_SCALE&#160;&#160;&#160;(8.0f   / 32768.0f)   /* g/LSB  */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00055">55</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00170">qmi_leer_muestra()</a>.</p>
+
+</div>
+</div>
+<a id="abdeac7f9288bf09fd6e1739d22ff8bea" name="abdeac7f9288bf09fd6e1739d22ff8bea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdeac7f9288bf09fd6e1739d22ff8bea">&#9670;&#160;</a></span>GYRO_SCALE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GYRO_SCALE&#160;&#160;&#160;(512.0f / 32768.0f)   /* °/LSB  */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00056">56</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00170">qmi_leer_muestra()</a>.</p>
+
+</div>
+</div>
+<a id="a0d8bea689bb240eefaa35ca71cc1ed9f" name="a0d8bea689bb240eefaa35ca71cc1ed9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d8bea689bb240eefaa35ca71cc1ed9f">&#9670;&#160;</a></span>I2C_FREQ_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_FREQ_HZ&#160;&#160;&#160;400000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00040">40</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="ad4a5ae6760ae60ffc730f60541657628" name="ad4a5ae6760ae60ffc730f60541657628"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4a5ae6760ae60ffc730f60541657628">&#9670;&#160;</a></span>I2C_NUM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_NUM&#160;&#160;&#160;I2C_NUM_0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00037">37</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00076">qmi_read()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00066">qmi_write()</a>.</p>
+
+</div>
+</div>
+<a id="a212ca328a6409c98f8c3dfbbe1ba561d" name="a212ca328a6409c98f8c3dfbbe1ba561d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a212ca328a6409c98f8c3dfbbe1ba561d">&#9670;&#160;</a></span>I2C_SCL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_SCL&#160;&#160;&#160;7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00039">39</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="a18aefd12ad84d4c33dc97923cb821e47" name="a18aefd12ad84d4c33dc97923cb821e47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18aefd12ad84d4c33dc97923cb821e47">&#9670;&#160;</a></span>I2C_SDA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_SDA&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00038">38</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="a758bbf0bd1cb93bbeed92ff2d9d92538" name="a758bbf0bd1cb93bbeed92ff2d9d92538"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a758bbf0bd1cb93bbeed92ff2d9d92538">&#9670;&#160;</a></span>NUM_MUESTRAS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NUM_MUESTRAS&#160;&#160;&#160;50</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00059">59</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>.</p>
+
+</div>
+</div>
+<a id="addc0b67fe9f234743721c7eaf16c2fab" name="addc0b67fe9f234743721c7eaf16c2fab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addc0b67fe9f234743721c7eaf16c2fab">&#9670;&#160;</a></span>QMI8658_ADDR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define QMI8658_ADDR&#160;&#160;&#160;0x6B</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00041">41</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00076">qmi_read()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00066">qmi_write()</a>.</p>
+
+</div>
+</div>
+<a id="ab0f71fd52227633825c402ae2f6a37be" name="ab0f71fd52227633825c402ae2f6a37be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0f71fd52227633825c402ae2f6a37be">&#9670;&#160;</a></span>REG_AX_L</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_AX_L&#160;&#160;&#160;0x35   /* primer byte de datos */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00049">49</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00170">qmi_leer_muestra()</a>.</p>
+
+</div>
+</div>
+<a id="a356b761ff9f5c6697a16b642ac9ae1e3" name="a356b761ff9f5c6697a16b642ac9ae1e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356b761ff9f5c6697a16b642ac9ae1e3">&#9670;&#160;</a></span>REG_CTRL1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL1&#160;&#160;&#160;0x02</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00045">45</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+</div>
+</div>
+<a id="a198b424c28d087d07ab8bdefc36aa4e9" name="a198b424c28d087d07ab8bdefc36aa4e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a198b424c28d087d07ab8bdefc36aa4e9">&#9670;&#160;</a></span>REG_CTRL2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL2&#160;&#160;&#160;0x03   /* Accel ODR/FS  */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00046">46</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="a6dddc6a09247ecd278f54a4f23bfacc5" name="a6dddc6a09247ecd278f54a4f23bfacc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dddc6a09247ecd278f54a4f23bfacc5">&#9670;&#160;</a></span>REG_CTRL3</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL3&#160;&#160;&#160;0x04   /* Gyro  ODR/FS  */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00047">47</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="a553be18ab557adcf22654f7d86b3ea84" name="a553be18ab557adcf22654f7d86b3ea84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a553be18ab557adcf22654f7d86b3ea84">&#9670;&#160;</a></span>REG_CTRL7</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL7&#160;&#160;&#160;0x08   /* Enable        */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00048">48</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00099">imu_sleep()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00086">imu_wake()</a>.</p>
+
+</div>
+</div>
+<a id="a73f4728dfb5c82afcea7bee729af205c" name="a73f4728dfb5c82afcea7bee729af205c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f4728dfb5c82afcea7bee729af205c">&#9670;&#160;</a></span>REG_WHO_AM_I</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_WHO_AM_I&#160;&#160;&#160;0x00   /* responde 0x05 */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00044">44</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>.</p>
+
+</div>
+</div>
+<a id="ac6569d2497053456a64d8c28a7711c15" name="ac6569d2497053456a64d8c28a7711c15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6569d2497053456a64d8c28a7711c15">&#9670;&#160;</a></span>TIEMPO_ENTRE_MUESTRAS_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TIEMPO_ENTRE_MUESTRAS_MS&#160;&#160;&#160;40</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00060">60</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a10c83965df145640e84882909887acaf" name="a10c83965df145640e84882909887acaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c83965df145640e84882909887acaf">&#9670;&#160;</a></span>imu_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t imu_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura el controlador I2C interno y valida WHO_AM_I de la IMU. </p>
+<p>Inicializa el bus I2C interno y configura la IMU QMI8658.</p>
+<p>Configura el controlador I2C interno y valida WHO_AM_I de la IMU.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la IMU responde correctamente y queda configurada; código de error ESP-IDF si falla I2C, WHO_AM_I o la configuración. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00109">109</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00040">I2C_FREQ_HZ</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00037">I2C_NUM</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00039">I2C_SCL</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00038">I2C_SDA</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00099">imu_sleep()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00086">imu_wake()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00076">qmi_read()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00066">qmi_write()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00046">REG_CTRL2</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00047">REG_CTRL3</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00044">REG_WHO_AM_I</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>.</p>
+
+</div>
+</div>
+<a id="aa2ddb46bc5e29fb1674ed42b3488901e" name="aa2ddb46bc5e29fb1674ed42b3488901e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2ddb46bc5e29fb1674ed42b3488901e">&#9670;&#160;</a></span>imu_sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t imu_sleep </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deshabilita acelerómetro y giroscopio al terminar la ventana. </p>
+<p>Deshabilita acelerómetro y giroscopio entre ventanas para ahorrar energía.</p>
+<p>Deshabilita acelerómetro y giroscopio al terminar la ventana.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el registro de control se escribió correctamente; error ESP-IDF si falla la comunicación I2C. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00099">99</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00066">qmi_write()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00048">REG_CTRL7</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>.</p>
+
+</div>
+</div>
+<a id="a131087b8adcd42143ce948832f74719c" name="a131087b8adcd42143ce948832f74719c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131087b8adcd42143ce948832f74719c">&#9670;&#160;</a></span>imu_tomar_ventana()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t imu_tomar_ventana </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structsensor__data__t.html">sensor_data_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Toma 50 muestras y calcula el promedio de los seis ejes de la IMU. </p>
+<p>Toma una ventana de muestras de acelerómetro y giroscopio.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Estructura donde se almacenan los datos medidos del Nodo 1.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Esta función fue ajustada después de revisar el requerimiento: el Nodo 1 solo debe medir acelerómetro y giroscopio en todos los ejes. No se calculan métricas derivadas ni clasificaciones locales adicionales, porque eso aumenta tiempo de CPU y no forma parte de las variables que debe presentar/enviar este nodo. Esta simplificación también ayuda a la eficiencia energética al reducir operaciones de punto flotante innecesarias.</p>
+<p>Toma 50 muestras y calcula el promedio de los seis ejes de la IMU.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Estructura donde se guardan únicamente los promedios de los seis ejes solicitados por el requerimiento. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si se obtuvo al menos una muestra válida; ESP_ERR_INVALID_ARG si data es NULL; ESP_FAIL u otro error ESP-IDF si falla la IMU. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00199">199</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="sensor__data_8h_source.html#l00118">sensor_data_t::accel_x</a>, <a class="el" href="sensor__data_8h_source.html#l00119">sensor_data_t::accel_y</a>, <a class="el" href="sensor__data_8h_source.html#l00120">sensor_data_t::accel_z</a>, <a class="el" href="sensor__data_8h_source.html#l00122">sensor_data_t::gyro_x</a>, <a class="el" href="sensor__data_8h_source.html#l00123">sensor_data_t::gyro_y</a>, <a class="el" href="sensor__data_8h_source.html#l00124">sensor_data_t::gyro_z</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00099">imu_sleep()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00086">imu_wake()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00059">NUM_MUESTRAS</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00170">qmi_leer_muestra()</a>, <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00060">TIEMPO_ENTRE_MUESTRAS_MS</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00096">adquirir_datos()</a>.</p>
+
+</div>
+</div>
+<a id="a1e7342634768df8ae7ffd9169e3be60b" name="a1e7342634768df8ae7ffd9169e3be60b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e7342634768df8ae7ffd9169e3be60b">&#9670;&#160;</a></span>imu_wake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t imu_wake </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Habilita acelerómetro y giroscopio antes de muestrear. </p>
+<p>Habilita acelerómetro y giroscopio antes de una ventana de adquisición.</p>
+<p>Habilita acelerómetro y giroscopio antes de muestrear.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la IMU queda activa; error ESP-IDF si falla la comunicación I2C con el QMI8658. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00086">86</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00066">qmi_write()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00048">REG_CTRL7</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>.</p>
+
+</div>
+</div>
+<a id="a2abc483f6a279bcc8c40452f88386caf" name="a2abc483f6a279bcc8c40452f88386caf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2abc483f6a279bcc8c40452f88386caf">&#9670;&#160;</a></span>qmi_leer_muestra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t qmi_leer_muestra </td>
+          <td>(</td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>ax</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>ay</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>az</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>gx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>gy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>gz</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00170">170</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00055">ACCEL_SCALE</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00056">GYRO_SCALE</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00076">qmi_read()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00049">REG_AX_L</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00199">imu_tomar_ventana()</a>.</p>
+
+</div>
+</div>
+<a id="a2314b80bdea3bebf4747c641e1cd15c1" name="a2314b80bdea3bebf4747c641e1cd15c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2314b80bdea3bebf4747c641e1cd15c1">&#9670;&#160;</a></span>qmi_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t qmi_read </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee uno o varios bytes desde un registro del QMI8658. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00076">76</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00037">I2C_NUM</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00041">QMI8658_ADDR</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00170">qmi_leer_muestra()</a>.</p>
+
+</div>
+</div>
+<a id="a00e203aa2891f2686e16eed44dc6707e" name="a00e203aa2891f2686e16eed44dc6707e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00e203aa2891f2686e16eed44dc6707e">&#9670;&#160;</a></span>qmi_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t qmi_write </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>val</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe un registro del QMI8658 mediante I2C. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00066">66</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="imu__qmi8658_8c_source.html#l00037">I2C_NUM</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00041">QMI8658_ADDR</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="imu__qmi8658_8c_source.html#l00109">imu_init()</a>, <a class="el" href="imu__qmi8658_8c_source.html#l00099">imu_sleep()</a> y <a class="el" href="imu__qmi8658_8c_source.html#l00086">imu_wake()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a5a85b9c772bbeb480b209a3e6ea92b4c" name="a5a85b9c772bbeb480b209a3e6ea92b4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a85b9c772bbeb480b209a3e6ea92b4c">&#9670;&#160;</a></span>TAG</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* TAG = &quot;QMI8658&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="imu__qmi8658_8c.html" title="Driver documentado para la IMU QMI8658 integrada en la ESP32-S3 Touch LCD 1.28.">imu_qmi8658.c</a> Driver QMI8658 (I2C) para ESP32-S3 Touch LCD 1.28 Ventana de muestreo: 50 muestras, 40 ms/muestra. </p>
+<p>Solo se calculan promedios de acelerómetro y giroscopio, porque esos son los datos medidos que el requerimiento solicita para el Nodo 1.</p>
+<p>Pines I2C integrados en la placa: SDA = GPIO 6 | SCL = GPIO 7 Dirección: 0x6B (SA0 pin = VCC en la placa Waveshare) </p>
+
+<p class="definition">Definición en la línea <a class="el" href="imu__qmi8658_8c_source.html#l00034">34</a> del archivo <a class="el" href="imu__qmi8658_8c_source.html">imu_qmi8658.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="imu__qmi8658_8c.html">imu_qmi8658.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

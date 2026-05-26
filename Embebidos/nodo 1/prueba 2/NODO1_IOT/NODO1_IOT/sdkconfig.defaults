@@ -1,0 +1,26 @@
+# ============================================================
+# sdkconfig.defaults - NODO1_IOT final corregido
+# ============================================================
+# Perfil: funcionamiento estable con ahorro real por duty-cycle de pantalla,
+# MAX30100 en shutdown entre ventanas y radio ESP-NOW bajo demanda.
+# ============================================================
+
+# Power Management API para permitir esp_pm_configure().
+CONFIG_PM_ENABLE=y
+
+# Tickless idle queda habilitado para futuras pruebas de light sleep automático.
+# En esta versión el light sleep automático no se fuerza desde código para no
+# introducir parpadeos de pantalla mientras se valida el prototipo.
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_FREERTOS_IDLE_TIME_BEFORE_SLEEP=3
+
+# Frecuencia máxima balanceada: suficiente para SPI LCD, I2C y ESP-NOW.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ=160
+
+# Logs útiles para sustentación y depuración.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+
+# La Waveshare ESP32-S3 Touch LCD 1.28 suele montar flash de 16 MB.
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y

@@ -1,0 +1,20 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "imu_qmi8658.c"
+        "max30100.c"
+        "display_lcd.c"
+        "espnow_sender.c"
+        "power_manager.c"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES
+        driver
+        esp_driver_gpio
+        esp_driver_spi
+        esp_driver_ledc
+        esp_wifi
+        esp_event
+        esp_netif
+        nvs_flash
+        esp_pm
+)

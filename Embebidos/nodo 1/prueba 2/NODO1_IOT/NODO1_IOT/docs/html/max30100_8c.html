@@ -1,0 +1,1468 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NODO1_IOT: Referencia del archivo main/max30100.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">NODO1_IOT
+   </div>
+   <div id="projectbrief">Nodo 1 ESP32-S3 Touch LCD 1.28 con QMI8658, MAX30100, FreeRTOS y ESP-NOW</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('max30100_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo max30100.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Driver documentado del MAX30100 para frecuencia cardiaca y SpO2.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="max30100_8h_source.html">max30100.h</a>&quot;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;math.h&gt;</code><br />
+<code>#include &quot;freertos/FreeRTOS.h&quot;</code><br />
+<code>#include &quot;freertos/task.h&quot;</code><br />
+<code>#include &quot;esp_log.h&quot;</code><br />
+<code>#include &quot;esp_err.h&quot;</code><br />
+<code>#include &quot;driver/i2c.h&quot;</code><br />
+<code>#include &quot;driver/gpio.h&quot;</code><br />
+</div>
+<p><a href="max30100_8c_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:vitals_5Ft" id="r_vitals_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structvitals__t.html">vitals_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a8a3d76e11aada14e305b9095866a6e16" id="r_a8a3d76e11aada14e305b9095866a6e16"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8a3d76e11aada14e305b9095866a6e16">MAX_I2C_PORT</a>&#160;&#160;&#160;I2C_NUM_1</td></tr>
+<tr class="memitem:a9ba345f25fdb5b214b61a71278ee7f31" id="r_a9ba345f25fdb5b214b61a71278ee7f31"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9ba345f25fdb5b214b61a71278ee7f31">MAX_I2C_SDA_PIN</a>&#160;&#160;&#160;17</td></tr>
+<tr class="memitem:a89ed9057fb0ecb5f12d640e3898e4d96" id="r_a89ed9057fb0ecb5f12d640e3898e4d96"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a89ed9057fb0ecb5f12d640e3898e4d96">MAX_I2C_SCL_PIN</a>&#160;&#160;&#160;18</td></tr>
+<tr class="memitem:aca9a4cc7ab815521ac736d80c7e6318c" id="r_aca9a4cc7ab815521ac736d80c7e6318c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aca9a4cc7ab815521ac736d80c7e6318c">MAX_I2C_FREQ_HZ</a>&#160;&#160;&#160;100000</td></tr>
+<tr class="memitem:a2b2cd2db8501ab00439021331218cf6f" id="r_a2b2cd2db8501ab00439021331218cf6f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2b2cd2db8501ab00439021331218cf6f">MAX30100_INT_PIN</a>&#160;&#160;&#160;15</td></tr>
+<tr class="memitem:a9e2cc2445218137685ba6ad9bacd8a45" id="r_a9e2cc2445218137685ba6ad9bacd8a45"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9e2cc2445218137685ba6ad9bacd8a45">MAX30100_ADDR</a>&#160;&#160;&#160;0x57</td></tr>
+<tr class="memitem:a34aab8767fafeb628db9243bfa8f955a" id="r_a34aab8767fafeb628db9243bfa8f955a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a34aab8767fafeb628db9243bfa8f955a">REG_INT_STATUS</a>&#160;&#160;&#160;0x00</td></tr>
+<tr class="memitem:a4c5c1b52ef4d960cba4eca99d406947a" id="r_a4c5c1b52ef4d960cba4eca99d406947a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4c5c1b52ef4d960cba4eca99d406947a">REG_INT_ENABLE</a>&#160;&#160;&#160;0x01</td></tr>
+<tr class="memitem:aba8c69cb46224fb35783f5b60e75b115" id="r_aba8c69cb46224fb35783f5b60e75b115"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aba8c69cb46224fb35783f5b60e75b115">REG_FIFO_WR_PTR</a>&#160;&#160;&#160;0x02</td></tr>
+<tr class="memitem:af9c8026aa9a22fad4c22ee6b10613707" id="r_af9c8026aa9a22fad4c22ee6b10613707"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af9c8026aa9a22fad4c22ee6b10613707">REG_OVF_COUNTER</a>&#160;&#160;&#160;0x03</td></tr>
+<tr class="memitem:a3b9d75d4ac3cb579e8b46dea27f4303f" id="r_a3b9d75d4ac3cb579e8b46dea27f4303f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3b9d75d4ac3cb579e8b46dea27f4303f">REG_FIFO_RD_PTR</a>&#160;&#160;&#160;0x04</td></tr>
+<tr class="memitem:a05bf6ede83fa400eac4dd65788d996fd" id="r_a05bf6ede83fa400eac4dd65788d996fd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a05bf6ede83fa400eac4dd65788d996fd">REG_FIFO_DATA</a>&#160;&#160;&#160;0x05</td></tr>
+<tr class="memitem:accdea52b28f1bd3f4cd63d05ab12887f" id="r_accdea52b28f1bd3f4cd63d05ab12887f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#accdea52b28f1bd3f4cd63d05ab12887f">REG_MODE_CONFIG</a>&#160;&#160;&#160;0x06</td></tr>
+<tr class="memitem:a38546015e987a72b8c9eb13228237dd0" id="r_a38546015e987a72b8c9eb13228237dd0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a38546015e987a72b8c9eb13228237dd0">REG_SPO2_CONFIG</a>&#160;&#160;&#160;0x07</td></tr>
+<tr class="memitem:afec23d793f9d7b0e20a737bb44479caa" id="r_afec23d793f9d7b0e20a737bb44479caa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afec23d793f9d7b0e20a737bb44479caa">REG_LED_CONFIG</a>&#160;&#160;&#160;0x09</td></tr>
+<tr class="memitem:a16f4b970762f7e8aa1f5c7a780a48c23" id="r_a16f4b970762f7e8aa1f5c7a780a48c23"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a16f4b970762f7e8aa1f5c7a780a48c23">REG_REV_ID</a>&#160;&#160;&#160;0xFE</td></tr>
+<tr class="memitem:a46083d1b6d3e1d5f89b0f1598dc6d163" id="r_a46083d1b6d3e1d5f89b0f1598dc6d163"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a46083d1b6d3e1d5f89b0f1598dc6d163">REG_PART_ID</a>&#160;&#160;&#160;0xFF</td></tr>
+<tr class="memitem:aba5212e285c4fa2b2d5301ca6612303e" id="r_aba5212e285c4fa2b2d5301ca6612303e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aba5212e285c4fa2b2d5301ca6612303e">MODE_HR_ONLY</a>&#160;&#160;&#160;0x02</td></tr>
+<tr class="memitem:a11a7bd0ebc78c8aa6621038a0a368a31" id="r_a11a7bd0ebc78c8aa6621038a0a368a31"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a11a7bd0ebc78c8aa6621038a0a368a31">MODE_SPO2_EN</a>&#160;&#160;&#160;0x03</td></tr>
+<tr class="memitem:a036ed292e2ffd979eb7e002ce2629e5a" id="r_a036ed292e2ffd979eb7e002ce2629e5a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a036ed292e2ffd979eb7e002ce2629e5a">MODE_RESET</a>&#160;&#160;&#160;0x40</td></tr>
+<tr class="memitem:a7ac1c36130f1ce15210dd780cd82316b" id="r_a7ac1c36130f1ce15210dd780cd82316b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7ac1c36130f1ce15210dd780cd82316b">MODE_SHUTDOWN</a>&#160;&#160;&#160;0x80</td></tr>
+<tr class="memitem:aa81688627e01f9c301bf4f9405ac53da" id="r_aa81688627e01f9c301bf4f9405ac53da"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa81688627e01f9c301bf4f9405ac53da">SPO2_CFG_50HZ_800US</a>&#160;&#160;&#160;0x02</td></tr>
+<tr class="memitem:a4abc1f88b850c92ae377c933de56b73f" id="r_a4abc1f88b850c92ae377c933de56b73f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4abc1f88b850c92ae377c933de56b73f">LED_CFG_DEFAULT</a>&#160;&#160;&#160;0x55</td></tr>
+<tr class="memitem:acbbf281da4d4578d7a128dcc66874836" id="r_acbbf281da4d4578d7a128dcc66874836"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acbbf281da4d4578d7a128dcc66874836">SAMPLE_RATE_HZ</a>&#160;&#160;&#160;50</td></tr>
+<tr class="memitem:a6fc8f6df39f4af2383d9040e3d0177c8" id="r_a6fc8f6df39f4af2383d9040e3d0177c8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6fc8f6df39f4af2383d9040e3d0177c8">WINDOW_SEC</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memitem:ae6a04b0bccd623fe959af9766691ae88" id="r_ae6a04b0bccd623fe959af9766691ae88"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae6a04b0bccd623fe959af9766691ae88">WINDOW_SAMPLES</a>&#160;&#160;&#160;(<a class="el" href="#acbbf281da4d4578d7a128dcc66874836">SAMPLE_RATE_HZ</a> * <a class="el" href="#a6fc8f6df39f4af2383d9040e3d0177c8">WINDOW_SEC</a>)</td></tr>
+<tr class="memitem:a19a4bd90c9329963b77952375ce926a6" id="r_a19a4bd90c9329963b77952375ce926a6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a19a4bd90c9329963b77952375ce926a6">MIN_VALID_SAMPLES</a>&#160;&#160;&#160;150</td></tr>
+<tr class="memitem:a0aafc4305f6ab38494858760c7f7addc" id="r_a0aafc4305f6ab38494858760c7f7addc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0aafc4305f6ab38494858760c7f7addc">MIN_PEAK_DIST</a>&#160;&#160;&#160;15</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a3b80917467969de0421cef9d61e1aabe" id="r_a3b80917467969de0421cef9d61e1aabe"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a3b80917467969de0421cef9d61e1aabe">clampf_local</a> (float x, float lo, float hi)</td></tr>
+<tr class="memdesc:a3b80917467969de0421cef9d61e1aabe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limita un valor flotante al rango [lo, hi].  <br /></td></tr>
+<tr class="memitem:ae859187ab826c2593de7885d2d42376d" id="r_ae859187ab826c2593de7885d2d42376d"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#ae859187ab826c2593de7885d2d42376d">max_i2c_init</a> (void)</td></tr>
+<tr class="memdesc:ae859187ab826c2593de7885d2d42376d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el bus I2C externo usado por el MAX30100.  <br /></td></tr>
+<tr class="memitem:a4a9acf5c7ce6825e0d3de050cc124120" id="r_a4a9acf5c7ce6825e0d3de050cc124120"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a4a9acf5c7ce6825e0d3de050cc124120">max_write_reg</a> (uint8_t reg, uint8_t value)</td></tr>
+<tr class="memdesc:a4a9acf5c7ce6825e0d3de050cc124120"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe un registro interno del MAX30100.  <br /></td></tr>
+<tr class="memitem:adc2733edd440bd16c6280140b112a20e" id="r_adc2733edd440bd16c6280140b112a20e"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#adc2733edd440bd16c6280140b112a20e">max_read_reg</a> (uint8_t reg, uint8_t *data, size_t len)</td></tr>
+<tr class="memdesc:adc2733edd440bd16c6280140b112a20e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o varios bytes desde un registro interno del MAX30100.  <br /></td></tr>
+<tr class="memitem:a288edb61345b065f5019df3b0fe6c4e0" id="r_a288edb61345b065f5019df3b0fe6c4e0"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a288edb61345b065f5019df3b0fe6c4e0">max_clear_fifo</a> (void)</td></tr>
+<tr class="memdesc:a288edb61345b065f5019df3b0fe6c4e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reinicia punteros FIFO para descartar muestras viejas.  <br /></td></tr>
+<tr class="memitem:aca2360368e476be521765769bffb35ed" id="r_aca2360368e476be521765769bffb35ed"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#aca2360368e476be521765769bffb35ed">max_identify</a> (void)</td></tr>
+<tr class="memdesc:aca2360368e476be521765769bffb35ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica PART_ID y REV_ID para confirmar presencia del sensor.  <br /></td></tr>
+<tr class="memitem:ac79d0a2116ff1f2909c67c4ba08d16db" id="r_ac79d0a2116ff1f2909c67c4ba08d16db"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#ac79d0a2116ff1f2909c67c4ba08d16db">max_get_fifo_count</a> (uint8_t *count)</td></tr>
+<tr class="memdesc:ac79d0a2116ff1f2909c67c4ba08d16db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula cuántas muestras completas hay disponibles en FIFO.  <br /></td></tr>
+<tr class="memitem:aad518331bc00cedbc24dace97f7df888" id="r_aad518331bc00cedbc24dace97f7df888"><td class="memItemLeft">static esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#aad518331bc00cedbc24dace97f7df888">max_read_sample</a> (uint16_t *red, uint16_t *ir)</td></tr>
+<tr class="memdesc:aad518331bc00cedbc24dace97f7df888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee una muestra de FIFO: canal IR y canal RED.  <br /></td></tr>
+<tr class="memitem:a08b1e7b699e014e2b46199430046ead4" id="r_a08b1e7b699e014e2b46199430046ead4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a08b1e7b699e014e2b46199430046ead4">reset_window</a> (void)</td></tr>
+<tr class="memdesc:a08b1e7b699e014e2b46199430046ead4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limpia buffers circulares locales antes de una nueva ventana.  <br /></td></tr>
+<tr class="memitem:af4eb70dc99661a5796bb1cb4c9677427" id="r_af4eb70dc99661a5796bb1cb4c9677427"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af4eb70dc99661a5796bb1cb4c9677427">push_sample</a> (uint16_t red, uint16_t ir)</td></tr>
+<tr class="memdesc:af4eb70dc99661a5796bb1cb4c9677427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserta una muestra RED/IR en el buffer circular local.  <br /></td></tr>
+<tr class="memitem:a2cc2bc03086320bb45988c2758194ced" id="r_a2cc2bc03086320bb45988c2758194ced"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a2cc2bc03086320bb45988c2758194ced">copy_window</a> (uint16_t *r, uint16_t *ir)</td></tr>
+<tr class="memdesc:a2cc2bc03086320bb45988c2758194ced"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia el buffer circular a arreglos lineales para análisis.  <br /></td></tr>
+<tr class="memitem:aa3ec7fdad6e2dafeddf8637fb78cbb79" id="r_aa3ec7fdad6e2dafeddf8637fb78cbb79"><td class="memItemLeft">static <a class="el" href="structvitals__t.html">vitals_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa3ec7fdad6e2dafeddf8637fb78cbb79">analyze_samples</a> (void)</td></tr>
+<tr class="memdesc:aa3ec7fdad6e2dafeddf8637fb78cbb79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estima presencia de dedo, BPM y SpO2 desde la ventana capturada.  <br /></td></tr>
+<tr class="memitem:a320e1dc195135b6556df6f2b35a2840c" id="r_a320e1dc195135b6556df6f2b35a2840c"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a320e1dc195135b6556df6f2b35a2840c">max30100_sleep</a> (void)</td></tr>
+<tr class="memdesc:a320e1dc195135b6556df6f2b35a2840c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa shutdown por software del MAX30100.  <br /></td></tr>
+<tr class="memitem:a64693fb7124363e5ac913229bff0222b" id="r_a64693fb7124363e5ac913229bff0222b"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a64693fb7124363e5ac913229bff0222b">max30100_wake</a> (void)</td></tr>
+<tr class="memdesc:a64693fb7124363e5ac913229bff0222b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa modo SpO2 después de estar en shutdown o reposo.  <br /></td></tr>
+<tr class="memitem:af9167f82740074d4c23a04524097f9d3" id="r_af9167f82740074d4c23a04524097f9d3"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#af9167f82740074d4c23a04524097f9d3">max30100_init</a> (void)</td></tr>
+<tr class="memdesc:af9167f82740074d4c23a04524097f9d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa y configura el MAX30100 para lectura continua balanceada.  <br /></td></tr>
+<tr class="memitem:a8940165e3ca1a39cc9c16140d09711ca" id="r_a8940165e3ca1a39cc9c16140d09711ca"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a8940165e3ca1a39cc9c16140d09711ca">max30100_read</a> (<a class="el" href="structsensor__data__t.html">sensor_data_t</a> *data)</td></tr>
+<tr class="memdesc:a8940165e3ca1a39cc9c16140d09711ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captura una ventana de muestras y actualiza BPM/SpO2.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;MAX30100&quot;</td></tr>
+<tr class="memdesc:a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="max30100_8c.html" title="Driver documentado del MAX30100 para frecuencia cardiaca y SpO2.">max30100.c</a> Driver MAX30100 para Nodo1.  <br /></td></tr>
+<tr class="memitem:a8ab2b81f96e451f4a41e3065b455cab4" id="r_a8ab2b81f96e451f4a41e3065b455cab4"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a8ab2b81f96e451f4a41e3065b455cab4">s_red_buf</a> [<a class="el" href="#ae6a04b0bccd623fe959af9766691ae88">WINDOW_SAMPLES</a>]</td></tr>
+<tr class="memitem:a94699c5700ab3395977966cd468ab426" id="r_a94699c5700ab3395977966cd468ab426"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a94699c5700ab3395977966cd468ab426">s_ir_buf</a> [<a class="el" href="#ae6a04b0bccd623fe959af9766691ae88">WINDOW_SAMPLES</a>]</td></tr>
+<tr class="memitem:a5151dcb5d85ed3622326afa72bdbce29" id="r_a5151dcb5d85ed3622326afa72bdbce29"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a5151dcb5d85ed3622326afa72bdbce29">s_buf_head</a> = 0</td></tr>
+<tr class="memitem:a129807c48fbc2f42f6c95f3380af4061" id="r_a129807c48fbc2f42f6c95f3380af4061"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a129807c48fbc2f42f6c95f3380af4061">s_buf_count</a> = 0</td></tr>
+<tr class="memitem:af4a0ecd348f283dd810e73bd23759721" id="r_af4a0ecd348f283dd810e73bd23759721"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af4a0ecd348f283dd810e73bd23759721">s_i2c_installed</a> = false</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Driver documentado del MAX30100 para frecuencia cardiaca y SpO2. </p>
+<p>Configura el sensor en modo SpO2 continuo, recolecta muestras por FIFO, estima BPM con picos en la señal IR y estima SpO2 mediante razón AC/DC.</p>
+<p>Criterio de documentación aplicado:</p><ul>
+<li>Se comentan decisiones de diseño, pines, buses, estructuras y flujo.</li>
+<li>Se evita modificar la lógica funcional ya probada.</li>
+<li>Los comentarios están escritos para sustentar el proyecto ante el profesor.</li>
+</ul>
+<p>El algoritmo es práctico para el prototipo académico; no debe presentarse como dispositivo médico certificado. </p>
+
+<p class="definition">Definición en el archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a4abc1f88b850c92ae377c933de56b73f" name="a4abc1f88b850c92ae377c933de56b73f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4abc1f88b850c92ae377c933de56b73f">&#9670;&#160;</a></span>LED_CFG_DEFAULT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LED_CFG_DEFAULT&#160;&#160;&#160;0x55</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00078">78</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="a9e2cc2445218137685ba6ad9bacd8a45" name="a9e2cc2445218137685ba6ad9bacd8a45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e2cc2445218137685ba6ad9bacd8a45">&#9670;&#160;</a></span>MAX30100_ADDR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX30100_ADDR&#160;&#160;&#160;0x57</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00053">53</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00160">max_read_reg()</a> y <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>.</p>
+
+</div>
+</div>
+<a id="a2b2cd2db8501ab00439021331218cf6f" name="a2b2cd2db8501ab00439021331218cf6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b2cd2db8501ab00439021331218cf6f">&#9670;&#160;</a></span>MAX30100_INT_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX30100_INT_PIN&#160;&#160;&#160;15</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00052">52</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+</div>
+</div>
+<a id="aca9a4cc7ab815521ac736d80c7e6318c" name="aca9a4cc7ab815521ac736d80c7e6318c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca9a4cc7ab815521ac736d80c7e6318c">&#9670;&#160;</a></span>MAX_I2C_FREQ_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_I2C_FREQ_HZ&#160;&#160;&#160;100000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00051">51</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>.</p>
+
+</div>
+</div>
+<a id="a8a3d76e11aada14e305b9095866a6e16" name="a8a3d76e11aada14e305b9095866a6e16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a3d76e11aada14e305b9095866a6e16">&#9670;&#160;</a></span>MAX_I2C_PORT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_I2C_PORT&#160;&#160;&#160;I2C_NUM_1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00048">48</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>, <a class="el" href="max30100_8c_source.html#l00160">max_read_reg()</a> y <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>.</p>
+
+</div>
+</div>
+<a id="a89ed9057fb0ecb5f12d640e3898e4d96" name="a89ed9057fb0ecb5f12d640e3898e4d96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89ed9057fb0ecb5f12d640e3898e4d96">&#9670;&#160;</a></span>MAX_I2C_SCL_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_I2C_SCL_PIN&#160;&#160;&#160;18</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00050">50</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>.</p>
+
+</div>
+</div>
+<a id="a9ba345f25fdb5b214b61a71278ee7f31" name="a9ba345f25fdb5b214b61a71278ee7f31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ba345f25fdb5b214b61a71278ee7f31">&#9670;&#160;</a></span>MAX_I2C_SDA_PIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_I2C_SDA_PIN&#160;&#160;&#160;17</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00049">49</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>.</p>
+
+</div>
+</div>
+<a id="a0aafc4305f6ab38494858760c7f7addc" name="a0aafc4305f6ab38494858760c7f7addc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aafc4305f6ab38494858760c7f7addc">&#9670;&#160;</a></span>MIN_PEAK_DIST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MIN_PEAK_DIST&#160;&#160;&#160;15</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00084">84</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>.</p>
+
+</div>
+</div>
+<a id="a19a4bd90c9329963b77952375ce926a6" name="a19a4bd90c9329963b77952375ce926a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19a4bd90c9329963b77952375ce926a6">&#9670;&#160;</a></span>MIN_VALID_SAMPLES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MIN_VALID_SAMPLES&#160;&#160;&#160;150</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00083">83</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a> y <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="aba5212e285c4fa2b2d5301ca6612303e" name="aba5212e285c4fa2b2d5301ca6612303e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba5212e285c4fa2b2d5301ca6612303e">&#9670;&#160;</a></span>MODE_HR_ONLY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE_HR_ONLY&#160;&#160;&#160;0x02</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00067">67</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+</div>
+</div>
+<a id="a036ed292e2ffd979eb7e002ce2629e5a" name="a036ed292e2ffd979eb7e002ce2629e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a036ed292e2ffd979eb7e002ce2629e5a">&#9670;&#160;</a></span>MODE_RESET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE_RESET&#160;&#160;&#160;0x40</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00069">69</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="a7ac1c36130f1ce15210dd780cd82316b" name="a7ac1c36130f1ce15210dd780cd82316b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ac1c36130f1ce15210dd780cd82316b">&#9670;&#160;</a></span>MODE_SHUTDOWN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE_SHUTDOWN&#160;&#160;&#160;0x80</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00070">70</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>.</p>
+
+</div>
+</div>
+<a id="a11a7bd0ebc78c8aa6621038a0a368a31" name="a11a7bd0ebc78c8aa6621038a0a368a31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11a7bd0ebc78c8aa6621038a0a368a31">&#9670;&#160;</a></span>MODE_SPO2_EN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MODE_SPO2_EN&#160;&#160;&#160;0x03</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00068">68</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00377">max30100_wake()</a>.</p>
+
+</div>
+</div>
+<a id="a05bf6ede83fa400eac4dd65788d996fd" name="a05bf6ede83fa400eac4dd65788d996fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05bf6ede83fa400eac4dd65788d996fd">&#9670;&#160;</a></span>REG_FIFO_DATA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_FIFO_DATA&#160;&#160;&#160;0x05</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00060">60</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00222">max_read_sample()</a>.</p>
+
+</div>
+</div>
+<a id="a3b9d75d4ac3cb579e8b46dea27f4303f" name="a3b9d75d4ac3cb579e8b46dea27f4303f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b9d75d4ac3cb579e8b46dea27f4303f">&#9670;&#160;</a></span>REG_FIFO_RD_PTR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_FIFO_RD_PTR&#160;&#160;&#160;0x04</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00059">59</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a> y <a class="el" href="max30100_8c_source.html#l00204">max_get_fifo_count()</a>.</p>
+
+</div>
+</div>
+<a id="aba8c69cb46224fb35783f5b60e75b115" name="aba8c69cb46224fb35783f5b60e75b115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba8c69cb46224fb35783f5b60e75b115">&#9670;&#160;</a></span>REG_FIFO_WR_PTR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_FIFO_WR_PTR&#160;&#160;&#160;0x02</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00057">57</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a> y <a class="el" href="max30100_8c_source.html#l00204">max_get_fifo_count()</a>.</p>
+
+</div>
+</div>
+<a id="a4c5c1b52ef4d960cba4eca99d406947a" name="a4c5c1b52ef4d960cba4eca99d406947a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c5c1b52ef4d960cba4eca99d406947a">&#9670;&#160;</a></span>REG_INT_ENABLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_INT_ENABLE&#160;&#160;&#160;0x01</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00056">56</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="a34aab8767fafeb628db9243bfa8f955a" name="a34aab8767fafeb628db9243bfa8f955a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34aab8767fafeb628db9243bfa8f955a">&#9670;&#160;</a></span>REG_INT_STATUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_INT_STATUS&#160;&#160;&#160;0x00</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00055">55</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+</div>
+</div>
+<a id="afec23d793f9d7b0e20a737bb44479caa" name="afec23d793f9d7b0e20a737bb44479caa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afec23d793f9d7b0e20a737bb44479caa">&#9670;&#160;</a></span>REG_LED_CONFIG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_LED_CONFIG&#160;&#160;&#160;0x09</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00063">63</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="accdea52b28f1bd3f4cd63d05ab12887f" name="accdea52b28f1bd3f4cd63d05ab12887f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accdea52b28f1bd3f4cd63d05ab12887f">&#9670;&#160;</a></span>REG_MODE_CONFIG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_MODE_CONFIG&#160;&#160;&#160;0x06</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00061">61</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a> y <a class="el" href="max30100_8c_source.html#l00377">max30100_wake()</a>.</p>
+
+</div>
+</div>
+<a id="af9c8026aa9a22fad4c22ee6b10613707" name="af9c8026aa9a22fad4c22ee6b10613707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9c8026aa9a22fad4c22ee6b10613707">&#9670;&#160;</a></span>REG_OVF_COUNTER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_OVF_COUNTER&#160;&#160;&#160;0x03</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00058">58</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>.</p>
+
+</div>
+</div>
+<a id="a46083d1b6d3e1d5f89b0f1598dc6d163" name="a46083d1b6d3e1d5f89b0f1598dc6d163"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46083d1b6d3e1d5f89b0f1598dc6d163">&#9670;&#160;</a></span>REG_PART_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_PART_ID&#160;&#160;&#160;0xFF</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00065">65</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a>.</p>
+
+</div>
+</div>
+<a id="a16f4b970762f7e8aa1f5c7a780a48c23" name="a16f4b970762f7e8aa1f5c7a780a48c23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f4b970762f7e8aa1f5c7a780a48c23">&#9670;&#160;</a></span>REG_REV_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_REV_ID&#160;&#160;&#160;0xFE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00064">64</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a>.</p>
+
+</div>
+</div>
+<a id="a38546015e987a72b8c9eb13228237dd0" name="a38546015e987a72b8c9eb13228237dd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38546015e987a72b8c9eb13228237dd0">&#9670;&#160;</a></span>REG_SPO2_CONFIG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_SPO2_CONFIG&#160;&#160;&#160;0x07</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00062">62</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="acbbf281da4d4578d7a128dcc66874836" name="acbbf281da4d4578d7a128dcc66874836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbbf281da4d4578d7a128dcc66874836">&#9670;&#160;</a></span>SAMPLE_RATE_HZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SAMPLE_RATE_HZ&#160;&#160;&#160;50</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00080">80</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>.</p>
+
+</div>
+</div>
+<a id="aa81688627e01f9c301bf4f9405ac53da" name="aa81688627e01f9c301bf4f9405ac53da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa81688627e01f9c301bf4f9405ac53da">&#9670;&#160;</a></span>SPO2_CFG_50HZ_800US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPO2_CFG_50HZ_800US&#160;&#160;&#160;0x02</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00075">75</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="ae6a04b0bccd623fe959af9766691ae88" name="ae6a04b0bccd623fe959af9766691ae88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6a04b0bccd623fe959af9766691ae88">&#9670;&#160;</a></span>WINDOW_SAMPLES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WINDOW_SAMPLES&#160;&#160;&#160;(<a class="el" href="#acbbf281da4d4578d7a128dcc66874836">SAMPLE_RATE_HZ</a> * <a class="el" href="#a6fc8f6df39f4af2383d9040e3d0177c8">WINDOW_SEC</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00082">82</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>, <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a> y <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a>.</p>
+
+</div>
+</div>
+<a id="a6fc8f6df39f4af2383d9040e3d0177c8" name="a6fc8f6df39f4af2383d9040e3d0177c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fc8f6df39f4af2383d9040e3d0177c8">&#9670;&#160;</a></span>WINDOW_SEC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WINDOW_SEC&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00081">81</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="aa3ec7fdad6e2dafeddf8637fb78cbb79" name="aa3ec7fdad6e2dafeddf8637fb78cbb79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3ec7fdad6e2dafeddf8637fb78cbb79">&#9670;&#160;</a></span>analyze_samples()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvitals__t.html">vitals_t</a> analyze_samples </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Estima presencia de dedo, BPM y SpO2 desde la ventana capturada. </p>
+<p>Se usa la señal IR para detección de picos y la razón AC/DC RED/IR para aproximar SpO2. Es suficiente como evidencia académica, no como equipo médico. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00280">280</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00101">vitals_t::ac_ir_rms</a>, <a class="el" href="max30100_8c_source.html#l00100">vitals_t::ac_red_rms</a>, <a class="el" href="max30100_8c_source.html#l00096">vitals_t::bpm</a>, <a class="el" href="max30100_8c_source.html#l00094">vitals_t::bpm_valid</a>, <a class="el" href="max30100_8c_source.html#l00107">clampf_local()</a>, <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00099">vitals_t::dc_ir</a>, <a class="el" href="max30100_8c_source.html#l00098">vitals_t::dc_red</a>, <a class="el" href="max30100_8c_source.html#l00093">vitals_t::finger</a>, <a class="el" href="max30100_8c_source.html#l00084">MIN_PEAK_DIST</a>, <a class="el" href="max30100_8c_source.html#l00083">MIN_VALID_SAMPLES</a>, <a class="el" href="max30100_8c_source.html#l00080">SAMPLE_RATE_HZ</a>, <a class="el" href="max30100_8c_source.html#l00097">vitals_t::spo2</a>, <a class="el" href="max30100_8c_source.html#l00095">vitals_t::spo2_valid</a> y <a class="el" href="max30100_8c_source.html#l00082">WINDOW_SAMPLES</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a3b80917467969de0421cef9d61e1aabe" name="a3b80917467969de0421cef9d61e1aabe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b80917467969de0421cef9d61e1aabe">&#9670;&#160;</a></span>clampf_local()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float clampf_local </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>lo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>hi</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Limita un valor flotante al rango [lo, hi]. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00107">107</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>.</p>
+
+</div>
+</div>
+<a id="a2cc2bc03086320bb45988c2758194ced" name="a2cc2bc03086320bb45988c2758194ced"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cc2bc03086320bb45988c2758194ced">&#9670;&#160;</a></span>copy_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int copy_window </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>ir</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copia el buffer circular a arreglos lineales para análisis. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00260">260</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00089">s_buf_count</a>, <a class="el" href="max30100_8c_source.html#l00088">s_buf_head</a>, <a class="el" href="max30100_8c_source.html#l00087">s_ir_buf</a>, <a class="el" href="max30100_8c_source.html#l00086">s_red_buf</a> y <a class="el" href="max30100_8c_source.html#l00082">WINDOW_SAMPLES</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>.</p>
+
+</div>
+</div>
+<a id="af9167f82740074d4c23a04524097f9d3" name="af9167f82740074d4c23a04524097f9d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9167f82740074d4c23a04524097f9d3">&#9670;&#160;</a></span>max30100_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa y configura el MAX30100 para lectura continua balanceada. </p>
+<p>Inicializa I2C externo, verifica PART_ID y configura modo SpO2.</p>
+<p>Inicializa y configura el MAX30100 para lectura continua balanceada.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el MAX30100 responde correctamente y queda configurado; código de error ESP-IDF si falla I2C, identificación o registros. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00385">385</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00078">LED_CFG_DEFAULT</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>, <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>, <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>, <a class="el" href="max30100_8c_source.html#l00050">MAX_I2C_SCL_PIN</a>, <a class="el" href="max30100_8c_source.html#l00049">MAX_I2C_SDA_PIN</a>, <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a>, <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00069">MODE_RESET</a>, <a class="el" href="max30100_8c_source.html#l00068">MODE_SPO2_EN</a>, <a class="el" href="max30100_8c_source.html#l00056">REG_INT_ENABLE</a>, <a class="el" href="max30100_8c_source.html#l00063">REG_LED_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00062">REG_SPO2_CONFIG</a>, <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>, <a class="el" href="max30100_8c_source.html#l00075">SPO2_CFG_50HZ_800US</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00212">app_main()</a>.</p>
+
+</div>
+</div>
+<a id="a8940165e3ca1a39cc9c16140d09711ca" name="a8940165e3ca1a39cc9c16140d09711ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8940165e3ca1a39cc9c16140d09711ca">&#9670;&#160;</a></span>max30100_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structsensor__data__t.html">sensor_data_t</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Captura una ventana de muestras y actualiza BPM/SpO2. </p>
+<p>Lee una ventana de muestras y actualiza SpO2/BPM dentro de <a class="el" href="structsensor__data__t.html" title="Datos reales usados internamente por el Nodo 1.">sensor_data_t</a>.</p>
+<p>Estrategia de potencia:</p><ul>
+<li>Despierta el MAX30100 al inicio de la ventana.</li>
+<li>Espera estabilización corta y limpia FIFO para descartar muestras viejas.</li>
+<li>Captura la ventana óptica.</li>
+<li>Entra en shutdown por software al terminar.</li>
+</ul>
+<p>Fuente técnica: el datasheet del MAX30100 indica que el sensor puede entrar en power-down por software con corriente standby despreciable, manteniendo alimentación conectada. Esto ahorra energía entre ciclos de 10 s.</p>
+<p>Captura una ventana de muestras y actualiza BPM/SpO2.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Estructura de datos interna del Nodo 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si la ventana se ejecuta aunque la señal aún no sea válida; ESP_ERR_INVALID_ARG si data es NULL; otro error ESP-IDF si falla I2C. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00443">443</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00101">vitals_t::ac_ir_rms</a>, <a class="el" href="max30100_8c_source.html#l00280">analyze_samples()</a>, <a class="el" href="sensor__data_8h_source.html#l00127">sensor_data_t::bpm</a>, <a class="el" href="max30100_8c_source.html#l00096">vitals_t::bpm</a>, <a class="el" href="max30100_8c_source.html#l00094">vitals_t::bpm_valid</a>, <a class="el" href="max30100_8c_source.html#l00099">vitals_t::dc_ir</a>, <a class="el" href="max30100_8c_source.html#l00098">vitals_t::dc_red</a>, <a class="el" href="max30100_8c_source.html#l00093">vitals_t::finger</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>, <a class="el" href="max30100_8c_source.html#l00377">max30100_wake()</a>, <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>, <a class="el" href="max30100_8c_source.html#l00204">max_get_fifo_count()</a>, <a class="el" href="max30100_8c_source.html#l00222">max_read_sample()</a>, <a class="el" href="max30100_8c_source.html#l00083">MIN_VALID_SAMPLES</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a>, <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>, <a class="el" href="max30100_8c_source.html#l00089">s_buf_count</a>, <a class="el" href="sensor__data_8h_source.html#l00126">sensor_data_t::spo2</a>, <a class="el" href="max30100_8c_source.html#l00097">vitals_t::spo2</a>, <a class="el" href="max30100_8c_source.html#l00095">vitals_t::spo2_valid</a>, <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>, <a class="el" href="max30100_8c_source.html#l00082">WINDOW_SAMPLES</a> y <a class="el" href="max30100_8c_source.html#l00081">WINDOW_SEC</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="main_8c_source.html#l00096">adquirir_datos()</a>.</p>
+
+</div>
+</div>
+<a id="a320e1dc195135b6556df6f2b35a2840c" name="a320e1dc195135b6556df6f2b35a2840c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a320e1dc195135b6556df6f2b35a2840c">&#9670;&#160;</a></span>max30100_sleep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_sleep </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa shutdown por software del MAX30100. </p>
+<p>Coloca el MAX30100 en shutdown por software.</p>
+<p>Activa shutdown por software del MAX30100.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el registro MODE_CONFIG acepta shutdown; error ESP-IDF si falla la comunicación I2C.</dd></dl>
+<dl class="section note"><dt>Nota</dt><dd>Usado en el ciclo final para reducir consumo entre ventanas. La lectura vuelve a despertar el sensor y descarta muestras antiguas antes de procesar. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00369">369</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00070">MODE_SHUTDOWN</a> y <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a64693fb7124363e5ac913229bff0222b" name="a64693fb7124363e5ac913229bff0222b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64693fb7124363e5ac913229bff0222b">&#9670;&#160;</a></span>max30100_wake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max30100_wake </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activa modo SpO2 después de estar en shutdown o reposo. </p>
+<p>Devuelve el MAX30100 al modo SpO2.</p>
+<p>Activa modo SpO2 después de estar en shutdown o reposo.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>ESP_OK si el sensor queda activo en modo SpO2; error ESP-IDF si falla la comunicación I2C. </dd></dl>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00377">377</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00068">MODE_SPO2_EN</a> y <a class="el" href="max30100_8c_source.html#l00061">REG_MODE_CONFIG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a288edb61345b065f5019df3b0fe6c4e0" name="a288edb61345b065f5019df3b0fe6c4e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a288edb61345b065f5019df3b0fe6c4e0">&#9670;&#160;</a></span>max_clear_fifo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_clear_fifo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reinicia punteros FIFO para descartar muestras viejas. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00169">169</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00150">max_write_reg()</a>, <a class="el" href="max30100_8c_source.html#l00059">REG_FIFO_RD_PTR</a>, <a class="el" href="max30100_8c_source.html#l00057">REG_FIFO_WR_PTR</a> y <a class="el" href="max30100_8c_source.html#l00058">REG_OVF_COUNTER</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="ac79d0a2116ff1f2909c67c4ba08d16db" name="ac79d0a2116ff1f2909c67c4ba08d16db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac79d0a2116ff1f2909c67c4ba08d16db">&#9670;&#160;</a></span>max_get_fifo_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_get_fifo_count </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calcula cuántas muestras completas hay disponibles en FIFO. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00204">204</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00160">max_read_reg()</a>, <a class="el" href="max30100_8c_source.html#l00059">REG_FIFO_RD_PTR</a> y <a class="el" href="max30100_8c_source.html#l00057">REG_FIFO_WR_PTR</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="ae859187ab826c2593de7885d2d42376d" name="ae859187ab826c2593de7885d2d42376d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae859187ab826c2593de7885d2d42376d">&#9670;&#160;</a></span>max_i2c_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_i2c_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inicializa el bus I2C externo usado por el MAX30100. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00117">117</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00051">MAX_I2C_FREQ_HZ</a>, <a class="el" href="max30100_8c_source.html#l00048">MAX_I2C_PORT</a>, <a class="el" href="max30100_8c_source.html#l00050">MAX_I2C_SCL_PIN</a>, <a class="el" href="max30100_8c_source.html#l00049">MAX_I2C_SDA_PIN</a>, <a class="el" href="max30100_8c_source.html#l00090">s_i2c_installed</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="aca2360368e476be521765769bffb35ed" name="aca2360368e476be521765769bffb35ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca2360368e476be521765769bffb35ed">&#9670;&#160;</a></span>max_identify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_identify </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica PART_ID y REV_ID para confirmar presencia del sensor. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00181">181</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00160">max_read_reg()</a>, <a class="el" href="max30100_8c_source.html#l00065">REG_PART_ID</a>, <a class="el" href="max30100_8c_source.html#l00064">REG_REV_ID</a> y <a class="el" href="display__lcd_8c_source.html#l00045">TAG</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>.</p>
+
+</div>
+</div>
+<a id="adc2733edd440bd16c6280140b112a20e" name="adc2733edd440bd16c6280140b112a20e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc2733edd440bd16c6280140b112a20e">&#9670;&#160;</a></span>max_read_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_read_reg </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee uno o varios bytes desde un registro interno del MAX30100. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00160">160</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00053">MAX30100_ADDR</a> y <a class="el" href="max30100_8c_source.html#l00048">MAX_I2C_PORT</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00204">max_get_fifo_count()</a>, <a class="el" href="max30100_8c_source.html#l00181">max_identify()</a> y <a class="el" href="max30100_8c_source.html#l00222">max_read_sample()</a>.</p>
+
+</div>
+</div>
+<a id="aad518331bc00cedbc24dace97f7df888" name="aad518331bc00cedbc24dace97f7df888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad518331bc00cedbc24dace97f7df888">&#9670;&#160;</a></span>max_read_sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_read_sample </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>red</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t *</td>          <td class="paramname"><span class="paramname"><em>ir</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee una muestra de FIFO: canal IR y canal RED. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00222">222</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00160">max_read_reg()</a> y <a class="el" href="max30100_8c_source.html#l00060">REG_FIFO_DATA</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a4a9acf5c7ce6825e0d3de050cc124120" name="a4a9acf5c7ce6825e0d3de050cc124120"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a9acf5c7ce6825e0d3de050cc124120">&#9670;&#160;</a></span>max_write_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">esp_err_t max_write_reg </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe un registro interno del MAX30100. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00150">150</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00053">MAX30100_ADDR</a> y <a class="el" href="max30100_8c_source.html#l00048">MAX_I2C_PORT</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a>, <a class="el" href="max30100_8c_source.html#l00369">max30100_sleep()</a>, <a class="el" href="max30100_8c_source.html#l00377">max30100_wake()</a> y <a class="el" href="max30100_8c_source.html#l00169">max_clear_fifo()</a>.</p>
+
+</div>
+</div>
+<a id="af4eb70dc99661a5796bb1cb4c9677427" name="af4eb70dc99661a5796bb1cb4c9677427"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4eb70dc99661a5796bb1cb4c9677427">&#9670;&#160;</a></span>push_sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void push_sample </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>red</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>ir</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inserta una muestra RED/IR en el buffer circular local. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00247">247</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00089">s_buf_count</a>, <a class="el" href="max30100_8c_source.html#l00088">s_buf_head</a>, <a class="el" href="max30100_8c_source.html#l00087">s_ir_buf</a>, <a class="el" href="max30100_8c_source.html#l00086">s_red_buf</a> y <a class="el" href="max30100_8c_source.html#l00082">WINDOW_SAMPLES</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a id="a08b1e7b699e014e2b46199430046ead4" name="a08b1e7b699e014e2b46199430046ead4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08b1e7b699e014e2b46199430046ead4">&#9670;&#160;</a></span>reset_window()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void reset_window </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Limpia buffers circulares locales antes de una nueva ventana. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00236">236</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Hace referencia a <a class="el" href="max30100_8c_source.html#l00089">s_buf_count</a>, <a class="el" href="max30100_8c_source.html#l00088">s_buf_head</a>, <a class="el" href="max30100_8c_source.html#l00087">s_ir_buf</a> y <a class="el" href="max30100_8c_source.html#l00086">s_red_buf</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00385">max30100_init()</a> y <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a129807c48fbc2f42f6c95f3380af4061" name="a129807c48fbc2f42f6c95f3380af4061"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a129807c48fbc2f42f6c95f3380af4061">&#9670;&#160;</a></span>s_buf_count</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_buf_count = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00089">89</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00443">max30100_read()</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a> y <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>.</p>
+
+</div>
+</div>
+<a id="a5151dcb5d85ed3622326afa72bdbce29" name="a5151dcb5d85ed3622326afa72bdbce29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5151dcb5d85ed3622326afa72bdbce29">&#9670;&#160;</a></span>s_buf_head</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_buf_head = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00088">88</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a> y <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>.</p>
+
+</div>
+</div>
+<a id="af4a0ecd348f283dd810e73bd23759721" name="af4a0ecd348f283dd810e73bd23759721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4a0ecd348f283dd810e73bd23759721">&#9670;&#160;</a></span>s_i2c_installed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_i2c_installed = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00090">90</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00117">max_i2c_init()</a>.</p>
+
+</div>
+</div>
+<a id="a94699c5700ab3395977966cd468ab426" name="a94699c5700ab3395977966cd468ab426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94699c5700ab3395977966cd468ab426">&#9670;&#160;</a></span>s_ir_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t s_ir_buf[<a class="el" href="#ae6a04b0bccd623fe959af9766691ae88">WINDOW_SAMPLES</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00087">87</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a> y <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>.</p>
+
+</div>
+</div>
+<a id="a8ab2b81f96e451f4a41e3065b455cab4" name="a8ab2b81f96e451f4a41e3065b455cab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ab2b81f96e451f4a41e3065b455cab4">&#9670;&#160;</a></span>s_red_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t s_red_buf[<a class="el" href="#ae6a04b0bccd623fe959af9766691ae88">WINDOW_SAMPLES</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00086">86</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+<p class="reference">Referenciado por <a class="el" href="max30100_8c_source.html#l00260">copy_window()</a>, <a class="el" href="max30100_8c_source.html#l00247">push_sample()</a> y <a class="el" href="max30100_8c_source.html#l00236">reset_window()</a>.</p>
+
+</div>
+</div>
+<a id="a5a85b9c772bbeb480b209a3e6ea92b4c" name="a5a85b9c772bbeb480b209a3e6ea92b4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a85b9c772bbeb480b209a3e6ea92b4c">&#9670;&#160;</a></span>TAG</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* TAG = &quot;MAX30100&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="max30100_8c.html" title="Driver documentado del MAX30100 para frecuencia cardiaca y SpO2.">max30100.c</a> Driver MAX30100 para Nodo1. </p>
+<p>Perfil balanceado de potencia:</p><ul>
+<li>El sensor se despierta únicamente durante la ventana de adquisición.</li>
+<li>Al finalizar la ventana se envía shutdown por software mediante MODE_CONFIG.</li>
+<li>Se usa modo SpO2 a 50 Hz, pulso de 800 us y corriente LED moderada.</li>
+<li>Se limpia el FIFO al inicio de cada ventana para procesar muestras frescas.</li>
+</ul>
+<p>Esta política coincide con el ciclo general de 10 s: medir, mostrar, transmitir y volver a reposo sin mantener activo el subsistema óptico todo el tiempo. </p>
+
+<p class="definition">Definición en la línea <a class="el" href="max30100_8c_source.html#l00046">46</a> del archivo <a class="el" href="max30100_8c_source.html">max30100.c</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_5c982d53a68cdbcd421152b4020263a9.html">main</a></li><li class="navelem"><a href="max30100_8c.html">max30100.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
